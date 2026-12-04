@@ -1430,5 +1430,10 @@
       "11 existing browser checks passed. All 11 guides checked at 1440, 768, 390 and 320 CSS px; seven new figure links/enlargements checked. Desktop and narrow image review completed.",
       "All 110 recorded source-file hashes for the seven new images match the selected commit. Public text assets and the capture manifest pass the private-path scan. One Pins sizing defect and its fixture-only adjustment are documented."
     ]
+  },
+  "publication_notice_update": {
+    "date": "2026-12-04",
+    "change": "Removed Content draft for review notices from all 11 published guide pages; retained EIDORA version metadata.",
+    "verification_limits": "Publication does not change the recorded source-review and workflow-testing limits."
   }
 }

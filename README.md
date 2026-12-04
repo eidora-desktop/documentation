@@ -11,7 +11,7 @@ composition, source verification, screenshot production, and privacy rules.
 - **User guide:** Projects, Media, Embeddings, Metadata, Discovery, Figures.
 - **Help:** Glossary, Troubleshooting.
 
-The 11 pages contain expanded content drafts for review. Tasks, concepts, formats,
+The 11 published pages contain the user guide. Tasks, concepts, formats,
 and important settings are explained together on the relevant page. The MET
 example is part of Quickstart; project opening and creation share one Projects
 page. Former URLs redirect to their replacement pages. `assets.html` remains the
@@ -54,7 +54,7 @@ The build checks the guide, copies public HTML/CSS/JavaScript and assets to
 `_site/`, and generates `_site/pagefind/`. It excludes repository configuration,
 source scripts, coverage records, tests, and dependencies from the deployment.
 Only the 11 canonical guide articles have `data-pagefind-body`; navigation,
-draft notices, redirects, and image enlargement pages are excluded from search.
+version metadata, redirects, and image enlargement pages are excluded from search.
 `data-pagefind-title` on existing sections supplies task links. Search assets and
 result URLs work at a domain root or a repository subpath. Staging adds whitespace
 between adjacent table cells and glossary terms/definitions so search does not
