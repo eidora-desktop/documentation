@@ -1,0 +1,5 @@
+[
+  {"title": "Getting started", "pages": [["index.html", "Introduction"], ["installation.html", "Installation"], ["quick-start.html", "Quick start"]]},
+  {"title": "User guide", "pages": [["projects.html", "Projects"], ["assets.html", "Media"], ["embeddings.html", "Embeddings"], ["metadata.html", "Metadata"], ["discovery.html", "Discovery"], ["figures.html", "Figures"]]},
+  {"title": "Help", "pages": [["glossary.html", "Glossary"], ["troubleshooting.html", "Troubleshooting"]]}
+]

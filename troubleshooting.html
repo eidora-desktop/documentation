@@ -1,112 +1,123 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find a starting point when something does not work as expected.">
-  <title>Troubleshooting · EIDORA Documentation</title>
-  <link rel="icon" href="assets/brand/eidora_icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Start with the symptom you see, then check the relevant data or setting.">
+<title>Troubleshooting · EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/brand/eidora_icon.svg">
+<script src="navigation.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quick start</a>
+<p class="nav-caption">User guide</p>
+<a href="projects.html">Projects</a>
+<a href="assets.html">Media</a>
+<a href="embeddings.html">Embeddings</a>
+<a href="metadata.html">Metadata</a>
+<a href="discovery.html">Discovery</a>
+<a href="figures.html">Figures</a>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<a href="troubleshooting.html" aria-current="page">Troubleshooting</a>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1">
+<p class="breadcrumb">Help</p>
+<h1>Troubleshooting</h1>
+<p class="lead">Start with the symptom you see, then check the relevant data or setting.</p>
+<p class="page-meta">EIDORA 0.3.0 · Content draft for review</p>
+<details class="page-contents"><summary>On this page</summary><nav aria-label="Page sections"><a href="#installation">EIDORA will not install or open</a>
+<a href="#project">A project is missing or will not open</a>
+<a href="#example">The MET example does not finish downloading</a>
+<a href="#items">Items is empty or Discovery is unavailable</a>
+<a href="#matching">Media or metadata records do not match</a>
+<a href="#jobs">A model, preview, or calculation fails</a>
+<a href="#canvas">The map is blank or looks unexpected</a>
+<a href="#figures">Figures is unavailable or the export looks wrong</a>
+<a href="#report">Collect a useful problem report</a></nav></details>
+<section id="installation">
+<h2>EIDORA will not install or open</h2>
+<p>Check that your installer matches the operating system and processor listed on the <a href="installation.html">Installation page</a>. On Mac, Apple Silicon and Intel use different downloads. On Linux, an AppImage needs execution permission; the DEB requires a compatible system. Windows installations come from the Microsoft Store.</p>
+<p>If a download was interrupted, download the official installer again. Keep the exact error message, operating-system version, and installer name for a report. A launch failure and a project-opening failure have different causes, so note whether the project chooser appeared.</p>
+</section>
+<section id="project">
+<h2>A project is missing or will not open</h2>
+<p>Use <strong>Open Project…</strong> to choose its root folder if it is not listed. For a bundle, choose ZIP and let EIDORA extract it. A folder of media alone is not an EIDORA project.</p>
+<p>If the project is read-only, use <strong>Copy to My Projects and Open</strong> when offered. Check that the destination is writable and has free space. If the main window reports a save failure, resolve the storage problem and use <strong>Retry Save</strong> before leaving the project.</p>
+<p>If only original media are missing after moving a project, reconnect those sources in Media with <strong>Locate Source…</strong>. Bundles can retain references to external media rather than including those originals.</p>
+</section>
+<section id="example">
+<h2>The MET example does not finish downloading</h2>
+<p>Keep EIDORA open during preparation and check network access and free space in the configured projects folder. Cancel a failed or stalled attempt through the dialog, then try the MET example action again. If a partial setup prevents a retry, retain the exact message rather than deleting unrelated project data.</p>
+<p>If the chooser already contains projects, find the download under <strong>More Options...</strong> → <strong>Create MET Example…</strong>. Once preparation finishes, select the example and click <strong>Open</strong>.</p>
+</section>
+<section id="items">
+<h2>Items is empty or Discovery is unavailable</h2>
+<p>Adding media indexes files. Importing metadata creates source tables. Neither action alone fills Items. Complete an embedding run on a supported media source, or import vectors, to create the Items used for exploration.</p>
+<p>Entries without a vector representation do not appear in Discovery or the central Metadata Items table. Their imported metadata can still be inspected in its own source tab. After Items exist, link descriptive tables and other media to them. If <strong>Link...</strong> is missing, check Items rather than assuming the imported source failed. If the source is present but its values do not appear in Items, check its links.</p>
+</section>
+<section id="matching">
+<h2>Media or metadata records do not match</h2>
+<p>Check the chosen identifier fields and inspect unmatched and multiple-match examples. Letter case, leading zeros, relative paths, and filename extensions matter. A path relative to the source root is different from an absolute path or a filename without its directory.</p>
+<p>Choose text for identifiers that need leading zeros. Resolve duplicate identifiers or explicitly allow all matching records when that relationship is intended. A chain marker means a table has a link; it does not guarantee every record matched.</p>
+<p>If values conflict after linking several source records to one item, inspect the contributing records. A scalar color or size mapping cannot always choose one value from conflicting sources.</p>
+<p>For a complete example, follow <a href="metadata.html#embeddings-workflow">Link metadata to existing embeddings</a>. If the source has more rows than the vectors, unmatched records are expected until those entries receive a vector representation. Reimporting metadata does not produce vectors.</p>
+</section>
+<section id="jobs">
+<h2>A model, preview, or calculation fails</h2>
+<p>Expand the failed job’s details before retrying. Check that its source still exists, the selected model supports that media type, and the destination has free space. For multimodal inputs, verify that each Item has the required unambiguous associations.</p>
+<p>For memory errors, reduce batch size where the model exposes it, use a smaller input selection, or choose less demanding parameters. Projection and reduction estimates help plan memory use but do not guarantee success. CPU and accelerator options depend on the model and hardware.</p>
+<p>When importing vectors, check consistent dimensions, finite numbers, identifier uniqueness, and identifier count. Import validation checks the whole dataset, so an error may refer to a row beyond the preview. Fix the input or settings, then use the available retry or new-run action.</p>
+</section>
+<section id="canvas">
+<h2>The map is blank or looks unexpected</h2>
+<p>Select the intended projection and use <strong>Fit canvas to items</strong>. Check the Filters count, excluded-item opacity, active Slicer range, and layer visibility. An enabled filter or narrow slice can leave no included items.</p>
+<p>If positions look unrelated, confirm that you are not viewing <strong>Random</strong>. If distances or arrangement changed, check Transform and return to the original view. Restoring a snapshot also restores its saved filters and display settings, including disabled components.</p>
+<p>If images or other previews are missing, confirm the source is linked, preview generation completed, and the appropriate set is selected in Tooltip, Pins, or Previews settings. The Previews layer accepts images; tooltips and pins can also use clips and text.</p>
+<p>If a field is unavailable for categorical coloring, check its number of distinct values. Ordinary categorical metadata is limited to 60; unique IDs are usually unsuitable color categories.</p>
+<p>If new Items are missing from an older projection, its saved coordinates may not include them. Select or calculate a projection from the appropriate vector set. If Find item cannot locate an entry, check its internal Item ID and the selected projection; a catalogue number is not necessarily the Item ID.</p>
+</section>
+<section id="figures">
+<h2>Figures is unavailable or the export looks wrong</h2>
+<p>Save a snapshot in Discovery to enable Figures. A projection alone is not a figure source. Drag a saved snapshot into a plot cell to populate it.</p>
+<p>If the figure shows an earlier state, remember that it uses a captured view. Save the desired Discovery state and drop the appropriate snapshot into the plot again. Apply pending figure settings before export.</p>
+<p>For clipped captions or legends, check the preview’s page-edge warning and adjust dimensions, margins, or placement. The whole composition must fit inside the page. Check output dimensions and text sizes in the exported file, not just a scaled preview.</p>
+<p>A still export uses static poster frames for clips. An animated GIF is produced from an animation figure; its preview may use reduced quality while export prepares full-quality frames.</p>
+</section>
+<section id="report">
+<h2>Collect a useful problem report</h2>
+<p>Open <strong>Diagnostics…</strong> from the project chooser’s <strong>More Options...</strong> menu when investigating a crash, freeze, or technical failure. Use <strong>Copy Report</strong> or <strong>Save Report…</strong> to retain the diagnostic text.</p>
+<p>Include the EIDORA version, operating system, exact error, and the shortest steps that reproduce the problem. State whether it occurs with the MET example or only your own collection. Review the report before sharing: technical diagnostics can still contain personal paths. Replace private paths and identifiers with examples while preserving the information needed to understand the failure.</p>
+<p>Use the support or repository links on the <a href="https://www.eidora.org/">EIDORA website</a> to find the appropriate reporting destination.</p>
+</section>
 
-  <!-- Shared header: keep this the same in every HTML file. -->
-  <header class="site-header">
-    <div class="site-identity">
-      <a class="brand" href="index.html" aria-label="EIDORA documentation home">
-        <img class="brand-icon" src="assets/brand/eidora_icon.svg" alt="" width="36" height="36">
-        <img class="brand-wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA" width="120">
-      </a>
-      <span class="site-label">Documentation</span>
-    </div>
-    <a class="website-link" href="https://www.eidora.org/">EIDORA website <span aria-hidden="true">&nbsp;↗</span></a>
-  </header>
-
-  <div class="docs-layout">
-    <!-- Shared sidebar: update all pages when adding or renaming a link.
-         Only this page's link should have aria-current="page". -->
-    <aside class="sidebar">
-      <nav aria-label="Documentation">
-          <div class="nav-group">
-            <h2 class="nav-heading">Getting started</h2>
-            <ul>
-              <li><a href="index.html">Introduction</a></li>
-              <li><a href="installation.html">Installation</a></li>
-              <li><a href="quick-start.html">Quick start</a></li>
-            </ul>
-          </div>
-          <div class="nav-group">
-            <h2 class="nav-heading">Workspaces</h2>
-            <ul>
-              <li><a href="assets.html">Assets</a></li>
-              <li><a href="metadata.html">Metadata</a></li>
-              <li><a href="embeddings.html">Embeddings</a></li>
-              <li><a href="discovery.html">Discovery</a></li>
-              <li><a href="figures.html">Figures</a></li>
-            </ul>
-          </div>
-          <div class="nav-group">
-            <h2 class="nav-heading">Help</h2>
-            <ul>
-              <li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li>
-            </ul>
-          </div>
-      </nav>
-    </aside>
-
-    <!-- Main documentation content: edit the text and sections below. -->
-    <main id="main-content" class="document" tabindex="-1">
-      <article aria-labelledby="page-title">
-        <header>
-          <p class="eyebrow">User guide / Help</p>
-          <h1 id="page-title">Troubleshooting</h1>
-          <p class="lead">Find a starting point when something does not work as expected.</p>
-        </header>
-
-        <!-- Remove this notice when the page is ready for readers. -->
-        <aside class="draft-note" aria-label="Documentation status">
-          <p><strong>Documentation in progress.</strong> This page contains placeholder text for a future guide.</p>
-        </aside>
-
-        <nav class="page-contents" aria-label="On this page">
-          <h2>On this page</h2>
-          <ul>
-              <li><a href="#application-and-projects">Application and projects</a></li>
-              <li><a href="#imports-and-processing">Imports and processing</a></li>
-              <li><a href="#get-help">Get help</a></li>
-          </ul>
-        </nav>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="application-and-projects" aria-labelledby="application-and-projects-title">
-          <h2 id="application-and-projects-title">Application and projects</h2>
-          <p class="placeholder">Placeholder: Add verified solutions for installation, startup, and project-opening problems. For each issue, describe the symptom, the steps to try, and the expected result.</p>
-        </section>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="imports-and-processing" aria-labelledby="imports-and-processing-title">
-          <h2 id="imports-and-processing-title">Imports and processing</h2>
-          <p class="placeholder">Placeholder: Add guidance for media or metadata import problems and embedding or projection tasks. Explain relevant messages using the wording shown in the application.</p>
-        </section>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="get-help" aria-labelledby="get-help-title">
-          <h2 id="get-help-title">Get help</h2>
-          <p class="placeholder">Placeholder: Describe what information to include when asking for help, such as the EIDORA version, operating system, and steps that reproduce the problem.</p>
-          <p>You can <a href="https://github.com/eidora-desktop/EIDORA/issues">report an issue on GitHub</a>.</p>
-        </section>
-      </article>
-
-      <!-- Update these links if the order of the guide changes. -->
-      <nav class="page-navigation" aria-label="Previous and next pages">
-        <a href="figures.html"><span>Previous</span>Figures</a>
-        <a class="next-page" href="index.html"><span>Back to</span>Introduction</a>
-      </nav>
-      <footer class="site-footer">
-        <p>EIDORA: The Embedding Space Explorer</p>
-      </footer>
-    </main>
-  </div>
+<footer class="footer">EIDORA · The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#installation">EIDORA will not install or open</a>
+<a href="#project">A project is missing or will not open</a>
+<a href="#example">The MET example does not finish downloading</a>
+<a href="#items">Items is empty or Discovery is unavailable</a>
+<a href="#matching">Media or metadata records do not match</a>
+<a href="#jobs">A model, preview, or calculation fails</a>
+<a href="#canvas">The map is blank or looks unexpected</a>
+<a href="#figures">Figures is unavailable or the export looks wrong</a>
+<a href="#report">Collect a useful problem report</a></nav></aside>
+</div>
 </body>
 </html>

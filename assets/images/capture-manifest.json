@@ -1,0 +1,817 @@
+{
+  "application_version": "0.3.0",
+  "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+  "qt_version": "6.11.2",
+  "renderer": "Qt real widgets / Fusion / Arial 16 logical px / light / 2x; capture platform recorded per image",
+  "review_stage": "Documentation capture method approved; local review",
+  "isolation": "Read-only in-memory fixtures, isolated QSettings, no personal projects/preferences; Python socket connections blocked.",
+  "capture_scope": "Real form/controller renders, not native-platform appearance or end-to-end app validation.",
+  "fixture_hashes": {
+    "assets/examples/linking-vectors.csv": "1f15747046e1cd76fb6b75a9287fed5b954a113a879636c607329e8109b8c1a5",
+    "assets/examples/linking-metadata.csv": "64a73af34afa855767a1ee455469dc1ce47172479518819ccf49eaaec80a25d5",
+    "assets/examples/discovery-example.csv": "4e1f71edfa5d0b24205469e1b6a3e81c07b4ab671d050a78bd8f0630031bdfad"
+  },
+  "images": [
+    {
+      "file": "project-chooser.png",
+      "logical_size": [
+        880,
+        420
+      ],
+      "pixel_size": [
+        1760,
+        840
+      ],
+      "targets": {
+        "button_new_project": [
+          20,
+          298,
+          180,
+          26
+        ],
+        "list_projects": [
+          244,
+          54,
+          612,
+          308
+        ],
+        "button_open_project": [
+          736,
+          374,
+          120,
+          26
+        ],
+        "button_import_project": [
+          20,
+          336,
+          180,
+          26
+        ]
+      },
+      "visible_text": [
+        "EIDORA logo",
+        "EIDORA",
+        "Select a project to open",
+        "New Project",
+        "Open a project folder in place or extract a project ZIP into your project storage",
+        "Open Project…",
+        "More Options...",
+        "Projects",
+        "MET_Example\n/example/projects/MET_Example",
+        "Botanical_collection\n/example/projects/Botanical_collection",
+        "/example/projects/MET_Example",
+        "MET_Example",
+        "Actions for MET_Example",
+        "...",
+        "/example/projects/Botanical_collection",
+        "Botanical_collection",
+        "Actions for Botanical_collection",
+        "Open"
+      ],
+      "fixture_state": "Two example projects; first project selected; only /example/projects paths.",
+      "fixture_sizing": {
+        "branding_width": 220,
+        "reason": "Keep the chooser instruction on one line; fixture-only geometry."
+      },
+      "source_hashes": {
+        "src/MainWindow/controllers/project_chooser_controller.py": "406bc7d51623090bc38a9b092cdaf887227ba5ecfb1b453729ee99208161f20b",
+        "src/MainWindow/controllers/project_chooser_row.py": "cbc7c2efe839dbbf5b93fa08c0f52678db3599bc7f9f7f056951e2ebd5c7e68e",
+        "src/MainWindow/ui/project_chooser.ui": "ff8a143728530b4ed762b56601687ab85491aeecfa10020dd59f571ec36ed9f4",
+        "src/shared/qt/icons.py": "6ad5c839c73ff9f78e103557534af52d60bdbc22e34eefaad5586eb5327da631",
+        "src/shared/qt/panel_controller.py": "315f1e9067033f7dd863619ad989b4f8105ed07e46acd8706e56a79ac30f7806",
+        "src/shared/qt/theme.py": "0791961b2ed354c9281bdb6c8311e2575c4a1f90c2443284746d9d740d3aa8af",
+        "src/shared/qt/ui_loader.py": "423f180de24616511c68609adc4857ae54956ce76c3b406f342607ef97f59a0f"
+      },
+      "image_sha256": "15475c68f140106b98366075a51bc2d257c60bc9dc17a4d90d53afaffc9160b3",
+      "capture_platform": "offscreen",
+      "render_style": "Fusion / Arial 16 logical px / light / 2x"
+    },
+    {
+      "file": "metadata-link.png",
+      "logical_size": [
+        760,
+        720
+      ],
+      "pixel_size": [
+        1520,
+        1440
+      ],
+      "targets": {
+        "combo_source_column": [
+          16,
+          159,
+          360,
+          26
+        ],
+        "combo_target_column": [
+          384,
+          159,
+          360,
+          26
+        ],
+        "label_match_coverage": [
+          16,
+          555,
+          728,
+          18
+        ],
+        "table_match_preview": [
+          16,
+          233,
+          728,
+          234
+        ],
+        "label_preview_count": [
+          16,
+          473,
+          728,
+          18
+        ],
+        "button_link": [
+          642,
+          678,
+          102,
+          26
+        ]
+      },
+      "visible_text": [
+        "Botanical catalogue → Items",
+        "catalogue_number → catalogue_number",
+        "From table",
+        "Items",
+        "Botanical catalogue",
+        "To table",
+        "Source column",
+        "Choose the source field whose values will be matched",
+        "Column in source table",
+        "catalogue_number",
+        "title",
+        "object_type",
+        "year",
+        "Target column",
+        "Choose the target field to match against the source values",
+        "Column in target table",
+        "id",
+        "Preview",
+        "Show",
+        "Preview records",
+        "All records (5)",
+        "Unmatched (1)",
+        "Multiple matches (0)",
+        "1",
+        "BOT-001",
+        "2",
+        "BOT-002",
+        "3",
+        "BOT-003",
+        "4",
+        "BOT-004",
+        "5",
+        "BOT-005",
+        "No match",
+        "Preview: 5/5 rows",
+        "Matching tools",
+        "Partly Matched (4/5)",
+        "Linked fields can contain multiple values",
+        "Link all matching records when a value has multiple matches",
+        "Values must match exactly, including letter case. Unmatched records stay unlinked. Existing links are preserved.",
+        "Cancel",
+        "Link Records"
+      ],
+      "fixture_state": "Botanical catalogue → Items by catalogue_number. Four matches; BOT-005 has no Item; linking not applied.",
+      "fixture_sizing": {
+        "requested_dialog": [
+          760,
+          720
+        ],
+        "preview_minimum_height": 184,
+        "reason": "Keep every example row and its count visible; no hidden rows or reduced fonts."
+      },
+      "source_hashes": {
+        "src/MetadataArea/controllers/link_tables_dialog_controller.py": "b47806d8b63980ab1b724a87c3e4775b9bfc00a368234325dcc4658c5e9490a4",
+        "src/MetadataArea/ui/link_tables_dialog.ui": "5564fbcccd27c6415417fe4a29db07c720d9c849bfc4ff9849c47bf3a9c77adb",
+        "src/shared/qt/icons.py": "6ad5c839c73ff9f78e103557534af52d60bdbc22e34eefaad5586eb5327da631",
+        "src/shared/qt/panel_controller.py": "315f1e9067033f7dd863619ad989b4f8105ed07e46acd8706e56a79ac30f7806",
+        "src/shared/qt/table_preview.py": "439ea259ed33d9796c17c79eb09279e61a48aa1e30f1d4d420c6f9c027373440",
+        "src/shared/qt/theme.py": "0791961b2ed354c9281bdb6c8311e2575c4a1f90c2443284746d9d740d3aa8af",
+        "src/shared/qt/ui_loader.py": "423f180de24616511c68609adc4857ae54956ce76c3b406f342607ef97f59a0f"
+      },
+      "image_sha256": "aae1de18b25d42e76a6bec0e401b049e73a4ba62bc65791ad8ae9bd0092b03e1",
+      "capture_platform": "offscreen",
+      "render_style": "Fusion / Arial 16 logical px / light / 2x"
+    },
+    {
+      "file": "canvas-tools.png",
+      "logical_size": [
+        39,
+        148
+      ],
+      "pixel_size": [
+        78,
+        296
+      ],
+      "targets": {
+        "button_pan_tool": [
+          4,
+          0,
+          31,
+          31
+        ],
+        "button_selection_tool": [
+          4,
+          37,
+          31,
+          31
+        ],
+        "button_zoom_tool": [
+          4,
+          74,
+          31,
+          31
+        ],
+        "button_lasso_tool": [
+          4,
+          111,
+          31,
+          31
+        ]
+      },
+      "visible_text": [
+        "Drag to move the canvas",
+        "Pan mode",
+        "Select items on the canvas",
+        "Item selection",
+        "Zoom the canvas",
+        "Zoom mode",
+        "Draw a lasso to select items",
+        "Lasso selection"
+      ],
+      "fixture_state": "Four mode buttons in native vertical order; Pan selected. Detail of the upper tool group, no canvas or project loaded.",
+      "fixture_sizing": {
+        "reason": "Toolbar width resolved by the real Discovery parent layout. Capture the upper mode group only, excluding the spacer and action buttons; no forced toolbar width."
+      },
+      "source_hashes": {
+        "src/DiscoveryArea/controllers/canvas_tools_panel_controller.py": "9117bf7d8d8bfcafe6758b980883252fc6cc3ef61063f01c0864013f0866c154",
+        "src/DiscoveryArea/ui/canvas_tools.ui": "c09f2c210330dc901af5367f710d0f092fed647b4cfd0837c5749af43a28c56f",
+        "src/DiscoveryArea/ui/discovery_area.ui": "6bdbe5741d5490da46b8d2ec38831ff63e583e24627513cb014217dc444ed6b9",
+        "src/shared/icons/material/canvas_fit.svg": "b92231095b1ee64a749dfeda7062bfe363716f4f4c0ee35b1d6204fe1062fe6b",
+        "src/shared/icons/material/canvas_lasso.svg": "414b463c91c505e8f1afb5c56b2e5db7e3b2eb906700907673bf3742eb200dbb",
+        "src/shared/icons/material/canvas_pan.svg": "f8ba9915fed06b6fec3e68648ea3b76fead83e518122b99dd8bf279d949e2a3e",
+        "src/shared/icons/material/canvas_zoom.svg": "570ba470cf032656b12a848cb88084ebdbd85f58734dbacafb84ffd2fe1d9fcb",
+        "src/shared/icons/material/fill_color.svg": "b2f29de36deeea5047d20cba755efcdfe3794c29efdb70748b4db839cf61394c",
+        "src/shared/icons/material/find_item.svg": "054a14230b8ee652d7a2857b14f97f1596cf6afe8a84104ca9ff676833842acc",
+        "src/shared/icons/material/quick_export.svg": "14e3b65beb17861a5c6e27fbe073225a3fedcae7c8a05601c3c3dc37ef8e48e5",
+        "src/shared/icons/material/select.svg": "efb9a7759f19abb9c0a5cc3d9122279f8b02fe48f2b09564cc58930ce5cd1943",
+        "src/shared/qt/icons.py": "6ad5c839c73ff9f78e103557534af52d60bdbc22e34eefaad5586eb5327da631",
+        "src/shared/qt/panel_controller.py": "315f1e9067033f7dd863619ad989b4f8105ed07e46acd8706e56a79ac30f7806",
+        "src/shared/qt/theme.py": "0791961b2ed354c9281bdb6c8311e2575c4a1f90c2443284746d9d740d3aa8af",
+        "src/shared/qt/ui_loader.py": "423f180de24616511c68609adc4857ae54956ce76c3b406f342607ef97f59a0f"
+      },
+      "image_sha256": "92ccc87a25fd30eb99f63f9381e793bccdb51dd2ef553770ddea7f4a03331d6f",
+      "capture_platform": "offscreen",
+      "render_style": "Fusion / Arial 16 logical px / light / 2x"
+    },
+    {
+      "file": "preview-settings.png",
+      "logical_size": [
+        600,
+        440
+      ],
+      "pixel_size": [
+        1200,
+        880
+      ],
+      "targets": {
+        "combo_preview_kind": [
+          16,
+          93,
+          276,
+          26
+        ],
+        "edit_thumbnail_variant_name": [
+          308,
+          93,
+          276,
+          25
+        ],
+        "tree_parameters": [
+          16,
+          131,
+          568,
+          201
+        ],
+        "button_run_thumbnail_processing": [
+          458,
+          398,
+          126,
+          26
+        ]
+      },
+      "visible_text": [
+        "Botanical videos",
+        "Video clips · 24 linked files",
+        "Asset type",
+        "Still frames",
+        "Video clips",
+        "Animated GIFs",
+        "Output name",
+        "Clips 5s",
+        "Basic",
+        "Advanced",
+        "Shorter sources use their available duration",
+        "Duration",
+        "5 s",
+        "Position",
+        "Beginning",
+        "Middle",
+        "End",
+        "Random",
+        "Mute video clip",
+        "256 px maximum · 24 fps maximum · Compact quality\nAudio included when available · AAC · mono · 48 kbit/s",
+        "Restore basic and advanced defaults for this processing option",
+        "Defaults",
+        "Cancel",
+        "Create Previews"
+      ],
+      "fixture_state": "24 linked example videos; video-clip preview settings. No processing job submitted.",
+      "fixture_sizing": {
+        "requested_dialog": [
+          600,
+          440
+        ],
+        "reason": "Keep output name and codec summary readable; advanced settings collapsed using the real tree control."
+      },
+      "source_hashes": {
+        "src/MediaArea/controllers/new_thumbnails_dialog_controller.py": "44191abbd713540a277708517b65e8c878d8270b0acfbb2ef6a6acf881fd1458",
+        "src/MediaArea/controllers/preview_parameters_panel_controller.py": "689a71e8282c6b54473bc8b7f23df45e385dde09c47c4c96030ea7595d25889c",
+        "src/MediaArea/ui/new_thumbnails_dialog.ui": "030182418bdcb1c7852a03bb92766490960443b945409e20c1b17cdca09716a9",
+        "src/shared/qt/icons.py": "6ad5c839c73ff9f78e103557534af52d60bdbc22e34eefaad5586eb5327da631",
+        "src/shared/qt/panel_controller.py": "315f1e9067033f7dd863619ad989b4f8105ed07e46acd8706e56a79ac30f7806",
+        "src/shared/qt/theme.py": "0791961b2ed354c9281bdb6c8311e2575c4a1f90c2443284746d9d740d3aa8af",
+        "src/shared/qt/ui_loader.py": "423f180de24616511c68609adc4857ae54956ce76c3b406f342607ef97f59a0f"
+      },
+      "image_sha256": "553c0b5c0a2613f2729cd40c9716b5799ddfc6d69d206b052cb3aa296ec3d387",
+      "capture_platform": "offscreen",
+      "render_style": "Fusion / Arial 16 logical px / light / 2x"
+    },
+    {
+      "file": "figure-settings.png",
+      "logical_size": [
+        440,
+        470
+      ],
+      "pixel_size": [
+        880,
+        940
+      ],
+      "targets": {
+        "panel_page_buttons": [
+          4,
+          37,
+          250,
+          26
+        ],
+        "tree_figure_parameters": [
+          4,
+          70,
+          432,
+          365
+        ]
+      },
+      "visible_text": [
+        "Figure Settings",
+        "Open figure settings options",
+        "...",
+        "Layout",
+        "Text",
+        "Markers",
+        "Legend",
+        "Main Figure",
+        "Subplots",
+        "Axes",
+        "Comparison uses a fixed page size. Compact calculates the page height. Custom retains the earlier layout behavior.",
+        "Comparison",
+        "Compact (auto height)",
+        "Custom (saved layout)",
+        "Exact exported figure size, including margins, titles, captions and legends",
+        "1050 px",
+        "802 px",
+        "Reserve all grid cells, including empty ones, inside the final figure",
+        "1",
+        "Reserve common space for outside legends and labels so plot boxes align. Use stretch fit for equal plot dimensions.",
+        "none",
+        "guidelines",
+        "map",
+        "Set the exported size for this layout. Layout changes update this value.",
+        "28 px",
+        "Main Figure options",
+        "<a href=\"toggle\" style=\"color: #0000ff\">advanced</a>",
+        "Subplots options",
+        "Axes options",
+        "Apply to the selected figure",
+        "apply",
+        "export"
+      ],
+      "fixture_state": "Real figure settings panel for a new journal figure; no saved project.",
+      "fixture_sizing": {},
+      "source_hashes": {
+        "src/FiguresArea/controllers/figure_settings_panel_controller.py": "dd0578766cb39d29c6beafd0d6b15bdff57e94ce7278778d037202f09031796a",
+        "src/FiguresArea/ui/plot_settings_panel.ui": "9cd0bec9daa703a549c4e441e141809f35e16f90a67cd82a6ca94dea4f5cc526",
+        "src/shared/qt/icons.py": "6ad5c839c73ff9f78e103557534af52d60bdbc22e34eefaad5586eb5327da631",
+        "src/shared/qt/panel_controller.py": "315f1e9067033f7dd863619ad989b4f8105ed07e46acd8706e56a79ac30f7806",
+        "src/shared/qt/theme.py": "0791961b2ed354c9281bdb6c8311e2575c4a1f90c2443284746d9d740d3aa8af",
+        "src/shared/qt/ui_loader.py": "423f180de24616511c68609adc4857ae54956ce76c3b406f342607ef97f59a0f"
+      },
+      "image_sha256": "240154eb391cfff7c177f6fc68dfb0e1b7970043b6b0eabbd4621311269cdff1",
+      "capture_platform": "offscreen",
+      "render_style": "Fusion / Arial 16 logical px / light / 2x"
+    },
+    {
+      "capture_platform": "cocoa",
+      "render_style": "Fusion / Arial 16 logical px / light / 2x",
+      "file": "discovery-lasso.png",
+      "logical_size": [
+        642,
+        541
+      ],
+      "pixel_size": [
+        1284,
+        1082
+      ],
+      "targets": {
+        "button_lasso_tool": [
+          6,
+          145,
+          31,
+          31
+        ],
+        "lasso_corner_handle": [
+          234,
+          274,
+          24,
+          24
+        ]
+      },
+      "visible_text": [
+        "Tooltip",
+        "Configure item tooltips",
+        "Tooltip settings",
+        "▾",
+        "Pins",
+        "Configure pins",
+        "Pins settings",
+        "Previews",
+        "Configure Preview Assets",
+        "Preview Assets settings",
+        "Choose a camera view",
+        ":",
+        "Apply camera preset; settings are copied into the current view",
+        "Camera preset",
+        "center fit",
+        "Save camera preset",
+        "Choose a snapshot aspect ratio",
+        "Set snapshot aspect ratio",
+        "Snapshot crop ratio",
+        "Free",
+        "1:1",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "16:9",
+        "Hide crop bars",
+        "Drag to move the canvas",
+        "Pan mode",
+        "Select items on the canvas",
+        "Item selection",
+        "Zoom the canvas",
+        "Zoom mode",
+        "Draw a lasso to select items",
+        "Lasso selection",
+        "Fit the projection in the view",
+        "Fit canvas to items",
+        "Find an item on the canvas",
+        "Find item",
+        "Choose the canvas background color",
+        "Canvas background color",
+        "Export the current canvas view",
+        "Quick canvas export",
+        "Discovery canvas loading…"
+      ],
+      "fixture_state": "The same synthetic projection in Lasso mode with a saved example area. The area is loaded into the real native overlay renderer; no project or group is written.",
+      "fixture_sizing": {
+        "reason": "Actual Discovery parent and splitters; unrelated panels collapsed for this detail. No control relayout or renderer patch.",
+        "backend": "qtquick_native_v6_item_native_thumbnails",
+        "native_binary_sha256": "eb97f9e662bfeef14c8e360fc0d5da4cece6fe5597b5b9489c1373ca95612baa",
+        "uploaded_points": 72,
+        "completed_frames": 3,
+        "colored_framebuffer_pixels": 15080,
+        "fixture": "assets/examples/discovery-example.csv",
+        "logical_font_pixels": 16,
+        "lasso_frame_changed": true
+      },
+      "source_hashes": {
+        "src/DiscoveryArea/canvas/quick/discovery_canvas_native.qml": "f6f5e566ae933bf7b18e2e590d7b7430291714f10f8d288c038a17a8c70b7194",
+        "src/DiscoveryArea/canvas/style_preparation.py": "97f0e3f90f601b8d5b3058f9f3e1095b98785aeb005cc5cc922f6976a864f4d5",
+        "src/DiscoveryArea/canvas/widget.py": "b907902db2df2382ab408bf536eb8249b397a854266162fca24772077eed2959",
+        "src/DiscoveryArea/controllers/appearance_panel_controller.py": "1b4064a1d1ffff328daaea870d4b18caadb0791910756abd334a8254eb6f0d24",
+        "src/DiscoveryArea/controllers/canvas_layers_panel_controller.py": "1bef92b4021f931a93f9ac4293f11a8719f6505f6c49217dfe668b7d63166d98",
+        "src/DiscoveryArea/controllers/canvas_tools_panel_controller.py": "9117bf7d8d8bfcafe6758b980883252fc6cc3ef61063f01c0864013f0866c154",
+        "src/DiscoveryArea/ui/appearance_panel.ui": "87a334894391228d41709b9dace820b1c440569340b6fbecd3a2a72d28e61273",
+        "src/DiscoveryArea/ui/canvas_layers.ui": "f712885260ea428743cd3a7e81c8bbcefaaa63c3437120a3127f7a245847f65a",
+        "src/DiscoveryArea/ui/canvas_tools.ui": "c09f2c210330dc901af5367f710d0f092fed647b4cfd0837c5749af43a28c56f",
+        "src/DiscoveryArea/ui/discovery_area.ui": "6bdbe5741d5490da46b8d2ec38831ff63e583e24627513cb014217dc444ed6b9",
+        "src/shared/qt/icons.py": "6ad5c839c73ff9f78e103557534af52d60bdbc22e34eefaad5586eb5327da631",
+        "src/shared/qt/panel_controller.py": "315f1e9067033f7dd863619ad989b4f8105ed07e46acd8706e56a79ac30f7806",
+        "src/shared/qt/theme.py": "0791961b2ed354c9281bdb6c8311e2575c4a1f90c2443284746d9d740d3aa8af",
+        "src/shared/qt/ui_loader.py": "423f180de24616511c68609adc4857ae54956ce76c3b406f342607ef97f59a0f"
+      },
+      "image_sha256": "805abcd3511fcf5fd27ff4748d69c6de098a1cdd138234e3e58d9e9c109a35d9"
+    },
+    {
+      "capture_platform": "cocoa",
+      "render_style": "Fusion / Arial 16 logical px / light / 2x",
+      "file": "discovery-colors.png",
+      "logical_size": [
+        820,
+        420
+      ],
+      "pixel_size": [
+        1640,
+        840
+      ],
+      "targets": {
+        "combo_point_color_column": [
+          525,
+          185,
+          285,
+          26
+        ],
+        "table_point_colors": [
+          525,
+          217,
+          285,
+          167
+        ],
+        "documentation_native_canvas": [
+          41,
+          2,
+          463,
+          416
+        ]
+      },
+      "visible_text": [
+        "Appearance",
+        "Open appearance options",
+        "...",
+        "Points",
+        "Borders",
+        "Previews",
+        "Point Size",
+        "Use one point size",
+        "Single",
+        "Size points by metadata",
+        "Mapped",
+        "8",
+        "Fill Color",
+        "Use one point color",
+        "Color points by metadata",
+        "Color points using rules",
+        "Custom",
+        "Metadata",
+        "Object type",
+        "Click a swatch to edit",
+        "33.3%",
+        "Flower",
+        "Leaf",
+        "Seed",
+        "Choose colors… (Custom)",
+        "Choose color preset",
+        "Save this palette",
+        "Save color palette",
+        "Point opacity",
+        ":",
+        "Opacity: transparent to opaque",
+        "100%",
+        "Drag to move the canvas",
+        "Pan mode",
+        "Select items on the canvas",
+        "Item selection",
+        "Zoom the canvas",
+        "Zoom mode",
+        "Draw a lasso to select items",
+        "Lasso selection",
+        "Fit the projection in the view",
+        "Fit canvas to items",
+        "Find an item on the canvas",
+        "Find item",
+        "Choose the canvas background color",
+        "Canvas background color",
+        "Export the current canvas view",
+        "Quick canvas export"
+      ],
+      "fixture_state": "72 synthetic Items; Object type mapped to three colors through the real appearance style builder and native renderer. Example coordinates, not research results.",
+      "fixture_sizing": {
+        "reason": "Actual parent layout with unrelated panes hidden for this focused detail; native splitter and all control sizing preserved.",
+        "backend": "qtquick_native_v6_item_native_thumbnails",
+        "native_binary_sha256": "eb97f9e662bfeef14c8e360fc0d5da4cece6fe5597b5b9489c1373ca95612baa",
+        "uploaded_points": 72,
+        "completed_frames": 3,
+        "colored_framebuffer_pixels": 14742,
+        "fixture": "assets/examples/discovery-example.csv",
+        "logical_font_pixels": 16,
+        "requested_size": [
+          820,
+          420
+        ],
+        "aligned_panel_edges": [
+          0,
+          420
+        ],
+        "panel_widths": [
+          506,
+          305
+        ]
+      },
+      "source_hashes": {
+        "src/DiscoveryArea/canvas/quick/discovery_canvas_native.qml": "f6f5e566ae933bf7b18e2e590d7b7430291714f10f8d288c038a17a8c70b7194",
+        "src/DiscoveryArea/canvas/style_preparation.py": "97f0e3f90f601b8d5b3058f9f3e1095b98785aeb005cc5cc922f6976a864f4d5",
+        "src/DiscoveryArea/canvas/widget.py": "b907902db2df2382ab408bf536eb8249b397a854266162fca24772077eed2959",
+        "src/DiscoveryArea/controllers/appearance_panel_controller.py": "1b4064a1d1ffff328daaea870d4b18caadb0791910756abd334a8254eb6f0d24",
+        "src/DiscoveryArea/controllers/canvas_layers_panel_controller.py": "1bef92b4021f931a93f9ac4293f11a8719f6505f6c49217dfe668b7d63166d98",
+        "src/DiscoveryArea/controllers/canvas_tools_panel_controller.py": "9117bf7d8d8bfcafe6758b980883252fc6cc3ef61063f01c0864013f0866c154",
+        "src/DiscoveryArea/ui/appearance_panel.ui": "87a334894391228d41709b9dace820b1c440569340b6fbecd3a2a72d28e61273",
+        "src/DiscoveryArea/ui/canvas_layers.ui": "f712885260ea428743cd3a7e81c8bbcefaaa63c3437120a3127f7a245847f65a",
+        "src/DiscoveryArea/ui/canvas_tools.ui": "c09f2c210330dc901af5367f710d0f092fed647b4cfd0837c5749af43a28c56f",
+        "src/DiscoveryArea/ui/discovery_area.ui": "6bdbe5741d5490da46b8d2ec38831ff63e583e24627513cb014217dc444ed6b9",
+        "src/shared/qt/icons.py": "6ad5c839c73ff9f78e103557534af52d60bdbc22e34eefaad5586eb5327da631",
+        "src/shared/qt/panel_controller.py": "315f1e9067033f7dd863619ad989b4f8105ed07e46acd8706e56a79ac30f7806",
+        "src/shared/qt/theme.py": "0791961b2ed354c9281bdb6c8311e2575c4a1f90c2443284746d9d740d3aa8af",
+        "src/shared/qt/ui_loader.py": "423f180de24616511c68609adc4857ae54956ce76c3b406f342607ef97f59a0f"
+      },
+      "image_sha256": "3e393517ba75a550df5a7957cb40fc92aab08800134d4c6bfe47bf10190f0cb9"
+    },
+    {
+      "capture_platform": "offscreen",
+      "render_style": "Fusion / Arial 16 logical px / light / 2x",
+      "file": "vector-reduction.png",
+      "logical_size": [
+        600,
+        466
+      ],
+      "pixel_size": [
+        1200,
+        932
+      ],
+      "targets": {
+        "combo_reduction_method": [
+          16,
+          92,
+          276,
+          26
+        ],
+        "spin_reduction_dimensions": [
+          291,
+          213,
+          274,
+          30
+        ],
+        "label_reduction_storage": [
+          16,
+          344,
+          568,
+          18
+        ]
+      },
+      "visible_text": [
+        "Botanical vectors",
+        "96 vectors · 64 dimensions",
+        "Method",
+        "PCA",
+        "UMAP",
+        "Metric MDS",
+        "Output name",
+        "Botanical vectors (PCA_16)",
+        "Retains major variation. Retained variance does not measure cluster quality.",
+        "Basic",
+        "Advanced",
+        "Output dimensions for analysis; reducing dimensions changes the relationships used by clustering",
+        "Dimensions",
+        "16",
+        "Fit PCA in batches to limit memory use. Results are approximate.",
+        "Incremental PCA",
+        "Estimated vector values only; excludes metadata and saved transforms. Temporary disk space is required.",
+        "Vector size: 24.6 KB → 6.1 KB",
+        "Creates new vector data. The source stays unchanged; progress appears on the new card.",
+        "Restore reduction parameters",
+        "Defaults",
+        "Cancel",
+        "Create Reduced Vector Data"
+      ],
+      "fixture_state": "Example 96×64 float32 vector set; PCA configured for 16 dimensions. No calculation submitted.",
+      "fixture_sizing": {
+        "requested_size": [
+          600,
+          466
+        ],
+        "reason": "Show both Basic and Advanced rows, output name and vector-size estimate without clipping."
+      },
+      "source_hashes": {
+        "src/EmbeddingsArea/controllers/reduction_dialog_controller.py": "76712c05d2a8ae8b9efaee3e475e697c111c5c71aeb4e0a1ab93409cd3dec512",
+        "src/EmbeddingsArea/reduction/parameters.py": "145aeccc12ee7473352597597aeedad7823cda74aef9beec2c208584f056b2b2",
+        "src/EmbeddingsArea/ui/reduction_dialog.ui": "7b3d6eab2aaef9cc2a2303e611b5327fd1341c0325eddae26d566de39b32edf1",
+        "src/shared/qt/icons.py": "6ad5c839c73ff9f78e103557534af52d60bdbc22e34eefaad5586eb5327da631",
+        "src/shared/qt/panel_controller.py": "315f1e9067033f7dd863619ad989b4f8105ed07e46acd8706e56a79ac30f7806",
+        "src/shared/qt/theme.py": "0791961b2ed354c9281bdb6c8311e2575c4a1f90c2443284746d9d740d3aa8af",
+        "src/shared/qt/ui_loader.py": "423f180de24616511c68609adc4857ae54956ce76c3b406f342607ef97f59a0f"
+      },
+      "image_sha256": "f20762c166b0340d13b8aa954bbefa9d22f540e19da99213424c597c1f0063b9"
+    },
+    {
+      "capture_platform": "offscreen",
+      "render_style": "Fusion / Arial 16 logical px / light / 2x",
+      "file": "group-export.png",
+      "logical_size": [
+        800,
+        720
+      ],
+      "pixel_size": [
+        1600,
+        1440
+      ],
+      "targets": {
+        "tabs_export_groups": [
+          16,
+          72,
+          380,
+          200
+        ],
+        "combo_export_memberships": [
+          601,
+          158,
+          183,
+          26
+        ],
+        "table_export_group_preview": [
+          16,
+          312,
+          768,
+          239
+        ]
+      },
+      "visible_text": [
+        "Groups in this project",
+        "2 of 2 groups selected",
+        "All",
+        "Botanical overview",
+        "Format",
+        "CSV",
+        "TSV",
+        "JSON",
+        "XML",
+        "Identifier",
+        "Internal metadata ID",
+        "Catalogue number",
+        "Organize by",
+        "Items",
+        "Groups",
+        "Memberships",
+        "Lists",
+        "True/false columns",
+        "Cluster numbers",
+        "One row per item, with a list of groups in each source column. Items without memberships get an empty list.",
+        "Preview",
+        "BOT-001",
+        "[\"Leaf studies\"]",
+        "BOT-002",
+        "BOT-003",
+        "[\"Leaf studies\", \"Flower studies\"]",
+        "BOT-004",
+        "[\"Flower studies\"]",
+        "Preview: 4/4 rows · 4 unique items",
+        "1 CSV file · organized by items",
+        "Cancel",
+        "Export…"
+      ],
+      "fixture_state": "Two overlapping Manual groups, four example Items, five memberships. Lists preserve BOT-003 in both groups. Read-only preview; nothing exported.",
+      "fixture_sizing": {
+        "requested_size": [
+          800,
+          720
+        ],
+        "reason": "Respect the real minimum width and expand both example groups, layout help and all four output rows."
+      },
+      "source_hashes": {
+        "src/MetadataArea/controllers/metadata_groups_export_dialog_controller.py": "5b08640d807258ea165d2557d56c36669d79f1da9784594a273eb1d760aee566",
+        "src/MetadataArea/controllers/metadata_groups_export_selection_panel_controller.py": "b2fd1cc5d23c135e709eef70c294c18883badfef0f55d493d690a22c015dbebd",
+        "src/MetadataArea/ui/metadata_groups_export_dialog.ui": "f90233df4d075c631e0ce4951fa03c48808873a32379ca81f4befca49ab69ccf",
+        "src/shared/qt/icons.py": "6ad5c839c73ff9f78e103557534af52d60bdbc22e34eefaad5586eb5327da631",
+        "src/shared/qt/panel_controller.py": "315f1e9067033f7dd863619ad989b4f8105ed07e46acd8706e56a79ac30f7806",
+        "src/shared/qt/table_preview.py": "439ea259ed33d9796c17c79eb09279e61a48aa1e30f1d4d420c6f9c027373440",
+        "src/shared/qt/theme.py": "0791961b2ed354c9281bdb6c8311e2575c4a1f90c2443284746d9d740d3aa8af",
+        "src/shared/qt/ui_loader.py": "423f180de24616511c68609adc4857ae54956ce76c3b406f342607ef97f59a0f"
+      },
+      "image_sha256": "2eef6711adf5a857cc0abf45b6a35e3629498d2c1bc830bf1639d8bf4b37e87c"
+    }
+  ]
+}

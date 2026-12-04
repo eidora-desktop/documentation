@@ -1,0 +1,5 @@
+
+# Earlier local design experiments; maintained docs live at the root.
+/prototypes/
+__pycache__/
+*.pyc

@@ -1,115 +1,88 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Set up EIDORA on your computer and prepare to open the application.">
-  <title>Installation · EIDORA Documentation</title>
-  <link rel="icon" href="assets/brand/eidora_icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Install EIDORA on your computer and open the project chooser.">
+<title>Installation · EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/brand/eidora_icon.svg">
+<script src="navigation.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <!-- Shared header: keep this the same in every HTML file. -->
-  <header class="site-header">
-    <div class="site-identity">
-      <a class="brand" href="index.html" aria-label="EIDORA documentation home">
-        <img class="brand-icon" src="assets/brand/eidora_icon.svg" alt="" width="36" height="36">
-        <img class="brand-wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA" width="120">
-      </a>
-      <span class="site-label">Documentation</span>
-    </div>
-    <a class="website-link" href="https://www.eidora.org/">EIDORA website <span aria-hidden="true">&nbsp;↗</span></a>
-  </header>
-
-  <div class="docs-layout">
-    <!-- Shared sidebar: update all pages when adding or renaming a link.
-         Only this page's link should have aria-current="page". -->
-    <aside class="sidebar">
-      <nav aria-label="Documentation">
-          <div class="nav-group">
-            <h2 class="nav-heading">Getting started</h2>
-            <ul>
-              <li><a href="index.html">Introduction</a></li>
-              <li><a href="installation.html" aria-current="page">Installation</a></li>
-              <li><a href="quick-start.html">Quick start</a></li>
-            </ul>
-          </div>
-          <div class="nav-group">
-            <h2 class="nav-heading">Workspaces</h2>
-            <ul>
-              <li><a href="assets.html">Assets</a></li>
-              <li><a href="metadata.html">Metadata</a></li>
-              <li><a href="embeddings.html">Embeddings</a></li>
-              <li><a href="discovery.html">Discovery</a></li>
-              <li><a href="figures.html">Figures</a></li>
-            </ul>
-          </div>
-          <div class="nav-group">
-            <h2 class="nav-heading">Help</h2>
-            <ul>
-              <li><a href="troubleshooting.html">Troubleshooting</a></li>
-            </ul>
-          </div>
-      </nav>
-    </aside>
-
-    <!-- Main documentation content: edit the text and sections below. -->
-    <main id="main-content" class="document" tabindex="-1">
-      <article aria-labelledby="page-title">
-        <header>
-          <p class="eyebrow">User guide / Getting started</p>
-          <h1 id="page-title">Installation</h1>
-          <p class="lead">Set up EIDORA on your computer and prepare to open the application.</p>
-        </header>
-
-        <!-- Remove this notice when the page is ready for readers. -->
-        <aside class="draft-note" aria-label="Documentation status">
-          <p><strong>Documentation in progress.</strong> This page contains placeholder text for a future guide.</p>
-        </aside>
-
-        <nav class="page-contents" aria-label="On this page">
-          <h2>On this page</h2>
-          <ul>
-              <li><a href="#before-you-begin">Before you begin</a></li>
-              <li><a href="#install-eidora">Install EIDORA</a></li>
-              <li><a href="#first-launch">First launch</a></li>
-          </ul>
-        </nav>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="before-you-begin" aria-labelledby="before-you-begin-title">
-          <h2 id="before-you-begin-title">Before you begin</h2>
-          <p class="placeholder">Placeholder: List the supported operating systems and hardware requirements for the documented release. Explain any preparation needed before installation.</p>
-        </section>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="install-eidora" aria-labelledby="install-eidora-title">
-          <h2 id="install-eidora-title">Install EIDORA</h2>
-          <p>Visit the <a href="https://www.eidora.org/#downloads">EIDORA downloads page</a> for release availability.</p>
-          <h3>macOS</h3><p class="placeholder">Placeholder: Describe how to choose the appropriate download, install EIDORA, and launch it on macOS.</p>
-          <h3>Windows</h3><p class="placeholder">Placeholder: Describe how to download, install, and launch EIDORA on Windows.</p>
-          <h3>Linux</h3><p class="placeholder">Placeholder: Describe the supported installation options and how to launch EIDORA on Linux.</p>
-        </section>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="first-launch" aria-labelledby="first-launch-title">
-          <h2 id="first-launch-title">First launch</h2>
-          <p class="placeholder">Placeholder: Describe the first screen, any initial setup, and how to confirm that EIDORA is ready to use.</p>
-          <p>Continue with the <a href="quick-start.html">quick start</a>, or visit <a href="troubleshooting.html">troubleshooting</a> if you need help.</p>
-        </section>
-      </article>
-
-      <!-- Update these links if the order of the guide changes. -->
-      <nav class="page-navigation" aria-label="Previous and next pages">
-        <a href="index.html"><span>Previous</span>Introduction</a>
-        <a class="next-page" href="quick-start.html"><span>Next</span>Quick start</a>
-      </nav>
-      <footer class="site-footer">
-        <p>EIDORA: The Embedding Space Explorer</p>
-      </footer>
-    </main>
-  </div>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html" aria-current="page">Installation</a>
+<a href="quick-start.html">Quick start</a>
+<p class="nav-caption">User guide</p>
+<a href="projects.html">Projects</a>
+<a href="assets.html">Media</a>
+<a href="embeddings.html">Embeddings</a>
+<a href="metadata.html">Metadata</a>
+<a href="discovery.html">Discovery</a>
+<a href="figures.html">Figures</a>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1">
+<p class="breadcrumb">Getting started</p>
+<h1>Installation</h1>
+<p class="lead">Install EIDORA on your computer and open the project chooser.</p>
+<p class="page-meta">EIDORA 0.3.0 · Content draft for review</p>
+<details class="page-contents"><summary>On this page</summary><nav aria-label="Page sections"><a href="#download">Choose your download</a>
+<a href="#macos">macOS</a>
+<a href="#windows">Windows</a>
+<a href="#linux">Linux</a>
+<a href="#first-launch">Confirm the first launch</a>
+<a href="#updates">Check for updates</a></nav></details>
+<section id="download">
+<h2>Choose your download</h2>
+<p>Get EIDORA 0.3.0 from the <a href="https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.0">official release page</a>. Windows is distributed through the <a href="https://apps.microsoft.com/detail/9P0WFNT5DZS5">Microsoft Store</a>.</p><div class="table-scroll"><table><thead><tr><th>Computer</th><th>Download</th></tr></thead><tbody><tr><td>Mac with Apple Silicon, macOS 15 or later</td><td>macOS arm64 DMG</td></tr><tr><td>Mac with Intel processor, macOS 15 or later</td><td>macOS x86_64 DMG</td></tr><tr><td>Windows 10 or 11, x64</td><td>Microsoft Store</td></tr><tr><td>Linux x64; tested on Ubuntu 24.04</td><td>DEB or AppImage</td></tr></tbody></table></div>
+</section>
+<section id="macos">
+<h2>macOS</h2>
+<ol class="steps"><li><h3>Download the matching DMG</h3><p>Choose Apple Silicon or Intel for your Mac. If unsure, check the chip or processor in <strong>About This Mac</strong>.</p></li><li><h3>Install the application</h3><p>Open the DMG and drag EIDORA into <strong>Applications</strong>. After copying finishes, eject the disk image.</p></li><li><h3>Open EIDORA</h3><p>Launch EIDORA from Applications. If macOS asks you to confirm opening the downloaded app, confirm that it is the official EIDORA download.</p></li></ol>
+</section>
+<section id="windows">
+<h2>Windows</h2>
+<ol class="steps"><li><h3>Open the Store listing</h3><p>Follow the <a href="https://apps.microsoft.com/detail/9P0WFNT5DZS5">EIDORA Microsoft Store link</a>.</p></li><li><h3>Install EIDORA</h3><p>Use the installation action in the Store and wait for it to finish.</p></li><li><h3>Launch the app</h3><p>Open EIDORA from the Store or the Start menu.</p></li></ol>
+</section>
+<section id="linux">
+<h2>Linux</h2>
+<p>Choose the <strong>DEB</strong> for a compatible Debian/Ubuntu system, or the <strong>AppImage</strong> to keep the application as a file.</p><ul><li><strong>DEB:</strong> open the downloaded package with your software installer, install it, and launch EIDORA from the application menu.</li><li><strong>AppImage:</strong> save it in a folder you want to keep, allow execution in the file’s permissions, and open it. Permission controls vary by desktop environment.</li></ul>
+</section>
+<section id="first-launch">
+<h2>Confirm the first launch</h2>
+<p>You should see the <a href="projects.html#open">project chooser</a>. A new installation may have no projects listed. Choose the MET example to try EIDORA before bringing your own data.</p><p>If installation or launch fails, note your operating system, the downloaded file, and the exact message. See <a href="troubleshooting.html#installation">installation troubleshooting</a>.</p>
+</section>
+<section id="updates">
+<h2>Check for updates</h2>
+<p>In the main window’s settings menu, choose <strong>About EIDORA…</strong> to check your installed version and open its update controls.</p>
+<p>On Mac and Linux, <strong>Check for Updates</strong> checks the available release and offers a link to download it. Follow the release instructions to install the new version. On Windows, the update action opens the Microsoft Store; manage EIDORA updates there.</p>
+<p>Keep a project backup before moving important work to a new application version. A project bundle and any external original media together preserve the data you need to reopen it.</p>
+</section>
+<nav class="related" aria-label="Next guide"><a href="quick-start.html"><span>Next</span>Quick start</a></nav>
+<footer class="footer">EIDORA · The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#download">Choose your download</a>
+<a href="#macos">macOS</a>
+<a href="#windows">Windows</a>
+<a href="#linux">Linux</a>
+<a href="#first-launch">Confirm the first launch</a>
+<a href="#updates">Check for updates</a></nav></aside>
+</div>
 </body>
 </html>

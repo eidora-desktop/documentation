@@ -1,0 +1,79 @@
+"""Check local guide structure, links, screenshots, provenance, and privacy."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, unquote
+import hashlib
+import json
+import re
+import struct
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids, self.refs, self.images, self.current, self.sections = [], [], [], [], []
+        self.h1 = 0
+        self.feed(path.read_text())
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if 'id' in a: self.ids.append(a['id'])
+        for key in ('href', 'src'):
+            if key in a: self.refs.append(a[key])
+        if tag == 'img': self.images.append(a)
+        if tag == 'h1': self.h1 += 1
+        if tag == 'section': self.sections.append(a.get('id'))
+        if a.get('aria-current') == 'page': self.current.append(a.get('href'))
+
+paths = [*ROOT.glob('*.html'), *ROOT.glob('assets/images/*-view.html')]
+pages = {p.resolve(): Page(p) for p in paths}
+guides = [ROOT / n for g in json.loads((ROOT/'navigation.json').read_text()) for n,_ in g['pages']]
+errors, references = [], 0
+for path, page in pages.items():
+    if len(page.ids) != len(set(page.ids)): errors.append(f'Duplicate ID: {path.name}')
+    if path in guides:
+        if page.h1 != 1 or page.current != [path.name]: errors.append(f'Navigation/heading: {path.name}')
+        for anchor in page.sections:
+            if page.refs.count('#'+anchor) < 2: errors.append(f'Section contents: {path.name}#{anchor}')
+    if re.search(r'/Users/|\\Users\\|screenshot-placeholder|\bTODO\b|\bTBD\b', path.read_text()):
+        errors.append(f'Private path or unfinished content: {path.name}')
+    for ref in page.refs:
+        u = urlsplit(ref)
+        if u.scheme or u.netloc: continue
+        target = (path.parent / unquote(u.path)).resolve() if u.path else path
+        references += 1
+        if not target.is_file(): errors.append(f'Missing file: {path.name}: {ref}')
+        elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
+            errors.append(f'Missing anchor: {path.name}: {ref}')
+    for img in page.images:
+        if 'alt' not in img: errors.append(f'Missing alt: {path.name}')
+        src = img.get('src','')
+        if src.endswith('.png') and 'assets/images/' in src and path in guides:
+            target = path.parent / src
+            if target.is_file():
+                size = struct.unpack('>II', target.read_bytes()[16:24])
+                if (img.get('width'),img.get('height')) != tuple(map(str,size)):
+                    errors.append(f'Incorrect image dimensions: {path.name}: {src}')
+
+manifest = json.loads((ROOT/'assets/images/capture-manifest.json').read_text())
+if re.search(r'/Users/|\\Users\\', json.dumps(manifest)): errors.append('Private path in manifest')
+for relative, expected in manifest['fixture_hashes'].items():
+    if hashlib.sha256((ROOT/relative).read_bytes()).hexdigest() != expected:
+        errors.append('Stale fixture hash: '+relative)
+for info in manifest['images']:
+    data = (ROOT/'assets/images'/info['file']).read_bytes()
+    if hashlib.sha256(data).hexdigest() != info['image_sha256']: errors.append('Stale capture hash: '+info['file'])
+    if tuple(info['pixel_size']) != struct.unpack('>II',data[16:24]): errors.append('Capture size: '+info['file'])
+    if info['pixel_size'] != [2*n for n in info['logical_size']]: errors.append('Not 2x: '+info['file'])
+    if info['file'].startswith('discovery-'):
+        checks = info['fixture_sizing']
+        if (info.get('capture_platform') in ('offscreen','minimal') or not checks.get('backend','').startswith('qtquick_native_') or checks.get('uploaded_points') != 72 or checks.get('completed_frames',0) < 2 or checks.get('colored_framebuffer_pixels',0) < 400):
+            errors.append('Incomplete native capture checks: '+info['file'])
+        if info['file'] == 'discovery-lasso.png' and not checks.get('lasso_frame_changed'):
+            errors.append('Unchanged lasso framebuffer')
+    w,h = info['logical_size']
+    for name,(x,y,rw,rh) in info['targets'].items():
+        if x < 0 or y < 0 or x+rw > w or y+rh > h: errors.append('Clipped target: '+name)
+for path in ROOT.glob('assets/images/*-annotations.svg'): ET.parse(path)
+if errors: raise SystemExit('\n'.join(errors))
+print(json.dumps({'guides': len(guides), 'sections': sum(len(pages[p].sections) for p in guides), 'enlargement_pages': len(paths)-len(list(ROOT.glob('*.html'))), 'local_references': references, 'source_captures': len(manifest['images']), 'status':'passed'}))

@@ -1,112 +1,107 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bring your collection materials together and prepare them for exploration.">
-  <title>Assets · EIDORA Documentation</title>
-  <link rel="icon" href="assets/brand/eidora_icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Add original files, connect them to items, and create lightweight previews for exploration.">
+<title>Media · EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/brand/eidora_icon.svg">
+<script src="navigation.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quick start</a>
+<p class="nav-caption">User guide</p>
+<a href="projects.html">Projects</a>
+<a href="assets.html" aria-current="page">Media</a>
+<a href="embeddings.html">Embeddings</a>
+<a href="metadata.html">Metadata</a>
+<a href="discovery.html">Discovery</a>
+<a href="figures.html">Figures</a>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1">
+<p class="breadcrumb">User guide</p>
+<h1>Media</h1>
+<p class="lead">Add original files, connect them to items, and create lightweight previews for exploration.</p>
+<p class="page-meta">EIDORA 0.3.0 · Content draft for review</p>
+<details class="page-contents"><summary>On this page</summary><nav aria-label="Page sections"><a href="#add">Add a media source</a>
+<a href="#link">Link media to existing items</a>
+<a href="#imported-vectors">Attach media to imported vectors</a>
+<a href="#previews">Create preview assets</a>
+<a href="#manage-previews">Inspect and manage previews</a>
+<a href="#maintain">Reconnect, rescan, or remove a source</a></nav></details>
+<section id="add">
+<h2>Add a media source</h2>
+<p>A <strong>media source</strong> registers a file or collection of files. It is separate from the Items you explore and from generated Preview Assets.</p>
+<ol><li>Open <strong>Media</strong>.</li><li>In <strong>Media Sources</strong>, use <strong>Import File...</strong> for a file or ZIP archive, or <strong>Import Folder...</strong> for a directory.</li><li>If prompted, choose the media type to register: image, video, audio, or text.</li><li>Wait for indexing to finish, then check the source’s asset count and status.</li></ol>
+<p>For a mixed collection, register the location again for another media type. Adding or rescanning a source indexes its assets; it does not by itself create Items or metadata records. To begin with raw media, next <a href="embeddings.html#run">run a compatible model</a>. A single-modality run can use an unlinked source and create the Items and associations when it succeeds.</p>
+<p>Text media treats each file as a document. A CSV or JSONL file added here is one text document, not a table of records; use <strong>Metadata</strong> when you want to import its rows and columns. Text sources support UTF-8 and BOM-marked UTF-16/UTF-32, with a limit of two million characters per document. This workflow does not extract text from PDF or Word files.</p>
+<p>Keep source locations stable while jobs are running. EIDORA registers originals separately from its generated previews and vector data. The source row’s linked/total count helps distinguish “files are indexed” from “files are connected to Items.”</p>
+<p>Hover over the linked-item indicator to see which Items fields supply the associations. A shortened source path has a tooltip showing the full path. Once a source has links, its main action changes to <strong>Create Previews…</strong>; matching remains available through <strong>Relink…</strong>.</p>
+</section>
+<section id="link">
+<h2>Link media to existing items</h2>
+<p>Use linking when Items already exist and you want to attach another source, such as photographs for imported vectors. <strong>Link…</strong> becomes available after the project has Items.</p>
+<ol><li>On the source row, click <strong>Link…</strong>, or use <strong>Relink…</strong> from its options menu.</li><li>Review the suggested match. Under the linking options, choose the Items field or fields that contain the source’s relative path or record identifier.</li><li>Inspect the total matched and unmatched counts and the example matches. Check ambiguous cases before applying the links.</li><li>Apply the links. Leave <strong>Replace existing links for this source</strong> unchecked to add associations; enable it only when you intend to replace them. Review the added, kept, and removed counts.</li></ol>
+<p>For a source rooted at <code>/example/media</code>, an asset at <code>/example/media/images/vase.jpg</code> has the relative path <code>images/vase.jpg</code>. Match that value, including its case and extension. Blank, missing, or ambiguous identifiers cannot establish a dependable match.</p>
+<p>One item can have multiple linked assets. That can be useful for inspection, but workflows that require one input per item may reject ambiguous inputs. Replacing links can remove old associations that no longer match; it does not change unrelated sources.</p>
+</section>
+<section id="imported-vectors">
+<h2>Attach media to imported vectors</h2>
+<p>Use this sequence when a vector import has created Items but the map has no images, clips, or excerpts to show.</p>
+<ol><li>In Metadata → Items, find the field that identifies the original media, such as <code>image_path</code>. Confirm that it was retained during vector import, or link a metadata source containing it.</li><li>In Media, add the folder containing those originals.</li><li>Use <strong>Link…</strong> to match the source’s relative path to that Items field. For a folder rooted at <code>/example/media</code>, match <code>plants/fern.jpg</code>, not the absolute path.</li><li>Review the matched and unmatched counts and apply the links.</li><li>Click <strong>Create Previews…</strong>. After generation finishes, select the new set in Discovery’s Tooltip, Pins, or Previews settings.</li></ol>
+<p>You do not need to rerun embeddings just to attach originals or generate previews. Unmatched media stay registered in Media but do not become additional Items unless they receive vectors.</p>
+</section>
+<section id="previews">
+<h2>Create preview assets</h2>
+<p><strong>Preview Assets</strong> are smaller representations used in tooltips, pins, and figures. They keep exploration practical without loading every original file. Generate them from a linked source.</p>
+<ol><li>Click <strong>Create Previews…</strong> on the source row.</li><li>Enter a descriptive output name, then choose the preview type.</li><li>Adjust the available <strong>Parameters</strong> and <strong>Advanced</strong> settings. Use <strong>Defaults</strong> to restore that type’s starting settings.</li><li>Click <strong>Create Previews</strong> and follow the new card’s progress in Preview Assets.</li></ol><div class="table-scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">Useful preview choices</th><th scope="col">What the choice changes</th></tr></thead><tbody><tr><td>Images</td><td>Thumbnails</td><td>Image dimensions and compression balance visible detail with storage.</td></tr><tr><td>Video</td><td>Still frames, short video clips, or GIFs</td><td>Choose the part of the video to show and its duration or frame position. GIFs have no audio.</td></tr><tr><td>Audio</td><td>Short audio clips</td><td>Choose the excerpt position, duration, bitrate, and mono or stereo output.</td></tr><tr><td>Text</td><td>Text excerpts</td><td>Choose where the excerpt starts, its maximum length, and whether to preserve complete words.</td></tr></tbody></table></div>
+<p>For clips, the position choices include beginning, middle, end, and random. A fixed random seed makes the choice repeatable. Shorter clips and smaller images save space; use enough detail to recognize an item at the size you plan to show it.</p><figure class="screenshot preview-image"><a class="image-link" href="assets/images/preview-settings-view.html" aria-label="Enlarge: Video preview settings for Botanical videos: Clips 5s, duration 5 seconds, position Middle."><img src="assets/images/preview-settings.png" width="1200" height="880" alt="Video preview settings for Botanical videos: Clips 5s, duration 5 seconds, position Middle." loading="lazy"><img class="annotations" src="assets/images/preview-settings-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>This example creates short clips from the middle of linked videos. Select the image to enlarge.</figcaption></figure><ol class="image-key"><li>Choose <strong>Video clips</strong> as the preview type.</li><li>Give the preview set a recognizable <strong>Output name</strong>.</li><li>Set <strong>Duration</strong> and <strong>Position</strong>; open <strong>Advanced</strong> for additional options.</li></ol>
+<p>For a visual overview, start with image thumbnails or video stills. Use playable clips when movement or sound matters, and excerpts when the text itself helps identify an entry. GIFs are silent and can be larger than equivalent video clips.</p>
+<p>Image previews provide 32, 64, 128, and 256 px variants. Video/audio excerpts can be 1–30 seconds; short originals use their available duration. Text excerpts can contain up to 10,000 characters, with a default of 400. Choose the smallest useful representation for the way it will be displayed.</p>
+<p><strong>Image sizing</strong> can preserve proportions, crop to a square, or stretch into a square. Cropping removes edges; stretching changes proportions. Video settings also control frame rate, maximum edge size, and whether to mute audio. GIF settings control looping, frame rate, colors, and dithering. Higher frame rates and larger images generally require more storage.</p>
+<p>These settings affect previews, not the original files or already calculated vectors. Model input preparation and preview sizing are separate decisions. A preview is an aid to recognition; inspect the original when small details matter.</p>
+</section>
+<section id="manage-previews">
+<h2>Inspect and manage previews</h2>
+<p>Expand a Preview Assets card to inspect its settings, progress, skipped assets, and errors. Running jobs offer <strong>Pause</strong>, <strong>Resume</strong>, or <strong>Cancel</strong> where supported; pausing may be unavailable while a completed result is being saved.</p>
+<p>A completed card reports how many assets were generated, including missing or failed inputs. “Completed with warnings” can therefore mean that only part of the source has previews. Expand the details before assuming every linked item has one.</p>
+<ul><li><strong>Inspect…:</strong> play generated clips or GIFs, or read text excerpts. This action is available for those preview types when content was generated.</li><li><strong>Run Again…:</strong> reopen the saved settings with the original input to make another set.</li><li><strong>Create Previews From…:</strong> use a compatible generated set as the input. This can reuse existing images, but cannot recover detail already lost in a preview.</li><li><strong>Retry… / Dismiss:</strong> retry an unsuccessful job with its settings, or remove its failed entry from the list.</li></ul>
+<p>The input must still be available to repeat or retry a job. Completed sets can also be renamed from their options menu.</p>
+<p>Removing a preview set deletes that generated set. EIDORA can prevent removal while it is in use. Preview files saved in the project can still be inspected when the external originals are temporarily unavailable.</p>
+</section>
+<section id="maintain">
+<h2>Reconnect, rescan, or remove a source</h2>
+<ul><li><strong>Locate Source…:</strong> select the new location after an external folder or file has moved. This reconnects the source; it does not move your original files.</li><li><strong>Rescan:</strong> update the source’s catalog after files change. Review item links again if relative paths or identifiers changed.</li><li><strong>Rename…:</strong> give the source a clearer name inside EIDORA.</li><li><strong>Remove…:</strong> unregister the source. EIDORA can also remove its own extracted or generated copies when they are no longer shared. External original files, metadata records, and saved analyses remain separate.</li></ul>
+<p>If previews do not appear in Discovery, check both the source’s item links and which Preview Assets set is selected in the relevant tooltip or pin settings.</p>
+</section>
 
-  <!-- Shared header: keep this the same in every HTML file. -->
-  <header class="site-header">
-    <div class="site-identity">
-      <a class="brand" href="index.html" aria-label="EIDORA documentation home">
-        <img class="brand-icon" src="assets/brand/eidora_icon.svg" alt="" width="36" height="36">
-        <img class="brand-wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA" width="120">
-      </a>
-      <span class="site-label">Documentation</span>
-    </div>
-    <a class="website-link" href="https://www.eidora.org/">EIDORA website <span aria-hidden="true">&nbsp;↗</span></a>
-  </header>
-
-  <div class="docs-layout">
-    <!-- Shared sidebar: update all pages when adding or renaming a link.
-         Only this page's link should have aria-current="page". -->
-    <aside class="sidebar">
-      <nav aria-label="Documentation">
-          <div class="nav-group">
-            <h2 class="nav-heading">Getting started</h2>
-            <ul>
-              <li><a href="index.html">Introduction</a></li>
-              <li><a href="installation.html">Installation</a></li>
-              <li><a href="quick-start.html">Quick start</a></li>
-            </ul>
-          </div>
-          <div class="nav-group">
-            <h2 class="nav-heading">Workspaces</h2>
-            <ul>
-              <li><a href="assets.html" aria-current="page">Assets</a></li>
-              <li><a href="metadata.html">Metadata</a></li>
-              <li><a href="embeddings.html">Embeddings</a></li>
-              <li><a href="discovery.html">Discovery</a></li>
-              <li><a href="figures.html">Figures</a></li>
-            </ul>
-          </div>
-          <div class="nav-group">
-            <h2 class="nav-heading">Help</h2>
-            <ul>
-              <li><a href="troubleshooting.html">Troubleshooting</a></li>
-            </ul>
-          </div>
-      </nav>
-    </aside>
-
-    <!-- Main documentation content: edit the text and sections below. -->
-    <main id="main-content" class="document" tabindex="-1">
-      <article aria-labelledby="page-title">
-        <header>
-          <p class="eyebrow">User guide / Workspaces</p>
-          <h1 id="page-title">Assets</h1>
-          <p class="lead">Bring your collection materials together and prepare them for exploration.</p>
-        </header>
-
-        <!-- Remove this notice when the page is ready for readers. -->
-        <aside class="draft-note" aria-label="Documentation status">
-          <p><strong>Documentation in progress.</strong> This page contains placeholder text for a future guide.</p>
-        </aside>
-
-        <nav class="page-contents" aria-label="On this page">
-          <h2>On this page</h2>
-          <ul>
-              <li><a href="#workspace-overview">Workspace overview</a></li>
-              <li><a href="#create-a-project">Create a project</a></li>
-              <li><a href="#add-your-materials">Add your materials</a></li>
-          </ul>
-        </nav>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="workspace-overview" aria-labelledby="workspace-overview-title">
-          <h2 id="workspace-overview-title">Workspace overview</h2>
-          <p class="placeholder">Placeholder: Introduce the Assets workspace and describe its main areas. Add a screenshot with a caption identifying the controls readers need first.</p>
-        </section>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="create-a-project" aria-labelledby="create-a-project-title">
-          <h2 id="create-a-project-title">Create a project</h2>
-          <p class="placeholder">Placeholder: Explain how to create or open a project using the graphical interface, including where project files are stored.</p>
-        </section>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="add-your-materials" aria-labelledby="add-your-materials-title">
-          <h2 id="add-your-materials-title">Add your materials</h2>
-          <p class="placeholder">Placeholder: Describe how to add media sources, review collection items, and prepare thumbnails. Include supported formats and explain what readers should see when the import is complete.</p>
-          <p>Continue with <a href="metadata.html">Metadata</a> to add context to your collection.</p>
-        </section>
-      </article>
-
-      <!-- Update these links if the order of the guide changes. -->
-      <nav class="page-navigation" aria-label="Previous and next pages">
-        <a href="quick-start.html"><span>Previous</span>Quick start</a>
-        <a class="next-page" href="metadata.html"><span>Next</span>Metadata</a>
-      </nav>
-      <footer class="site-footer">
-        <p>EIDORA: The Embedding Space Explorer</p>
-      </footer>
-    </main>
-  </div>
+<footer class="footer">EIDORA · The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#add">Add a media source</a>
+<a href="#link">Link media to existing items</a>
+<a href="#imported-vectors">Attach media to imported vectors</a>
+<a href="#previews">Create preview assets</a>
+<a href="#manage-previews">Inspect and manage previews</a>
+<a href="#maintain">Reconnect, rescan, or remove a source</a></nav></aside>
+</div>
 </body>
 </html>

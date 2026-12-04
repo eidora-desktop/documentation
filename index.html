@@ -1,122 +1,85 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A guide to exploring your collections with EIDORA, from your first project to your research outputs.">
-  <title>Introduction · EIDORA Documentation</title>
-  <link rel="icon" href="assets/brand/eidora_icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore collections through embeddings, connect them with metadata, and turn your findings into figures.">
+<title>Introduction · EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/brand/eidora_icon.svg">
+<script src="navigation.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html" aria-current="page">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quick start</a>
+<p class="nav-caption">User guide</p>
+<a href="projects.html">Projects</a>
+<a href="assets.html">Media</a>
+<a href="embeddings.html">Embeddings</a>
+<a href="metadata.html">Metadata</a>
+<a href="discovery.html">Discovery</a>
+<a href="figures.html">Figures</a>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1">
+<p class="breadcrumb">Getting started</p>
+<h1>Introduction</h1>
+<p class="lead">Explore collections through embeddings, connect them with metadata, and turn your findings into figures.</p>
+<p class="page-meta">EIDORA 0.3.0 · Content draft for review</p>
+<details class="page-contents"><summary>On this page</summary><nav aria-label="Page sections"><a href="#start">Start with an example</a>
+<a href="#items">When does something become an Item?</a>
+<a href="#your-data">Bring your own collection</a>
+<a href="#workspaces">Find your way around</a>
+<a href="#about-guide">About this guide</a></nav></details>
+<section id="start">
+<h2>Start with an example</h2>
+<p>EIDORA is a desktop application for exploring image, video, audio, and text collections. It can calculate embeddings, display items on a map, and help you compare patterns with information about your collection.</p>
+<p>If this is your first visit, <a href="installation.html">install EIDORA</a>, then follow the <a href="quick-start.html">Quick start</a>. The prepared MET example includes everything you need to explore a collection and save your first view.</p>
+</section>
+<section id="items">
+<h2>When does something become an Item?</h2>
+<p><strong>Only entries with a vector representation become Items for exploration.</strong> Registering media files or importing a metadata table does not create Items. Until vectors are calculated or imported, those entries do not appear in Discovery or in Metadata’s central <strong>Items</strong> tab.</p>
+<p>You can still inspect an imported metadata file in its own source tab. That source table and the Items table serve different purposes: the source contains descriptive records; Items contains the entries established by your vectors.</p><div class="table-scroll"><table><thead><tr><th scope="col">What you add</th><th scope="col">Where it appears</th><th scope="col">What happens next</th></tr></thead><tbody><tr><td>Original files</td><td>Media Sources</td><td>Calculate embeddings, or link the files to Items established by imported vectors.</td></tr><tr><td>A metadata table</td><td>Its own Metadata source tab</td><td>Match its records to Items using a shared identifier.</td></tr><tr><td>Calculated or imported vectors</td><td>Vector Data and the central Items table</td><td>Explore the represented Items in Discovery.</td></tr><tr><td>A Discovery snapshot</td><td>Snapshots, then Figures</td><td>Restore the view or compose an export.</td></tr></tbody></table></div><p>A project can contain several vector sets. Each set may represent a different subset of Items, and a projection shows only the items included in that projection. Linking more metadata does not add new points to an existing projection.</p>
+</section>
+<section id="your-data">
+<h2>Bring your own collection</h2>
+<p>A <strong>project</strong> keeps the collection’s data and saved work together. Within it, <strong>items</strong> are the records you explore. An item is created when it receives a vector representation through a successful embedding run or vector import. Media and descriptive metadata can then be associated with that item.</p>
+<ol><li><a href="projects.html#create">Create a project</a>.</li><li><a href="assets.html#add">Add media</a>, then <a href="embeddings.html#run">run a compatible model</a>. If you already have embeddings, <a href="embeddings.html#import">import those vectors</a> instead. These workflows create or match the Items used by the rest of the app.</li><li><a href="metadata.html#import">Import metadata</a> and link it to Items using a shared identifier. Link additional media sources when needed.</li><li><a href="discovery.html#projections">Create a projection</a>, explore it, and save useful views as snapshots.</li><li><a href="figures.html#create">Arrange snapshots into figures</a> or animations and export them.</li></ol>
+<p>You can import media and metadata in either order. Adding media files or importing a metadata table alone does not populate <strong>Items</strong>; create or import embeddings before linking those sources to Items.</p>
+</section>
+<section id="workspaces">
+<h2>Find your way around</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Workspace</th><th scope="col">Use it to</th></tr></thead><tbody><tr><td>Media</td><td>Register original files, link them to items, and generate thumbnails, clips, or text excerpts.</td></tr><tr><td>Embeddings</td><td>Install models, calculate or import vectors, reduce their dimensions, and find clusters.</td></tr><tr><td>Metadata</td><td>Import descriptive tables, connect records to items, edit values, and manage groups.</td></tr><tr><td>Discovery</td><td>Explore projections, inspect items, filter and style the map, and save snapshots.</td></tr><tr><td>Figures</td><td>Compose saved views with captions and legends, then export still figures or animations.</td></tr></tbody></table></div><p>Use the workspace buttons in the application to move between these tasks. <strong>Discovery</strong> becomes available when the project has Items; <strong>Figures</strong> becomes available after you save a snapshot.</p>
+</section>
+<section id="about-guide">
+<h2>About this guide</h2>
+<p>This guide covers EIDORA 0.3.0. Instructions use the labels shown in the app. Mac, Windows, and Linux share the same workspace instructions; installation and any platform-specific choices are explained where they differ.</p>
+<p>The illustrated examples use demonstration collections and example paths. Your available fields, previews, and saved results depend on the data in your project.</p>
+</section>
 
-  <!-- Shared header: keep this the same in every HTML file. -->
-  <header class="site-header">
-    <div class="site-identity">
-      <a class="brand" href="index.html" aria-label="EIDORA documentation home">
-        <img class="brand-icon" src="assets/brand/eidora_icon.svg" alt="" width="36" height="36">
-        <img class="brand-wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA" width="120">
-      </a>
-      <span class="site-label">Documentation</span>
-    </div>
-    <a class="website-link" href="https://www.eidora.org/">EIDORA website <span aria-hidden="true">&nbsp;↗</span></a>
-  </header>
-
-  <div class="docs-layout">
-    <!-- Shared sidebar: update all pages when adding or renaming a link.
-         Only this page's link should have aria-current="page". -->
-    <aside class="sidebar">
-      <nav aria-label="Documentation">
-          <div class="nav-group">
-            <h2 class="nav-heading">Getting started</h2>
-            <ul>
-              <li><a href="index.html" aria-current="page">Introduction</a></li>
-              <li><a href="installation.html">Installation</a></li>
-              <li><a href="quick-start.html">Quick start</a></li>
-            </ul>
-          </div>
-          <div class="nav-group">
-            <h2 class="nav-heading">Workspaces</h2>
-            <ul>
-              <li><a href="assets.html">Assets</a></li>
-              <li><a href="metadata.html">Metadata</a></li>
-              <li><a href="embeddings.html">Embeddings</a></li>
-              <li><a href="discovery.html">Discovery</a></li>
-              <li><a href="figures.html">Figures</a></li>
-            </ul>
-          </div>
-          <div class="nav-group">
-            <h2 class="nav-heading">Help</h2>
-            <ul>
-              <li><a href="troubleshooting.html">Troubleshooting</a></li>
-            </ul>
-          </div>
-      </nav>
-    </aside>
-
-    <!-- Main documentation content: edit the text and sections below. -->
-    <main id="main-content" class="document" tabindex="-1">
-      <article aria-labelledby="page-title">
-        <header>
-          <p class="eyebrow">User guide / Getting started</p>
-          <h1 id="page-title">Introduction</h1>
-          <p class="lead">A guide to exploring your collections with EIDORA, from your first project to your research outputs.</p>
-        </header>
-
-        <!-- Remove this notice when the page is ready for readers. -->
-        <aside class="draft-note" aria-label="Documentation status">
-          <p><strong>Documentation in progress.</strong> This page contains placeholder text for a future guide.</p>
-        </aside>
-
-        <nav class="page-contents" aria-label="On this page">
-          <h2>On this page</h2>
-          <ul>
-              <li><a href="#about-this-guide">About this guide</a></li>
-              <li><a href="#where-to-begin">Where to begin</a></li>
-              <li><a href="#the-workspaces">The workspaces</a></li>
-          </ul>
-        </nav>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="about-this-guide" aria-labelledby="about-this-guide-title">
-          <h2 id="about-this-guide-title">About this guide</h2>
-          <p>EIDORA brings collection materials, metadata, embeddings, and visual exploration into one graphical interface. This guide is for people using the application. No coding is required.</p>
-          <p class="placeholder">Placeholder: Introduce the guide, explain who it is for, and identify the EIDORA version covered by the documentation.</p>
-        </section>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="where-to-begin" aria-labelledby="where-to-begin-title">
-          <h2 id="where-to-begin-title">Where to begin</h2>
-          <ul class="topic-list">
-            <li><a href="installation.html">Install EIDORA</a><p>Prepare the application for your computer.</p></li>
-            <li><a href="quick-start.html">Follow the quick start</a><p>Work through a small collection, step by step.</p></li>
-          </ul>
-        </section>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="the-workspaces" aria-labelledby="the-workspaces-title">
-          <h2 id="the-workspaces-title">The workspaces</h2>
-          <p>Follow your research through the five workspaces in EIDORA.</p>
-          <ul class="topic-list">
-            <li><a href="assets.html">Assets</a><p>Bring your collection materials together.</p></li>
-            <li><a href="metadata.html">Metadata</a><p>Work with the information that describes your collection.</p></li>
-            <li><a href="embeddings.html">Embeddings</a><p>Prepare representations of your collection for exploration.</p></li>
-            <li><a href="discovery.html">Discovery</a><p>Explore patterns in projections and media previews.</p></li>
-            <li><a href="figures.html">Figures</a><p>Turn saved views into research outputs.</p></li>
-          </ul>
-        </section>
-      </article>
-
-      <!-- Update these links if the order of the guide changes. -->
-      <nav class="page-navigation" aria-label="Previous and next pages">
-        
-        <a class="next-page" href="installation.html"><span>Next</span>Installation</a>
-      </nav>
-      <footer class="site-footer">
-        <p>EIDORA: The Embedding Space Explorer</p>
-      </footer>
-    </main>
-  </div>
+<footer class="footer">EIDORA · The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#start">Start with an example</a>
+<a href="#items">When does something become an Item?</a>
+<a href="#your-data">Bring your own collection</a>
+<a href="#workspaces">Find your way around</a>
+<a href="#about-guide">About this guide</a></nav></aside>
+</div>
 </body>
 </html>

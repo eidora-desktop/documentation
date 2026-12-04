@@ -1,112 +1,200 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore your collection through projections, filters, and media previews.">
-  <title>Discovery · EIDORA Documentation</title>
-  <link rel="icon" href="assets/brand/eidora_icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore item relationships, compare them with metadata, and save views for later use.">
+<title>Discovery · EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/brand/eidora_icon.svg">
+<script src="navigation.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quick start</a>
+<p class="nav-caption">User guide</p>
+<a href="projects.html">Projects</a>
+<a href="assets.html">Media</a>
+<a href="embeddings.html">Embeddings</a>
+<a href="metadata.html">Metadata</a>
+<a href="discovery.html" aria-current="page">Discovery</a>
+<a href="figures.html">Figures</a>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1">
+<p class="breadcrumb">User guide</p>
+<h1>Discovery</h1>
+<p class="lead">Explore item relationships, compare them with metadata, and save views for later use.</p>
+<p class="page-meta">EIDORA 0.3.0 · Content draft for review</p>
+<details class="page-contents"><summary>On this page</summary><nav aria-label="Page sections"><a href="#scope">Understand which Items you are viewing</a>
+<a href="#projections">Create or import a projection</a>
+<a href="#navigate">Use the canvas tools</a>
+<a href="#inspect">Inspect items and keep pins</a>
+<a href="#layers">Choose layers and frame a view</a>
+<a href="#filters">Filter the visible items</a>
+<a href="#appearance">Color and size items</a>
+<a href="#slicer">Step through a field with the Slicer</a>
+<a href="#transform">Arrange points for easier viewing</a>
+<a href="#groups">Save a lasso or nearest-neighbor group</a>
+<a href="#workflow">Explore a question and preserve the result</a>
+<a href="#snapshots">Save snapshots and reusable settings</a></nav></details>
+<section id="scope">
+<h2>Understand which Items you are viewing</h2>
+<p>Discovery explores Items established by vectors. Media files and imported metadata records without a vector representation do not appear as points. Their source records may be visible elsewhere, but linking or importing descriptive data alone does not create new points.</p>
+<p>The automatic Random view covers the project’s Items with arbitrary positions. A calculated projection uses the selected vector set and any input filter. A canvas filter or Slicer then changes which of those plotted Items are included or emphasized.</p>
+<p>If a newly imported Item is absent from an older calculated projection, select a view that includes it or calculate a new projection with the expanded vector data. Turning off canvas filters cannot add an Item whose coordinates are absent from that projection.</p>
+</section>
+<section id="projections">
+<h2>Create or import a projection</h2>
+<p>A <strong>projection</strong> places Items on a two-dimensional canvas. The automatic <strong>Random</strong> view is available once Items exist, but its positions are arbitrary. Create a calculated projection to explore relationships in a vector set.</p>
+<ol><li>In <strong>Projections</strong>, click <strong>add new</strong>, or choose <strong>New Projection…</strong> from its options.</li><li>Select <strong>Vector data</strong>, an optional input <strong>Filter</strong>, and the projection <strong>Method</strong>.</li><li>Enter an <strong>Output name</strong>. Review the parameters and memory estimate, then click <strong>Create Projection</strong>.</li><li>When the calculation completes, select its entry in Projections to display it.</li></ol>
+<p>Methods include PCA, UMAP, t-SNE, MDS, PaCMAP, and TriMAP, with some version-specific choices. Start with the selected method’s defaults, then change parameters deliberately. Neighborhood size or perplexity changes which relationships a method emphasizes; a random seed helps make repeat runs comparable. A method’s memory estimate is a planning aid, not a guarantee that every dataset will fit.</p>
+<p>PCA’s optional incremental mode reduces fitting workspace through batches, but the source vectors still need to be loaded. MDS can be especially memory intensive. A failed run leaves an error to inspect before trying a smaller input or a different configuration.</p>
+<h3>Understand the readiness check</h3>
+<p>The creation dialog checks the selected input and method settings before enabling a run. <strong>No known resource issue</strong> means the checks found no known blocker; it does not promise a completion time. <strong>Review before running</strong> warns about likely memory use or demanding settings. Read the details before proceeding.</p>
+<p><strong>Cannot run with these settings</strong> indicates an invalid combination or too few eligible vectors. <strong>Cannot run within the memory budget</strong> means a required allocation exceeds the available budget. Reduce the selection or choose another method. If loading the source itself is the problem, use a smaller vector set; an input filter alone may not solve it. Refresh the assessment after freeing memory.</p>
+<p>To use coordinates calculated elsewhere, choose <strong>Import Data…</strong> from Projections. Select a CSV, TSV, XLSX, or JSON file, map its identifier to an Items field, select numeric <strong>X</strong> and <strong>Y</strong> columns, inspect the preview, and import. The identifier mapping determines which item each point represents. At least two valid items must match; review missing, duplicate, or invalid rows before importing.</p>
+<p>Use <strong>Export Data…</strong> to export the current coordinates as CSV, TSV, JSON, or XML. This exports data, while <strong>Quick canvas export</strong> captures the current visual view. The projection menu also provides rename, deletion, and <strong>Methods &amp; Citations…</strong> actions.</p>
+</section>
+<section id="navigate">
+<h2>Use the canvas tools</h2>
+<p>The four mode buttons change what a pointer action does. The active mode remains selected until you choose another. The controls below them perform actions such as fitting or exporting the view.</p>
+<p>Each detail uses the same toolbar image. The green outline identifies the mode being explained; the app’s selected button remains Pan in this example.</p>
+<div class="tool-modes"><div class="tool-mode"><a class="image-link tool-image" href="assets/images/canvas-pan-view.html" aria-label="Enlarge toolbar with Pan mode highlighted"><img class="tool-base" src="assets/images/canvas-tools.png" width="78" height="296" alt="Four vertically arranged canvas mode buttons" loading="lazy"><img class="annotations" src="assets/images/canvas-pan-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><div><h3><span class="marker" aria-hidden="true">1</span> Pan mode</h3><p>Drag to move the canvas. Use it when navigating without selecting an item.</p></div></div><div class="tool-mode"><a class="image-link tool-image" href="assets/images/canvas-selection-view.html" aria-label="Enlarge toolbar with Item selection highlighted"><img class="tool-base" src="assets/images/canvas-tools.png" width="78" height="296" alt="Four vertically arranged canvas mode buttons" loading="lazy"><img class="annotations" src="assets/images/canvas-selection-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><div><h3><span class="marker" aria-hidden="true">2</span> Item selection</h3><p>Click an item to open its details. Drag an existing pin’s box to reposition the annotation.</p></div></div><div class="tool-mode"><a class="image-link tool-image" href="assets/images/canvas-zoom-view.html" aria-label="Enlarge toolbar with Zoom mode highlighted"><img class="tool-base" src="assets/images/canvas-tools.png" width="78" height="296" alt="Four vertically arranged canvas mode buttons" loading="lazy"><img class="annotations" src="assets/images/canvas-zoom-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><div><h3><span class="marker" aria-hidden="true">3</span> Zoom mode</h3><p>Click to zoom in at the pointer, or drag a rectangle to zoom into that region. Right-click or Shift-click to zoom out.</p></div></div><div class="tool-mode"><a class="image-link tool-image" href="assets/images/canvas-lasso-view.html" aria-label="Enlarge toolbar with Lasso selection highlighted"><img class="tool-base" src="assets/images/canvas-tools.png" width="78" height="296" alt="Four vertically arranged canvas mode buttons" loading="lazy"><img class="annotations" src="assets/images/canvas-lasso-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><div><h3><span class="marker" aria-hidden="true">4</span> Lasso selection</h3><p>Click successive corners around an area. Click the first corner again, or press Enter after at least three corners, to finish the polygon. This is a point-by-point outline.</p></div></div></div>
+<p>Scroll over the canvas to zoom toward the pointer in any mode. While the canvas has focus, hold Space to pan temporarily; release it to return to the previous mode. Press Escape to cancel an unfinished lasso.</p><div class="table-scroll"><table><thead><tr><th scope="col">Action below the modes</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Fit canvas to items</td><td>Bring the full projection back into view.</td></tr><tr><td>Find item</td><td>Enter an internal Item ID to locate it in the current projection. This is not a title or catalogue-number search.</td></tr><tr><td>Canvas background color</td><td>Choose the canvas background; check that points and previews remain visible against it.</td></tr><tr><td>Quick canvas export</td><td>Save the current visual canvas without arranging a figure. Export projection data separately when you need numeric coordinates.</td></tr></tbody></table></div><p>Keep the pointer over an icon to read its tooltip. If a click behaves unexpectedly, check the selected mode before changing your data.</p>
+</section>
+<section id="inspect">
+<h2>Inspect items and keep pins</h2>
+<p>Hover over a point for its tooltip, or click it in <strong>Item selection</strong> to open its details. You can also right-click an item and choose <strong>Show Item…</strong>. Inspect its metadata and choose among linked media sources; <strong>Go To Metadata</strong> opens the corresponding record, and <strong>Show File</strong> locates an available original.</p>
+<p>Use <strong>Create pin</strong> in item details, or the point’s <strong>Create Pin</strong> context action, to keep an annotation on the map. Press and hold the pin control to choose <strong>This Projection Only</strong> or <strong>In All Projections</strong>. The latter follows the Item to other projections that include it.</p>
+<p>In Item selection mode, drag a pin’s box to move its annotation without moving the underlying point. Right-click a pin to change its scope, open the item, or <strong>Remove Pin</strong>. Removing a pin does not delete the Item.</p>
+</section>
+<section id="layers">
+<h2>Choose layers and frame a view</h2>
+<p>The controls above the canvas separate what is displayed from how it is framed. Turn a layer on with its checkbox; use the adjacent arrow to change its settings. You can configure a layer while it is hidden.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Layer</th><th scope="col">Use it for</th></tr></thead><tbody><tr><td>Tooltip</td><td>Temporary information when you hover over a point.</td></tr><tr><td>Pins</td><td>Annotations you keep on the canvas while comparing items.</td></tr><tr><td>Previews</td><td>Images displayed at point positions, so you can scan the collection visually.</td></tr></tbody></table></div>
+<ol><li>Open the arrow beside <strong>Tooltip</strong> or <strong>Pins</strong>.</li><li>Choose and order <strong>Info Fields</strong>. Start with a title and one or two fields relevant to your question.</li><li>Select a Preview Assets set and adjust its size and position. Pins also offer text, box, and connector styling.</li><li>Enable the layer and inspect a representative item. Press Escape to close settings and return focus to the arrow.</li></ol>
+<p>Tooltip and Pins can show images, clips, or text excerpts; the separate <strong>Previews</strong> layer uses images. Choices depend on the Items in the selected projection, not the modality of the embedding. A preview set is offered when it has usable content for at least one of those Items, so some points may still have no preview. Filtering or zooming does not narrow the list of available sets.</p>
+<p>Saved previews can remain usable when an original file is unavailable. Clips play interactively, with repeat and size settings; still exports use a poster frame. Generate an appropriate preview set in Media if the one you need is missing.</p>
+<h3>Camera and crop serve different purposes</h3>
+<p>The <strong>Camera</strong> control changes the framing of the full canvas. Use its fit option to bring the projection back into view, or save a named camera preset with the adjacent save button. Applying it restores the framing without replacing your colors or filters.</p>
+<p><strong>Snapshot crop ratio</strong> defines the frame captured in a snapshot. Choose <strong>Free</strong> to use the available canvas shape, or a ratio such as <strong>1:1</strong> or <strong>16:9</strong> for a planned figure. Pan and zoom to position the content inside that frame before saving the snapshot. Cropping does not delete Items or recalculate their coordinates.</p>
+<p><strong>Hide crop bars</strong> hides the visual guides; it does not reset the crop ratio. Choose Free when you want to remove the fixed-ratio framing.</p>
+</section>
+<section id="filters">
+<h2>Filter the visible items</h2>
+<p>A canvas filter changes which existing points are included or emphasized. It does not recalculate their coordinates. This is different from choosing an input filter when creating a projection.</p>
+<ol><li>Open <strong>Filters</strong> and use <strong>Simple</strong> mode to add field rules.</li><li>Choose the metadata or group field and set its categories, numeric range, or other available condition.</li><li>Choose <strong>match all</strong> when an item must satisfy every rule, or <strong>match any</strong> when one matching rule is enough.</li><li>Check the visible-item count. Set the excluded-item opacity to 0% to hide excluded points, or keep some opacity to retain context.</li></ol>
+<p>For a more involved expression, use <strong>Advanced</strong>. Insert fields, operators, and values with its controls, then choose <strong>apply query</strong>. Check errors and the resulting count before using the view in a saved result.</p>
+<p>A matching value in a list can satisfy an inclusion rule; exclusion means none of its values may match. When fields come from linked records, conditions are evaluated for the item and need not be satisfied by the same contributing source record.</p>
+<p>Use the panel menu to save a useful filter as a preset. Clear or disable rules if unexpected items disappear; the Slicer can further restrict the visible set.</p>
+</section>
+<section id="appearance">
+<h2>Color and size items</h2>
+<p><strong>Appearance</strong> has three pages: <strong>Points</strong>, <strong>Borders</strong>, and <strong>Previews</strong>. Use them to show metadata through color and size, distinguish overlapping items, and style preview images. These settings change the display without changing vectors or projection coordinates.</p>
+<ol><li>Open <strong>Points</strong>. Under <strong>Fill Color</strong>, choose <strong>Mapped</strong> and select a metadata or saved-group field.</li><li>Category fields use discrete colors. When a numeric field offers both choices, select <strong>Discrete</strong> for separate values or <strong>Gradient</strong> for a continuous scale.</li><li>Choose colors, inspect representative items, and adjust size and opacity for readability.</li></ol>
+<figure class="screenshot discovery-overview"><a class="image-link" href="assets/images/discovery-colors-view.html" aria-label="Enlarge Canvas and Appearance example"><img src="assets/images/discovery-colors.png" width="1640" height="840" alt="Canvas beside a compact Appearance panel, with 72 example Items colored by Object type." loading="lazy"><img class="annotations" src="assets/images/discovery-colors-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>Canvas and Appearance with synthetic example data: 24 Items in each category. The coordinates illustrate the controls. Select the image to enlarge.</figcaption></figure>
+<ol class="image-key"><li><strong>Canvas:</strong> inspect the colored Items.</li><li><strong>Appearance:</strong> choose the field and adjust its colors.</li></ol>
+<h3>Choose a color mode</h3>
+<div class="table-scroll"><table><thead><tr><th scope="col">Mode</th><th scope="col">Use it to</th></tr></thead><tbody><tr><td>Single</td><td>Give all points one color. Click the swatch or enter a six-digit hex value, such as <code>#318678</code>, then adjust opacity.</td></tr><tr><td>Mapped</td><td>Assign colors from a metadata or group field, using a category palette or numeric gradient.</td></tr><tr><td>Custom</td><td>Highlight selected field/value combinations with rules, and give the remaining Items a background color.</td></tr></tbody></table></div>
+<p>These color modes are also available for <strong>Borders</strong>. Coloring by a cluster field displays an existing clustering result; changing the palette does not rerun clustering.</p>
+<h3>Choose and customize a palette</h3>
+<p>A palette supplies distinct colors for categories such as object types or groups. It does not represent a numeric progression.</p>
+<ol><li>Choose a categorical field in <strong>Mapped</strong>, or choose <strong>Discrete</strong> when the field offers that option.</li><li>Open the palette picker below the color table. Its swatches preview the choices; the tooltip identifies the current palette.</li><li>Select a palette to recolor the categories. For an individual adjustment, click that category’s color swatch in the table.</li><li>Use the adjacent save control to keep an edited palette. Enter a new name, or choose <strong>Overwrite</strong> to replace an existing custom palette.</li></ol>
+<p><strong>Vivid</strong> is the starting choice for new mappings. <strong>Muted</strong>, <strong>Pastel</strong>, and <strong>Web-safe</strong> offer different color styles; each supports 60 colors. Smaller named palettes include Krzywinski (15), Okabe–Ito (8), Tol Bright (7), and Tableau 10 (10). A palette with too few colors is shown but disabled.</p>
+<p>Ordinary metadata fields support up to 60 distinct categories. Saved group fields can contain larger mappings, but a smaller palette cannot be applied to them. Use a meaningful category rather than an identifier with a different value for every Item. Missing or conflicting metadata can leave an Item unmapped.</p>
+<p>The palette save control becomes available after a swatch edit. Choosing a palette, saving it, or reverting the edit clears that unsaved change. Saved palettes appear under <strong>Custom</strong> across projects; built-in palettes remain available.</p>
+<h3>Use and edit a gradient</h3>
+<p>A gradient maps a numeric field, such as year or a measurement, to a continuous range of colors. Choose the field under <strong>Mapped</strong>, select <strong>Gradient</strong> when offered, and open the gradient picker.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Color family</th><th scope="col">What to look for</th></tr></thead><tbody><tr><td>Sequential</td><td>A progression from low to high values; examples include viridis, cividis, and Blues.</td></tr><tr><td>Diverging</td><td>Two contrasting ends with a middle color; examples include Spectral, RdBu, and coolwarm.</td></tr><tr><td>Cyclic</td><td>Colors whose ends join smoothly; twilight and twilight_shifted are available.</td></tr><tr><td>Custom</td><td>Gradients you have named and saved.</td></tr></tbody></table></div>
+<p>A newly selected scheme spans the field’s numeric range. The family names describe the colors; check the displayed scale when interpreting the middle or endpoints. The default gradient is Spectral.</p>
+<ul><li>Click the ramp to add a color stop.</li><li>Drag a stop to change where its color occurs.</li><li>Double-click a stop to choose its color.</li><li>Right-click a stop and choose <strong>Remove stop</strong> to delete it. At least two stops remain.</li><li>Use <strong>Reverse gradient</strong> to reverse the color direction without changing the numeric scale.</li></ul>
+<p>Changes apply to the canvas immediately. Editing a color stop turns the chosen scheme into a custom gradient. Moving an outer stop inward holds its color through the remaining edge of the ramp. Use the save control beside the picker to name the gradient; saving under an existing custom name offers overwrite, while a new name keeps both versions.</p>
+<p>The start, midpoint, and end labels use the selected projection’s finite values before visibility filtering. Filtering does not automatically rescale the gradient. Integer labels are rounded for display; their underlying numeric mapping is unchanged. Dashes mean that a numeric range is not currently available.</p>
+<h3>Highlight conditions with Custom colors</h3>
+<ol><li>Choose <strong>Custom</strong> under Fill Color or Border Color.</li><li>Select a field and a value, then use the add control to create a rule. Repeat for the conditions you want to compare.</li><li>Edit the rule swatches or choose a palette. The <strong>all rest</strong> row controls Items that match none of the rules.</li></ol>
+<p>When an Item matches several rules, review the conflict decision: prioritize one matching rule or assign a separate color to the overlap. Right-click a rule to <strong>Delete Rule</strong>, or an overlap entry to <strong>Change Conflict Decision…</strong>. Custom colors highlight matches; they do not filter Items out.</p>
+<h3>Adjust sizes, borders, and previews</h3>
+<div class="table-scroll"><table><thead><tr><th scope="col">Control</th><th scope="col">What it changes</th></tr></thead><tbody><tr><td>Point Size</td><td><strong>Single</strong> uses one size. <strong>Mapped</strong> uses a numeric field and a minimum/maximum size. Missing numeric values use the lower size.</td></tr><tr><td>Borders</td><td>Set a single or mapped width, choose border colors independently of the fill, and adjust their opacity. Zero width removes the outline.</td></tr><tr><td>Previews</td><td>Set background and frame colors to <strong>none</strong>, <strong>point color</strong>, or <strong>border color</strong>. Adjust background opacity, image-body opacity, frame width, and frame opacity separately.</td></tr></tbody></table></div>
+<p>Size and opacity controls affect how clearly overlapping Items can be seen. Preview appearance styles the images; enable the Previews layer and choose its assets in the Layers bar. Choosing none for a preview background or frame disables the corresponding styling controls.</p>
+<h3>Read percentages and preserve comparisons</h3>
+<p>Click the percentage-column header to choose <strong>Entire Distribution</strong> or <strong>Visible Distribution</strong>. The header shows <strong>all</strong> for the selected projection or <strong>vis</strong> for its visible filtered subset. Compare the same scope when judging whether a category becomes more common after filtering.</p>
+<p>Category-to-color assignments are retained when a category temporarily disappears. Choosing another palette deliberately reassigns colors. Use the same field and saved Appearance settings when comparing views.</p>
+<p>A saved palette or gradient reuses colors across projects. An Appearance preset also keeps the mapping and display settings for this project; a snapshot keeps the complete view. Overwriting a color preset does not recolor copies already applied to other views or saved snapshots. Saved gradients can be deleted in <strong>Settings → Presets → Custom gradients</strong>; applied colors remain intact.</p>
+</section>
+<section id="slicer">
+<h2>Step through a field with the Slicer</h2>
+<p>The <strong>Slicer</strong> moves a window through a field, such as a date range or an ordered sequence of text values. The point positions stay fixed while the included items change.</p>
+<ol><li>Choose the field in Slicer.</li><li>Set the starting position, interval width, and amount to advance per step.</li><li>Enable the slicer, then use the slider or previous/next controls to move through values.</li><li>Use playback to step automatically. Choose <strong>Set Speed</strong> from the options menu to change the interval.</li></ol>
+<p>For numeric fields, the width describes a value range; for text fields, it describes a count of ordered values. Check the active range and the visible items before interpreting the sequence. Filters still apply alongside the Slicer.</p>
+<p>Use <strong>Save as Preset…</strong> to reuse the configuration or <strong>Create Animation…</strong> to take a sequence into Figures. Saved state restores the slicer’s position and settings, but playback does not automatically restart when you reopen the project.</p>
+</section>
+<section id="transform">
+<h2>Arrange points for easier viewing</h2>
+<p>Use <strong>Transform</strong> when previews or points overlap too much to inspect. <strong>Snap To Grid</strong> blends the projection into a regular arrangement. <strong>No Overlap</strong> separates point centers by the chosen minimum spacing. These transforms also work with imported coordinates.</p>
+<p>Enable the transform and adjust its controls while watching the canvas. A grid or overlap-free layout changes display positions, so distances in the arranged view should not be read as unchanged distances in the original projection. Reset to the original view when you want the original coordinates again; they are retained.</p>
+<p>Save a transform preset to reuse its settings. Snapshots can capture the transformed view for later comparison or figure composition.</p>
+</section>
+<section id="groups">
+<h2>Save a lasso or nearest-neighbor group</h2>
+<h3>Save and refine a lasso area</h3>
+<ol><li>Select <strong>Lasso selection</strong> and click successive corners around the items. Close the polygon by clicking its first corner or pressing Enter.</li><li>Save the area as a group and check the item count. Membership defaults to items inside the polygon that pass the current filters and Slicer. Enable <strong>Include filtered</strong> if you also want excluded items inside the outline.</li><li>Enter a name and save. EIDORA creates a corresponding <strong>Manual</strong> group in Metadata.</li></ol>
+<p>The count and membership stay fixed while you name the area. Later filter or Slicer changes do not silently add members. Editing the area’s shape updates the associated Manual group; renaming the area updates that group’s name.</p>
+<p>To refine a saved area, select it in Lasso mode and drag its corner handles. Click an edge to add a corner. Hold Shift when starting a new polygon inside an existing one. Right-click a polygon for <strong>Rename Group</strong> or <strong>Delete Group</strong>; use <strong>Select Group</strong> to choose between overlapping areas. Delete or Backspace also requests deletion of the selected area.</p>
+<figure class="screenshot lasso-image"><a class="image-link" href="assets/images/discovery-lasso-view.html" aria-label="Enlarge: Lasso mode showing a saved polygon and all five editable corner handles around example points."><img src="assets/images/discovery-lasso.png" width="1284" height="1082" alt="Lasso mode showing a saved polygon and all five editable corner handles around example points." loading="lazy"><img class="annotations" src="assets/images/discovery-lasso-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>The same example projection with a selected area. All corner handles remain visible. Select the image to enlarge.</figcaption></figure><ol class="image-key"><li>Choose <strong>Lasso</strong> to display and select saved areas.</li><li>Drag a corner handle to refine the outline; the associated Manual group updates.</li></ol>
+<p>Saved polygons are shown only in Lasso mode. Returning to Pan or Item selection hides their outlines and restores normal Appearance colors; it keeps both the areas and their Manual groups. In Lasso mode, area colors also mark their member points. The active area takes precedence where areas overlap, while filtering still controls opacity.</p>
+<h3>Find neighbors in vector space</h3>
+<ol><li>Open an item with <strong>Item selection</strong> and select <strong>Nearest Neighbors</strong>.</li><li>Choose the vector set and <strong>Cosine Similarity</strong> or <strong>Euclidean Distance</strong>. Enable <strong>Visible items only</strong> to limit candidates to the current visible set.</li><li>Inspect the returned neighbors. Choose <strong>Top K</strong> for a fixed number or <strong>Radius</strong> for a threshold.</li><li>Click <strong>Save Group</strong> and name the result. It appears under <strong>Nearest Neighbors</strong> in Metadata.</li></ol>
+<p>For cosine similarity, the threshold is a minimum similarity; for Euclidean distance, it is a maximum distance. This search uses vectors, independently of distance on the screen. Choose the vector set that represents the relationship you want to examine, even when the displayed projection uses another set.</p>
+<p>A saved neighbor group is a fixed result. Panning, changing a filter, or choosing another projection does not rerun the search. Run and save a new search when you want a new comparison.</p>
+</section>
+<section id="workflow">
+<h2>Explore a question and preserve the result</h2>
+<p>For example, investigate whether object type relates to the neighborhoods in an image embedding.</p>
+<ol><li>Select a projection calculated from the image vector set.</li><li>Color points by <code>object_type</code>. Check missing values and inspect examples from several colors.</li><li>Filter to the time period or subset relevant to your question. Decide whether excluded items should disappear or stay faintly visible as context.</li><li>Open representative items and inspect their originals or metadata. Use Nearest Neighbors to check relationships in the vector space, rather than relying only on two-dimensional distance.</li><li>Pin useful examples or save a lasso group. Save a snapshot with a name that records the comparison, such as <code>Object types · 1850–1900</code>.</li><li>Change one setting for the next comparison and save a second snapshot. Use Figures when you want to show both views together.</li></ol>
+<p>A projection is an approximation. Apparent separation is not by itself proof of a category, and overlap does not prove that the vectors are identical. Use metadata, originals, and vector-based neighbors to check the interpretation.</p>
+</section>
+<section id="snapshots">
+<h2>Save snapshots and reusable settings</h2>
+<p>Use a snapshot to preserve a complete view, including the projection, camera, appearance, filters, Slicer, transforms, and related display settings. Disabled settings are also part of the saved state.</p>
+<ol><li>Prepare the canvas. If useful, choose an aspect ratio in the Layers bar to frame the snapshot.</li><li>Open the <strong>Snapshots</strong> options menu and choose <strong>Save Snapshot…</strong>.</li><li>Enter a distinct name and click <strong>Save</strong>.</li><li>Select the snapshot later to restore its captured state, or use it as a source in Figures.</li></ol>
+<p>Use <strong>Overwrite Snapshot</strong> only when replacing an existing captured view is intended. Rename changes its display name while keeping references intact. Review any dependencies before deleting a snapshot used elsewhere.</p>
+<p>For reusable settings rather than a complete view, use a panel’s <strong>Save as Preset…</strong> and <strong>Apply Preset</strong> actions. <strong>Manage Presets…</strong> opens Settings. Applying a preset copies its values; later preset changes do not silently rewrite saved snapshots.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Save</th><th scope="col">When you want to reuse</th></tr></thead><tbody><tr><td>Snapshot</td><td>A complete captured view, including disabled settings, for Discovery or Figures.</td></tr><tr><td>Camera preset</td><td>The framing while keeping the current analysis and display settings.</td></tr><tr><td>Panel preset</td><td>A particular Appearance, Filter, Slicer, or Transform configuration on another view in this project.</td></tr><tr><td>Custom palette or gradient</td><td>A color sequence across projects, without copying the complete view.</td></tr></tbody></table></div>
+<p>Panel presets belong to the current project. Apply one, adjust the view, and save a new preset if you want to keep those adjustments. Creating a snapshot stores its settings directly; it does not create or overwrite panel presets.</p>
+<p>The current project also remembers display and Slicer settings between sessions. Slicer playback does not restart automatically. Use a named snapshot when you need an intentional comparison point you can return to after further exploration.</p>
+</section>
 
-  <!-- Shared header: keep this the same in every HTML file. -->
-  <header class="site-header">
-    <div class="site-identity">
-      <a class="brand" href="index.html" aria-label="EIDORA documentation home">
-        <img class="brand-icon" src="assets/brand/eidora_icon.svg" alt="" width="36" height="36">
-        <img class="brand-wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA" width="120">
-      </a>
-      <span class="site-label">Documentation</span>
-    </div>
-    <a class="website-link" href="https://www.eidora.org/">EIDORA website <span aria-hidden="true">&nbsp;↗</span></a>
-  </header>
-
-  <div class="docs-layout">
-    <!-- Shared sidebar: update all pages when adding or renaming a link.
-         Only this page's link should have aria-current="page". -->
-    <aside class="sidebar">
-      <nav aria-label="Documentation">
-          <div class="nav-group">
-            <h2 class="nav-heading">Getting started</h2>
-            <ul>
-              <li><a href="index.html">Introduction</a></li>
-              <li><a href="installation.html">Installation</a></li>
-              <li><a href="quick-start.html">Quick start</a></li>
-            </ul>
-          </div>
-          <div class="nav-group">
-            <h2 class="nav-heading">Workspaces</h2>
-            <ul>
-              <li><a href="assets.html">Assets</a></li>
-              <li><a href="metadata.html">Metadata</a></li>
-              <li><a href="embeddings.html">Embeddings</a></li>
-              <li><a href="discovery.html" aria-current="page">Discovery</a></li>
-              <li><a href="figures.html">Figures</a></li>
-            </ul>
-          </div>
-          <div class="nav-group">
-            <h2 class="nav-heading">Help</h2>
-            <ul>
-              <li><a href="troubleshooting.html">Troubleshooting</a></li>
-            </ul>
-          </div>
-      </nav>
-    </aside>
-
-    <!-- Main documentation content: edit the text and sections below. -->
-    <main id="main-content" class="document" tabindex="-1">
-      <article aria-labelledby="page-title">
-        <header>
-          <p class="eyebrow">User guide / Workspaces</p>
-          <h1 id="page-title">Discovery</h1>
-          <p class="lead">Explore your collection through projections, filters, and media previews.</p>
-        </header>
-
-        <!-- Remove this notice when the page is ready for readers. -->
-        <aside class="draft-note" aria-label="Documentation status">
-          <p><strong>Documentation in progress.</strong> This page contains placeholder text for a future guide.</p>
-        </aside>
-
-        <nav class="page-contents" aria-label="On this page">
-          <h2>On this page</h2>
-          <ul>
-              <li><a href="#explore-a-projection">Explore a projection</a></li>
-              <li><a href="#filter-and-compare">Filter and compare</a></li>
-              <li><a href="#save-a-view">Save a view</a></li>
-          </ul>
-        </nav>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="explore-a-projection" aria-labelledby="explore-a-projection-title">
-          <h2 id="explore-a-projection-title">Explore a projection</h2>
-          <p class="placeholder">Placeholder: Explain how to compute or import a projection. Describe navigating the view, selecting items, and opening media previews.</p>
-        </section>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="filter-and-compare" aria-labelledby="filter-and-compare-title">
-          <h2 id="filter-and-compare-title">Filter and compare</h2>
-          <p class="placeholder">Placeholder: Describe how to filter items, apply colors using metadata, and use the Slicer to explore numerical ranges. Explain how to interpret the view and its limitations.</p>
-        </section>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="save-a-view" aria-labelledby="save-a-view-title">
-          <h2 id="save-a-view-title">Save a view</h2>
-          <p class="placeholder">Placeholder: Explain annotations and snapshots, including how to save and revisit a useful view.</p>
-          <p>See <a href="figures.html">Figures</a> for preparing research outputs from saved views.</p>
-        </section>
-      </article>
-
-      <!-- Update these links if the order of the guide changes. -->
-      <nav class="page-navigation" aria-label="Previous and next pages">
-        <a href="embeddings.html"><span>Previous</span>Embeddings</a>
-        <a class="next-page" href="figures.html"><span>Next</span>Figures</a>
-      </nav>
-      <footer class="site-footer">
-        <p>EIDORA: The Embedding Space Explorer</p>
-      </footer>
-    </main>
-  </div>
+<footer class="footer">EIDORA · The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#scope">Understand which Items you are viewing</a>
+<a href="#projections">Create or import a projection</a>
+<a href="#navigate">Use the canvas tools</a>
+<a href="#inspect">Inspect items and keep pins</a>
+<a href="#layers">Choose layers and frame a view</a>
+<a href="#filters">Filter the visible items</a>
+<a href="#appearance">Color and size items</a>
+<a href="#slicer">Step through a field with the Slicer</a>
+<a href="#transform">Arrange points for easier viewing</a>
+<a href="#groups">Save a lasso or nearest-neighbor group</a>
+<a href="#workflow">Explore a question and preserve the result</a>
+<a href="#snapshots">Save snapshots and reusable settings</a></nav></aside>
+</div>
 </body>
 </html>

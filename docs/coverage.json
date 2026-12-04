@@ -1,0 +1,631 @@
+{
+  "application_version": "0.3.0",
+  "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+  "release_build_revision": "11a4fa512aa19b6b65adb765b0b7071866fa5d95",
+  "review_date": "2026-12-04",
+  "release_source": "https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.0",
+  "content_stage": "Expanded user guide with nine annotated UI captures; workspace feature review and local browser QA complete, unpublished",
+  "evidence": [
+    "Public GitHub release API verified v0.3.0 installer names, requirements, and publication date.",
+    "git diff of src/ between the release build and reviewed source revision is empty.",
+    "Task instructions checked against forms, controllers, services, and workspace READMEs. Actual exposed controls take precedence when a README differs.",
+    "No app workflows or native installers were executed for this content pass.",
+    "Expanded canvas behaviors checked in canvas/widget.py; source record versus Item lifecycle checked in MetadataArea and MediaArea ownership contracts.",
+    "Isolated native Qt Quick fixture rendering executed for Discovery: 72 points uploaded, native frames completed, colored framebuffer pixels verified, lasso framebuffer changed, and all corners validated inside the canvas. No end-to-end project import, persistence or group save was performed.",
+    "Appearance controls reviewed against UI/controller and color services, including current preset management UI. Corrected the gradient deletion route to Settings → Presets → Custom gradients; no Across all projects navigation entry exists in the current controller.",
+    "Media, Embeddings, Metadata and Figures revisited against exposed controllers and forms. A README claim of an explicit animation thumbnail-refresh action was not confirmed in current UI wiring and was omitted; current controller behavior takes precedence."
+  ],
+  "pages": [
+    {
+      "page": "index.html",
+      "status": "expanded-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "start",
+          "title": "Start with an example"
+        },
+        {
+          "anchor": "items",
+          "title": "When does something become an Item?"
+        },
+        {
+          "anchor": "your-data",
+          "title": "Bring your own collection"
+        },
+        {
+          "anchor": "workspaces",
+          "title": "Find your way around"
+        },
+        {
+          "anchor": "about-guide",
+          "title": "About this guide"
+        }
+      ],
+      "evidence": [
+        "src/MainWindow/controllers/main_controller.py",
+        "src/MetadataArea/controllers/main_controller.py"
+      ],
+      "workflow_execution": "not performed in this documentation task"
+    },
+    {
+      "page": "installation.html",
+      "status": "expanded-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "download",
+          "title": "Choose your download"
+        },
+        {
+          "anchor": "macos",
+          "title": "macOS"
+        },
+        {
+          "anchor": "windows",
+          "title": "Windows"
+        },
+        {
+          "anchor": "linux",
+          "title": "Linux"
+        },
+        {
+          "anchor": "first-launch",
+          "title": "Confirm the first launch"
+        },
+        {
+          "anchor": "updates",
+          "title": "Check for updates"
+        }
+      ],
+      "evidence": [
+        "Public v0.3.0 release metadata",
+        "src/MainWindow/controllers/update_panel_controller.py"
+      ],
+      "workflow_execution": "not performed in this documentation task"
+    },
+    {
+      "page": "quick-start.html",
+      "status": "expanded-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "example",
+          "title": "Open the example collection"
+        },
+        {
+          "anchor": "explore",
+          "title": "Explore the collection"
+        },
+        {
+          "anchor": "save",
+          "title": "Save and restore your view"
+        },
+        {
+          "anchor": "continue",
+          "title": "Continue with your own question"
+        }
+      ],
+      "evidence": [
+        "src/MainWindow/controllers/project_chooser_controller.py",
+        "src/MainWindow/controllers/starter_collection_controller.py",
+        "src/DiscoveryArea/controllers/snapshots_panel_controller.py"
+      ],
+      "workflow_execution": "not performed in this documentation task"
+    },
+    {
+      "page": "projects.html",
+      "status": "expanded-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "open",
+          "title": "Open or switch projects"
+        },
+        {
+          "anchor": "create",
+          "title": "Create a project"
+        },
+        {
+          "anchor": "save",
+          "title": "Keep and back up your work"
+        },
+        {
+          "anchor": "rename-delete",
+          "title": "Rename or delete a project"
+        },
+        {
+          "anchor": "settings",
+          "title": "Appearance, startup, and storage"
+        },
+        {
+          "anchor": "methods",
+          "title": "Find methods and citations"
+        }
+      ],
+      "evidence": [
+        "src/MainWindow/controllers/project_panel_controller.py",
+        "src/MainWindow/controllers/settings_storage_panel_controller.py",
+        "src/project/README.md"
+      ],
+      "workflow_execution": "not performed in this documentation task"
+    },
+    {
+      "page": "assets.html",
+      "status": "expanded-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "add",
+          "title": "Add a media source"
+        },
+        {
+          "anchor": "link",
+          "title": "Link media to existing items"
+        },
+        {
+          "anchor": "imported-vectors",
+          "title": "Attach media to imported vectors"
+        },
+        {
+          "anchor": "previews",
+          "title": "Create preview assets"
+        },
+        {
+          "anchor": "manage-previews",
+          "title": "Inspect and manage previews"
+        },
+        {
+          "anchor": "maintain",
+          "title": "Reconnect, rescan, or remove a source"
+        }
+      ],
+      "evidence": [
+        "src/MediaArea/README.md",
+        "src/MediaArea/controllers/media_sources_panel_controller.py",
+        "src/MediaArea/ui/new_thumbnails_dialog.ui",
+        "src/MediaArea/controllers/thumbnails_panel_controller.py",
+        "src/MediaArea/controllers/preview_parameters_panel_controller.py"
+      ],
+      "workflow_execution": "not performed in this documentation task"
+    },
+    {
+      "page": "embeddings.html",
+      "status": "expanded-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "choose-route",
+          "title": "Choose how to create your Items"
+        },
+        {
+          "anchor": "models",
+          "title": "Install a model"
+        },
+        {
+          "anchor": "run",
+          "title": "Calculate embeddings from media"
+        },
+        {
+          "anchor": "import",
+          "title": "Import existing vectors"
+        },
+        {
+          "anchor": "compare",
+          "title": "Use several vector sets for the same collection"
+        },
+        {
+          "anchor": "reduce",
+          "title": "Reduce vector dimensions"
+        },
+        {
+          "anchor": "clusters",
+          "title": "Find clusters"
+        },
+        {
+          "anchor": "export",
+          "title": "Inspect, export, and repeat results"
+        }
+      ],
+      "evidence": [
+        "src/EmbeddingsArea/README.md",
+        "src/EmbeddingsArea/controllers/vector_data_panel_controller.py",
+        "src/EmbeddingsArea/exchange/formats.py",
+        "src/EmbeddingsArea/clustering/README.md",
+        "src/EmbeddingsArea/controllers/models_panel_controller.py",
+        "src/EmbeddingsArea/controllers/reduction_dialog_controller.py",
+        "src/EmbeddingsArea/reduction/parameters.py",
+        "src/EmbeddingsArea/clustering/pipeline.py"
+      ],
+      "workflow_execution": "not performed in this documentation task"
+    },
+    {
+      "page": "metadata.html",
+      "status": "expanded-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "embeddings-workflow",
+          "title": "Link metadata to existing embeddings"
+        },
+        {
+          "anchor": "import",
+          "title": "Import a metadata table"
+        },
+        {
+          "anchor": "link",
+          "title": "Match source records to Items"
+        },
+        {
+          "anchor": "relationships",
+          "title": "Choose a reliable match"
+        },
+        {
+          "anchor": "inspect",
+          "title": "Find and edit values"
+        },
+        {
+          "anchor": "replace",
+          "title": "Update or unlink a source"
+        },
+        {
+          "anchor": "groups",
+          "title": "Use clusters and saved groups"
+        },
+        {
+          "anchor": "export",
+          "title": "Export tables or groups"
+        }
+      ],
+      "evidence": [
+        "src/MetadataArea/README.md",
+        "src/MetadataArea/controllers/main_controller.py",
+        "src/MetadataArea/controllers/tables_panel_controller.py",
+        "src/MetadataArea/ui/link_tables_dialog.ui",
+        "src/MetadataArea/controllers/metadata_groups_export_dialog_controller.py",
+        "src/MetadataArea/controllers/metadata_groups_export_selection_panel_controller.py"
+      ],
+      "workflow_execution": "not performed in this documentation task"
+    },
+    {
+      "page": "discovery.html",
+      "status": "expanded-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "scope",
+          "title": "Understand which Items you are viewing"
+        },
+        {
+          "anchor": "projections",
+          "title": "Create or import a projection"
+        },
+        {
+          "anchor": "navigate",
+          "title": "Use the canvas tools"
+        },
+        {
+          "anchor": "inspect",
+          "title": "Inspect items and keep pins"
+        },
+        {
+          "anchor": "layers",
+          "title": "Choose layers and frame a view"
+        },
+        {
+          "anchor": "filters",
+          "title": "Filter the visible items"
+        },
+        {
+          "anchor": "appearance",
+          "title": "Color and size items"
+        },
+        {
+          "anchor": "slicer",
+          "title": "Step through a field with the Slicer"
+        },
+        {
+          "anchor": "transform",
+          "title": "Arrange points for easier viewing"
+        },
+        {
+          "anchor": "groups",
+          "title": "Save a lasso or nearest-neighbor group"
+        },
+        {
+          "anchor": "workflow",
+          "title": "Explore a question and preserve the result"
+        },
+        {
+          "anchor": "snapshots",
+          "title": "Save snapshots and reusable settings"
+        }
+      ],
+      "evidence": [
+        "src/DiscoveryArea/README.md",
+        "src/DiscoveryArea/controllers/discovery_panel_controller.py",
+        "src/DiscoveryArea/controllers/selection_actions_dialog_controller.py",
+        "src/DiscoveryArea/controllers/slicer_panel_controller.py",
+        "src/DiscoveryArea/ui",
+        "src/DiscoveryArea/controllers/appearance_panel_controller.py",
+        "src/DiscoveryArea/controllers/canvas_layers_panel_controller.py",
+        "src/DiscoveryArea/controllers/projection_assessment_controller.py",
+        "src/DiscoveryArea/projection_assessment.py",
+        "src/DiscoveryArea/canvas/viewport.py",
+        "src/DiscoveryArea/controllers/main_controller.py",
+        "src/application_settings/palette_presets_service.py",
+        "src/application_settings/gradient_presets_service.py",
+        "src/DiscoveryArea/controllers/gradient_editor_controller.py",
+        "src/DiscoveryArea/controllers/gradient_save_dialog_controller.py",
+        "src/DiscoveryArea/controllers/palette_picker_controller.py",
+        "src/shared/color_gradients.py",
+        "src/DiscoveryArea/canvas/style_preparation.py",
+        "src/application_settings/presets_service.py",
+        "src/MainWindow/controllers/presets_panel_controller.py"
+      ],
+      "workflow_execution": "not performed in this documentation task",
+      "expanded_topics": [
+        "Layers and preview availability",
+        "Camera framing versus snapshot crop",
+        "Projection readiness and resource warnings",
+        "Entire versus visible color distribution",
+        "Numeric gradient ranges and reusable palettes",
+        "Lasso membership, handles and overlapping groups",
+        "Vector-neighbor searches",
+        "Snapshots, camera and component presets",
+        "Single, Mapped and Custom color modes",
+        "Discrete palette families, capacities, swatch editing and saving",
+        "Sequential, diverging, cyclic and custom gradients",
+        "Gradient stops, reversal, range labels and overwrite behavior",
+        "Conditional color rules, overlap decisions and deletion",
+        "Point size mapping, border styling and preview body/background/frame controls"
+      ],
+      "appearance_feature_coverage": {
+        "color_modes": "Single, Mapped, Custom; hex entry and opacity",
+        "palettes": "picker, named families, capacity, per-category edits, save, overwrite, cross-project reuse",
+        "gradients": "families, numeric ranges, stops, reversal, save, overwrite, shared-library deletion",
+        "conditional_colors": "field/value rules, all rest, conflict priority or overlap color, editing/removal",
+        "size_and_borders": "single/mapped numeric size and border width, independent color/opacity",
+        "previews": "background/frame sources, body/background/frame opacity and frame width",
+        "interpretation_and_reuse": "all/visible distributions, stable category colors, Appearance presets versus color presets and snapshots"
+      }
+    },
+    {
+      "page": "figures.html",
+      "status": "expanded-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "create",
+          "title": "Create a figure from snapshots"
+        },
+        {
+          "anchor": "layout",
+          "title": "Set page size and layout"
+        },
+        {
+          "anchor": "text",
+          "title": "Add titles and captions"
+        },
+        {
+          "anchor": "markers-legends",
+          "title": "Style markers and legends"
+        },
+        {
+          "anchor": "comparison",
+          "title": "Make a two-view comparison"
+        },
+        {
+          "anchor": "export",
+          "title": "Export a still figure"
+        },
+        {
+          "anchor": "animation",
+          "title": "Create and export an animation"
+        }
+      ],
+      "evidence": [
+        "src/FiguresArea/README.md",
+        "src/FiguresArea/controllers/main_controller.py",
+        "src/FiguresArea/controllers/figure_settings_panel_controller.py",
+        "src/FiguresArea/controllers/snapshot_animation_tab_controller.py",
+        "src/FiguresArea/ui/animation_export_dialog.ui",
+        "src/FiguresArea/controllers/plot_tab_controller.py"
+      ],
+      "workflow_execution": "not performed in this documentation task"
+    },
+    {
+      "page": "glossary.html",
+      "status": "expanded-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "collection",
+          "title": "Projects and collection data"
+        },
+        {
+          "anchor": "analysis",
+          "title": "Vectors and analysis"
+        },
+        {
+          "anchor": "views",
+          "title": "Views and saved results"
+        }
+      ],
+      "evidence": [
+        "Source-reviewed terminology from the workspace guides"
+      ],
+      "workflow_execution": "not performed in this documentation task"
+    },
+    {
+      "page": "troubleshooting.html",
+      "status": "expanded-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "installation",
+          "title": "EIDORA will not install or open"
+        },
+        {
+          "anchor": "project",
+          "title": "A project is missing or will not open"
+        },
+        {
+          "anchor": "example",
+          "title": "The MET example does not finish downloading"
+        },
+        {
+          "anchor": "items",
+          "title": "Items is empty or Discovery is unavailable"
+        },
+        {
+          "anchor": "matching",
+          "title": "Media or metadata records do not match"
+        },
+        {
+          "anchor": "jobs",
+          "title": "A model, preview, or calculation fails"
+        },
+        {
+          "anchor": "canvas",
+          "title": "The map is blank or looks unexpected"
+        },
+        {
+          "anchor": "figures",
+          "title": "Figures is unavailable or the export looks wrong"
+        },
+        {
+          "anchor": "report",
+          "title": "Collect a useful problem report"
+        }
+      ],
+      "evidence": [
+        "Failure states and user messages in the source files listed for the workspace guides",
+        "src/MainWindow/controllers/diagnostics_dialog_controller.py"
+      ],
+      "workflow_execution": "not performed in this documentation task"
+    }
+  ],
+  "screenshots": {
+    "status": "Nine real UI captures embedded with numbered overlays and twelve enlargement pages",
+    "generated_in_this_pass": true,
+    "embedded_in_guides": true,
+    "approved_scope": [
+      "project-chooser",
+      "metadata-link",
+      "canvas-tools",
+      "preview-settings",
+      "figure-settings",
+      "discovery-colors",
+      "discovery-lasso",
+      "vector-reduction",
+      "group-export"
+    ],
+    "rendered": [
+      "assets/images/project-chooser.png",
+      "assets/images/metadata-link.png",
+      "assets/images/canvas-tools.png",
+      "assets/images/preview-settings.png",
+      "assets/images/figure-settings.png",
+      "assets/images/discovery-colors.png",
+      "assets/images/discovery-lasso.png",
+      "assets/images/vector-reduction.png",
+      "assets/images/group-export.png"
+    ],
+    "remaining_descriptions": [],
+    "manifest": "assets/images/capture-manifest.json",
+    "validation": "Actual forms/controllers with isolated example fixtures; not full app workflow execution. Toolbar geometry resolved by the real Discovery parent; only its four-mode group is captured. Numbered overlays use recorded widget rectangles and remain separate from PNGs.",
+    "image_decisions": [
+      "Reuse one canonical canvas-mode PNG with four icon-specific outlines and numbered markers.",
+      "Add focused video-preview and figure-layout settings images; keep routine model input choices in text.",
+      "Prefer stills; record motion only when it explains an interaction better than instructions and a marked detail.",
+      "Native Cocoa/QQuickWidget capture resolves the deliberate offscreen-platform block without modifying application source or bypassing the platform guard.",
+      "Add two focused views: mapped colors with the actual Appearance panel, and a selected lasso with every handle visible. Collapse unrelated panels through the real splitters.",
+      "Use 72 deterministic synthetic vector-backed fixture records and example coordinates; these images demonstrate controls and are not an analytical result. No personal project is opened.",
+      "Canvas and Appearance detail revised to 820×420 logical pixels, with a 305 px Appearance pane. Unrelated panes and layer bar omitted through widget visibility; panel edges align, fonts and controls retain native sizes. Only two orientation badges, no large outlines.",
+      "Add reduction setup to connect method, dimensionality and storage; add group-export preview to show overlapping memberships. Keep Media and Figures additions in text alongside their existing images. Use real dialog sizing: 600×466 and 800×720, with visible-row and help-text bounds checks; no UI relayout."
+    ],
+    "policy": "Local content and capture work authorized. No commit or publication requested.",
+    "native_validation": {
+      "discovery-colors.png": {
+        "reason": "Actual parent layout with unrelated panes hidden for this focused detail; native splitter and all control sizing preserved.",
+        "backend": "qtquick_native_v6_item_native_thumbnails",
+        "native_binary_sha256": "eb97f9e662bfeef14c8e360fc0d5da4cece6fe5597b5b9489c1373ca95612baa",
+        "uploaded_points": 72,
+        "completed_frames": 3,
+        "colored_framebuffer_pixels": 14742,
+        "fixture": "assets/examples/discovery-example.csv",
+        "logical_font_pixels": 16,
+        "requested_size": [
+          820,
+          420
+        ],
+        "aligned_panel_edges": [
+          0,
+          420
+        ],
+        "panel_widths": [
+          506,
+          305
+        ]
+      },
+      "discovery-lasso.png": {
+        "reason": "Actual Discovery parent and splitters; unrelated panels collapsed for this detail. No control relayout or renderer patch.",
+        "backend": "qtquick_native_v6_item_native_thumbnails",
+        "native_binary_sha256": "eb97f9e662bfeef14c8e360fc0d5da4cece6fe5597b5b9489c1373ca95612baa",
+        "uploaded_points": 72,
+        "completed_frames": 3,
+        "colored_framebuffer_pixels": 15080,
+        "fixture": "assets/examples/discovery-example.csv",
+        "logical_font_pixels": 16,
+        "lasso_frame_changed": true
+      }
+    }
+  },
+  "validation": {
+    "local_links_and_anchors": "Passed: 11 guides, 74 sections, 12 enlargement pages, 469 local references.",
+    "page_structure": "passed",
+    "public_html_and_manifest_privacy": "passed",
+    "desktop_mobile_keyboard": "Passed again after workspace additions: all 11 guides and 7 redirects at 1440/768/390/320 px; image loading, keyboard menu/skip/section navigation, no-JavaScript fallback, and no horizontal page overflow or JavaScript errors.",
+    "images": "Nine source captures at exact 2x; image hashes and geometry checked. Native frame checks retained for Discovery. New dialog parameter/group rows, layout help and preview rows verified unclipped; raw images visually inspected.",
+    "visual_review": "Passed: new reduction and group-export images inspected raw and at displayed desktop size; parameter rows, group names, preview rows and explanatory text are visible. Marker positions adjusted to clear labels. Mobile content and enlargement reviewed. The earlier compact Canvas/Appearance review remains valid; its images were unchanged.",
+    "annotated_enlargement": "Passed: 16 checks for new images at desktop/mobile sizes and all 12 enlargement pages. Overlays align, images decode, back links work, and viewer scrolling stays within the page.",
+    "maintenance": "Python scripts parse, referenced source paths exist, and git diff --check passes."
+  },
+  "remaining_validation": [
+    "Native installation and update checks on supported operating systems.",
+    "Execute full collection import, model, analysis, exploration, and export workflows with example data; source inspection and isolated UI rendering do not establish end-to-end coverage."
+  ],
+  "source_worktree_note": "Application checkout has unrelated uncommitted CHANGELOG.md and FiguresArea/animation_export_service.py changes. They were left untouched; no animation exports were executed. Screenshot forms/controllers match the recorded source hashes.",
+  "examples": {
+    "files": [
+      "assets/examples/linking-vectors.csv",
+      "assets/examples/linking-metadata.csv"
+    ],
+    "validation": "Application vector reader accepted 4 finite vectors in 3 dimensions and 4 unique catalogue identifiers; CSV matching verified 4 matches and unmatched BOT-005. Full publication workflow not executed."
+  },
+  "workspace_audit": {
+    "status": "completed: source review, focused captures, prose revisions and local browser QA",
+    "scope": [
+      "Media",
+      "Embeddings",
+      "Metadata",
+      "Figures"
+    ],
+    "additions": {
+      "Media": [
+        "Source link indicators and additive/replacement matching",
+        "Image sizing and video/GIF choices",
+        "Partial preview success, inspection, repeating and deriving sets"
+      ],
+      "Embeddings": [
+        "Model install cancellation and incompatible package status",
+        "Reduction methods, estimates, input normalization and repeat semantics",
+        "Clustering preparation order; merged repeated multimodal prerequisites"
+      ],
+      "Metadata": [
+        "Sorting, column actions and dependency checks",
+        "Cross-tab group selection, output layouts, overlapping memberships and serialized lists"
+      ],
+      "Figures": [
+        "Panel-label order, independent legend controls and compatible sharing",
+        "Plot components, snapshot restoration and preset reapplication",
+        "Per-frame edits, applying changes across frames and timeline display"
+      ]
+    },
+    "selected_images": [
+      "vector-reduction",
+      "group-export"
+    ],
+    "execution_limit": "Actual isolated UI/controllers rendered; source-backed prose. No embedding calculation, group export, personal project, or full application workflow executed."
+  }
+}

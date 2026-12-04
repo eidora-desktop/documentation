@@ -1,111 +1,130 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Organize and review the information that describes your collection.">
-  <title>Metadata · EIDORA Documentation</title>
-  <link rel="icon" href="assets/brand/eidora_icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Connect descriptive records to items, inspect their values, and work with saved groups.">
+<title>Metadata · EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/brand/eidora_icon.svg">
+<script src="navigation.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quick start</a>
+<p class="nav-caption">User guide</p>
+<a href="projects.html">Projects</a>
+<a href="assets.html">Media</a>
+<a href="embeddings.html">Embeddings</a>
+<a href="metadata.html" aria-current="page">Metadata</a>
+<a href="discovery.html">Discovery</a>
+<a href="figures.html">Figures</a>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1">
+<p class="breadcrumb">User guide</p>
+<h1>Metadata</h1>
+<p class="lead">Connect descriptive records to items, inspect their values, and work with saved groups.</p>
+<p class="page-meta">EIDORA 0.3.0 · Content draft for review</p>
+<details class="page-contents"><summary>On this page</summary><nav aria-label="Page sections"><a href="#embeddings-workflow">Link metadata to existing embeddings</a>
+<a href="#import">Import a metadata table</a>
+<a href="#link">Match source records to Items</a>
+<a href="#relationships">Choose a reliable match</a>
+<a href="#inspect">Find and edit values</a>
+<a href="#replace">Update or unlink a source</a>
+<a href="#groups">Use clusters and saved groups</a>
+<a href="#export">Export tables or groups</a></nav></details>
+<section id="embeddings-workflow">
+<h2>Link metadata to existing embeddings</h2>
+<p>Use this workflow when you already have vectors and want to add titles, dates, categories, or other descriptive fields. You do not need to calculate the embeddings again.</p>
+<p>The example uses four vector records identified as <code>BOT-001</code> to <code>BOT-004</code>, and a catalogue with five records. You can try it with these small synthetic files: <a href="assets/examples/linking-vectors.csv" download>example vectors</a> and <a href="assets/examples/linking-metadata.csv" download>example metadata</a>. Their numbers are for practicing import and matching, not interpreting model similarity.</p>
+<ol><li><strong>Establish the Items.</strong> If the vectors are not in EIDORA yet, open Embeddings → Vector Data → <strong>Import…</strong>. Select the vector file and check that <code>catalogue_number</code> is the identifier and <code>v0</code>, <code>v1</code>, <code>v2</code> are the numeric vector columns. Import the set.</li>
+<li><strong>Check the identifier.</strong> Open Metadata → <strong>Items</strong>. Confirm that the four catalogue numbers appear. With your own data, identify the field that corresponds to a stable key in the metadata file.</li>
+<li><strong>Add the descriptive records.</strong> Click <strong>Add Files</strong> and import the metadata CSV. Keep <code>catalogue_number</code> as text. It opens in a separate source tab; this does not create a fifth Item. To use the label shown in the screenshot, right-click the tab and choose <strong>Rename Table…</strong>, then name it <code>Botanical catalogue</code>.</li>
+<li><strong>Match the records.</strong> In the linking dialog, match <code>catalogue_number</code> from the catalogue source to <code>catalogue_number</code> in Items. Inspect the preview before clicking <strong>Link Records</strong>.</li>
+<li><strong>Verify the result.</strong> Return to Items. Check that the corresponding titles, object types, and years are available for the four Items. The source record <code>BOT-005</code> stays in its source table without appearing in Items or Discovery, because it has no vector representation.</li>
+<li><strong>Use the fields.</strong> In Discovery, select a projection of these vectors. Use <code>object_type</code> for colors or <code>year</code> for a filter or Slicer. For your own collection, create a projection if one does not yet exist.</li></ol>
+<p>If embeddings are already present, start at step 2. File order does not establish a relationship: the catalogue may be sorted differently from the vectors and still link correctly through its identifiers.</p>
+<p>If your vector import had no identifiers, EIDORA could not infer which catalogue row belongs to which vector. Recover the original identifier mapping, or use explicit record links when you know the correspondence. Do not assign meaning by guessing from row order.</p>
+</section>
+<section id="import">
+<h2>Import a metadata table</h2>
+<p><strong>Items</strong> is the project’s central table of explored records. Each imported metadata source gets its own tab. Importing a table does not add its rows to Items; first create Items by importing vectors or completing an embedding run, then link the source to them.</p>
+<ol><li>Open <strong>Metadata</strong> and click <strong>Add Files</strong>.</li><li>Select your metadata file. For a workbook, choose the worksheet; for structured data, choose the records to read if needed.</li><li>Open <strong>Import options</strong>. Under <strong>Columns</strong>, select the fields to include and check their names and types. Under <strong>File reading</strong>, check settings such as encoding, delimiter, header row, or record path.</li><li>Review the sample and click <strong>Import</strong>. EIDORA validates the full source before saving it.</li><li>If Items exist, review the linking dialog that follows. You can also link the source later.</li></ol><div class="table-scroll"><table><thead><tr><th scope="col">Data</th><th scope="col">Supported input</th></tr></thead><tbody><tr><td>Delimited tables</td><td>CSV, TSV, TAB, and delimited TXT</td></tr><tr><td>Spreadsheets</td><td>XLSX and ODS</td></tr><tr><td>Structured records</td><td>JSON, JSONL / NDJSON, XML / TEI</td></tr><tr><td>Columnar data</td><td>Parquet and Arrow IPC / Feather</td></tr><tr><td>XML / TEI collections</td><td>ZIP archives containing XML or TEI files</td></tr></tbody></table></div>
+<p>Choose text types for identifiers whose leading zeros matter. Check date and number formats before importing. Nested scalar fields can become dotted column names, and simple lists can remain lists. Arrays of objects need an appropriate record path or restructuring into records.</p>
+<p>The import preview is a sample, not the whole source. A source field named <code>id</code> is renamed to avoid replacing EIDORA’s internal item identifier. The original source file is not edited.</p>
+</section>
+<section id="link">
+<h2>Match source records to Items</h2>
+<p>Linking tells EIDORA which descriptive records belong to which items. Use a shared identifier such as <code>catalogue_number</code> or a matching filename. Matching is exact and case-sensitive; values with different spelling, case, extensions, or leading zeros may not match.</p>
+<ol><li>Select the imported source tab and click <strong>Link...</strong>.</li><li>Review the suggested source-to-Items match. Choose <strong>Source column</strong> and <strong>Target column</strong> if the suggestion is unsuitable. Expand <strong>Matching tools</strong> to use <strong>Find best match</strong> again.</li><li>Inspect <strong>All records</strong>, <strong>Unmatched</strong>, and <strong>Multiple matches</strong>. The counts summarize the full match; the displayed rows are examples.</li><li>Enable <strong>Link all matching records when a value has multiple matches</strong> only if the relationship is intended to include all of them.</li><li>Click <strong>Link Records</strong>.</li></ol>
+<p>Existing links are preserved and unmatched records remain unlinked. List-valued fields are not linking keys. Derived filename or relative-path fields can help when media filenames provide the shared identifier.</p>
+<p>A chain marker on a source tab means it has a direct link to Items; it does not mean every row matched. New links connect sources to Items, rather than chaining one imported source to another.</p><figure class="screenshot dialog-image"><a class="image-link" href="assets/images/metadata-link-view.html" aria-label="Enlarge: Botanical catalogue matched to Items by catalogue_number, with four matches and one unmatched record."><img src="assets/images/metadata-link.png" width="1520" height="1440" alt="Botanical catalogue matched to Items by catalogue_number, with four matches and one unmatched record." loading="lazy"><img class="annotations" src="assets/images/metadata-link-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>BOT-005 has no vector-backed Item and stays unlinked. Select the image to enlarge.</figcaption></figure><ol class="image-key"><li>Choose the catalogue’s <strong>Source column</strong>.</li><li>Choose the corresponding <strong>Target column</strong> in Items.</li><li>Review matches and unmatched records before applying the link.</li><li>Choose <strong>Link Records</strong> to make matched records available to their Items.</li></ol>
+</section>
+<section id="relationships">
+<h2>Choose a reliable match</h2>
+<p>Use a key that identifies the same real-world entry in both sources. A catalogue number is usually more dependable than a title, which may be repeated or edited. For media-based runs, the read-only <strong>Filename (source)</strong> or <strong>Relative path (source)</strong> fields can provide the shared key.</p><div class="table-scroll"><table><thead><tr><th scope="col">Situation</th><th scope="col">How to handle it</th></tr></thead><tbody><tr><td>One source record matches one Item</td><td>The usual case: check the value and link it.</td></tr><tr><td>Several source records describe one Item</td><td>Link them when that relationship is intended, such as several observations of one specimen. Inspect conflicting scalar values before using them for colors or sizes.</td></tr><tr><td>One source value matches several Items</td><td>Check whether the key is too broad. Approve all matches only when every association is intended.</td></tr><tr><td>No match</td><td>Compare spelling, case, zero padding, extensions, and relative paths. A metadata record without a corresponding vector-backed Item remains a source record.</td></tr><tr><td>The same filename occurs in different subfolders</td><td>Use the source-specific relative path instead of the filename alone.</td></tr></tbody></table></div><p>Unlinking removes the relationship while keeping the records. It does not remove a vector representation. Importing another table with more records does not automatically create additional Items or expand a saved projection.</p>
+</section>
+<section id="inspect">
+<h2>Find and edit values</h2>
+<p>Select <strong>Items</strong> for an item-centered view, or a source tab to inspect its original imported rows. Use the search field and column selector to find values. Case-sensitive, whole-word, and regular-expression controls refine the search; previous and next arrows move between matches. Searching the table does not filter the Discovery canvas.</p>
+<p>Double-click an editable cell to change its value inside the project. Linked values can open the contributing source record, or a chooser when several records contribute. Tooltips help identify their origin. Editing a source value updates the project’s copy, not the original spreadsheet or file.</p>
+<p>For a change across several records, select their rows, right-click, and choose <strong>Set Value…</strong>. Choose the field and value carefully: the action updates every selected record. For individual linking exceptions, <strong>Link Records…</strong> lets you choose target Items directly. <strong>Assign Source…</strong> assigns a shared source file to the selected records.</p>
+<p>Internal identifiers and derived media fields are read-only. Enter list values as valid JSON arrays, for example <code>["painting", "landscape"]</code>. Renaming a displayed column label in Items is different from renaming the underlying field in its source table.</p>
+<p>Click a column heading to sort its values. Right-click a heading for <strong>Rename Column…</strong> or <strong>Delete Column…</strong> where available. Deletion removes data and can affect saved work; review the dependency check. It is not a way to temporarily hide a column.</p>
+<p>When several linked records supply different scalar values for one item, there may be no single value to use for a color or size mapping. Inspect the contributing records rather than assuming that a blank mapping means the source is missing.</p>
+</section>
+<section id="replace">
+<h2>Update or unlink a source</h2>
+<p>Click <strong>Add Files</strong> and select the changed file at the same source location to open <strong>Replace source</strong>. Review the matching field and the counts of retained, added, and removed records before confirming. Retained records keep their identity and links. Removing fields or records that saved work depends on can be blocked.</p>
+<p>Adding the same unchanged source again focuses its existing tab. If its content changed, EIDORA offers replacement rather than silently making a duplicate.</p>
+<p>Right-click the source tab and choose <strong>Unlink</strong> to remove its relationship to Items while keeping both tables. Deleting source data is a separate operation: inspect the dependency preview and cancel if you do not want the listed effects.</p>
+</section>
+<section id="groups">
+<h2>Use clusters and saved groups</h2>
+<p>The <strong>Groups</strong> panel collects memberships created elsewhere in the project:</p>
+<ul><li><strong>Clusters:</strong> results of clustering a vector set in Embeddings.</li><li><strong>Manual:</strong> groups saved from lasso areas in Discovery.</li><li><strong>Nearest Neighbors:</strong> similarity-search results saved from an item’s details.</li></ul>
+<p>Select groups to inspect their membership and use their context menus to rename or remove them. Groups are also available as fields in Discovery for coloring and filtering. A saved membership is a result; changing the canvas later does not automatically rerun a nearest-neighbor search.</p>
+<p>A Manual group saved from a lasso belongs to that projection. Refining or renaming the area in Discovery updates the associated group. Changing filters alone does not recalculate its saved membership. Nearest-neighbor groups likewise keep the saved result until you run and save a new search.</p>
+<p>To add memberships as ordinary metadata columns, select the groups and choose <strong>Add to Metadata…</strong> from the Groups options. Choose lists, true/false membership columns, or cluster numbers where applicable. EIDORA creates new, uniquely named columns rather than replacing existing ones.</p>
+</section>
+<section id="export">
+<h2>Export tables or groups</h2>
+<p>Right-click a source tab and choose <strong>Export Table…</strong>, or right-click <strong>Items</strong> and choose <strong>Export…</strong>. Save the selected table as CSV, TSV, or JSON.</p>
+<p>For memberships, select the groups and choose <strong>Export Groups…</strong> from the Groups options menu. Choose CSV, TSV, JSON, or XML and an <strong>Identifier</strong> that the receiving tool can recognize. Selections remain checked when switching between <strong>Clusters</strong>, <strong>Manual</strong>, and <strong>Nearest Neighbors</strong>. The <strong>All</strong> checkbox applies to the current tab.</p>
+<p><strong>Organize by</strong> changes the structure: <strong>Items</strong> gives one row per item, while <strong>Groups</strong> gathers member identifiers under each group. For an item-oriented export, choose <strong>Memberships</strong>:</p>
+<ul><li><strong>Lists:</strong> group names collected in each source column. An item in overlapping groups keeps every membership.</li><li><strong>True/false columns:</strong> a separate membership column for each selected group.</li><li><strong>Cluster numbers:</strong> numeric assignments, available when only clustering groups are selected. <code>-1</code> means noise; blank means the item is not a member of that result.</li></ul>
+<figure class="screenshot group-export-image"><a class="image-link" href="assets/images/group-export-view.html" aria-label="Enlarge: Group export preview preserving overlapping memberships for four botanical Items."><img src="assets/images/group-export.png" width="1600" height="1440" alt="Two Manual groups exported as lists. BOT-003 belongs to both Leaf studies and Flower studies in the same preview cell." loading="lazy"><img class="annotations" src="assets/images/group-export-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>BOT-003 belongs to both groups; list output preserves that overlap in one row. Select the image to enlarge.</figcaption></figure>
+<ol class="image-key"><li>Select the groups to include.</li><li>Choose how to represent their memberships.</li><li>Check the identifiers and overlapping memberships in the preview.</li></ol>
+<p>CSV and TSV store list cells as JSON arrays such as <code>["Leaf studies", "Flower studies"]</code>; JSON retains arrays and boolean values as structured data. Check the preview after changing the layout. Export writes the complete selected result, not just the sample rows shown.</p>
+</section>
 
-  <!-- Shared header: keep this the same in every HTML file. -->
-  <header class="site-header">
-    <div class="site-identity">
-      <a class="brand" href="index.html" aria-label="EIDORA documentation home">
-        <img class="brand-icon" src="assets/brand/eidora_icon.svg" alt="" width="36" height="36">
-        <img class="brand-wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA" width="120">
-      </a>
-      <span class="site-label">Documentation</span>
-    </div>
-    <a class="website-link" href="https://www.eidora.org/">EIDORA website <span aria-hidden="true">&nbsp;↗</span></a>
-  </header>
-
-  <div class="docs-layout">
-    <!-- Shared sidebar: update all pages when adding or renaming a link.
-         Only this page's link should have aria-current="page". -->
-    <aside class="sidebar">
-      <nav aria-label="Documentation">
-          <div class="nav-group">
-            <h2 class="nav-heading">Getting started</h2>
-            <ul>
-              <li><a href="index.html">Introduction</a></li>
-              <li><a href="installation.html">Installation</a></li>
-              <li><a href="quick-start.html">Quick start</a></li>
-            </ul>
-          </div>
-          <div class="nav-group">
-            <h2 class="nav-heading">Workspaces</h2>
-            <ul>
-              <li><a href="assets.html">Assets</a></li>
-              <li><a href="metadata.html" aria-current="page">Metadata</a></li>
-              <li><a href="embeddings.html">Embeddings</a></li>
-              <li><a href="discovery.html">Discovery</a></li>
-              <li><a href="figures.html">Figures</a></li>
-            </ul>
-          </div>
-          <div class="nav-group">
-            <h2 class="nav-heading">Help</h2>
-            <ul>
-              <li><a href="troubleshooting.html">Troubleshooting</a></li>
-            </ul>
-          </div>
-      </nav>
-    </aside>
-
-    <!-- Main documentation content: edit the text and sections below. -->
-    <main id="main-content" class="document" tabindex="-1">
-      <article aria-labelledby="page-title">
-        <header>
-          <p class="eyebrow">User guide / Workspaces</p>
-          <h1 id="page-title">Metadata</h1>
-          <p class="lead">Organize and review the information that describes your collection.</p>
-        </header>
-
-        <!-- Remove this notice when the page is ready for readers. -->
-        <aside class="draft-note" aria-label="Documentation status">
-          <p><strong>Documentation in progress.</strong> This page contains placeholder text for a future guide.</p>
-        </aside>
-
-        <nav class="page-contents" aria-label="On this page">
-          <h2>On this page</h2>
-          <ul>
-              <li><a href="#workspace-overview">Workspace overview</a></li>
-              <li><a href="#import-and-edit">Import and edit metadata</a></li>
-              <li><a href="#organize-your-collection">Organize your collection</a></li>
-          </ul>
-        </nav>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="workspace-overview" aria-labelledby="workspace-overview-title">
-          <h2 id="workspace-overview-title">Workspace overview</h2>
-          <p class="placeholder">Placeholder: Introduce the Metadata workspace, its table, and the controls used to browse collection information.</p>
-        </section>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="import-and-edit" aria-labelledby="import-and-edit-title">
-          <h2 id="import-and-edit-title">Import and edit metadata</h2>
-          <p class="placeholder">Placeholder: Explain how to import metadata, match it to collection items, and edit values. Include a small example of the expected fields and supported file formats.</p>
-        </section>
-
-        <!-- Edit this section. Keep its ID in sync with the link above. -->
-        <section id="organize-your-collection" aria-labelledby="organize-your-collection-title">
-          <h2 id="organize-your-collection-title">Organize your collection</h2>
-          <p class="placeholder">Placeholder: Describe searching metadata and organizing items into groups. Explain how these choices can be used later in Discovery.</p>
-        </section>
-      </article>
-
-      <!-- Update these links if the order of the guide changes. -->
-      <nav class="page-navigation" aria-label="Previous and next pages">
-        <a href="assets.html"><span>Previous</span>Assets</a>
-        <a class="next-page" href="embeddings.html"><span>Next</span>Embeddings</a>
-      </nav>
-      <footer class="site-footer">
-        <p>EIDORA: The Embedding Space Explorer</p>
-      </footer>
-    </main>
-  </div>
+<footer class="footer">EIDORA · The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#embeddings-workflow">Link metadata to existing embeddings</a>
+<a href="#import">Import a metadata table</a>
+<a href="#link">Match source records to Items</a>
+<a href="#relationships">Choose a reliable match</a>
+<a href="#inspect">Find and edit values</a>
+<a href="#replace">Update or unlink a source</a>
+<a href="#groups">Use clusters and saved groups</a>
+<a href="#export">Export tables or groups</a></nav></aside>
+</div>
 </body>
 </html>

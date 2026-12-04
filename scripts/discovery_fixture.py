@@ -1,0 +1,119 @@
+"""Example-only Discovery captures through the unmodified native Qt Quick renderer."""
+from collections import Counter
+import csv
+import hashlib
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+
+def capture_discovery(view, source, scratch, app, settle, save):
+    import numpy as np
+    from PySide6 import QtCore, QtGui, QtWidgets
+    from shared.qt.ui_loader import load_ui
+    from shared.qt.widgets import add_widget_to_container
+    from DiscoveryArea.canvas.widget import DiscoveryCanvasWidget
+    from DiscoveryArea.canvas.style_preparation import CanvasStyleRequest, build_canvas_style
+    from DiscoveryArea.controllers.appearance_panel_controller import AppearancePanelController
+    from DiscoveryArea.controllers.canvas_tools_panel_controller import CanvasToolsPanelController
+    from DiscoveryArea.controllers.canvas_layers_panel_controller import CanvasLayersPanelController
+    from DiscoveryArea.canvas.native.runtime import detect_native_renderer_runtime
+
+    if app.platformName() in ('offscreen', 'minimal'):
+        raise RuntimeError('A native graphics session is required; do not bypass the renderer platform guard.')
+    fixture_path = Path(__file__).resolve().parents[1] / 'assets/examples/discovery-example.csv'
+    records = list(csv.DictReader(fixture_path.open()))
+    ids = np.arange(1, len(records)+1, dtype=np.int64)
+    points = np.array([[float(r['x']), float(r['y'])] for r in records], dtype=np.float32)
+    rows = {int(i): r for i,r in zip(ids,records)}
+    counts = dict(Counter(r['object_type'] for r in records))
+    mapping = {'Leaf': '#318678', 'Flower': '#c9693a', 'Seed': '#657cc4'}
+
+    class ExampleMetadata:
+        def columns(self):
+            return [SimpleNamespace(name='object_type', display_name='Object type', selection_section='Metadata', value_type='text', unique_values=3)]
+        def value_counts(self, _): return list(counts.items())
+        def is_group_field(self, _): return False
+        def canonical_field_payload(self, payload): return payload
+
+    # Redirect the actual palette/gradient repositories before constructing controls.
+    # No personal settings, saved palettes, project databases or recent files are read.
+    with patch('shared.paths.application_data_root', return_value=scratch/'application-data'):
+        host = load_ui('DiscoveryArea', 'ui/discovery_area.ui')
+        tools = CanvasToolsPanelController()
+        layers = CanvasLayersPanelController()
+        appearance = AppearancePanelController(status_callback=lambda message: None)
+        canvas = DiscoveryCanvasWidget()
+        canvas.setObjectName('documentation_native_canvas')
+        canvas.set_background_color('#ffffff')
+        for name,widget in [('panel_canvas_tools_host',tools.widget),('panel_canvas_layers_host',layers.widget),('panel_appearance_host',appearance.widget),('panel_canvas_host',canvas)]:
+            add_widget_to_container(host.findChild(QtWidgets.QWidget,name),widget)
+        appearance.set_metadata_access(ExampleMetadata())
+        appearance.set_project(SimpleNamespace())  # All metadata access supplied above.
+        appearance.apply_preset_payload({'point':{'size':8,'opacity':1}, 'point_colors':{'appearance_mode':'mapped','mode':'categorical','column':'object_type','mapping':mapping},'border':{'width':0}})
+        settle(lambda: not appearance._metadata_options._pending and appearance._metadata_options._active is None)
+        appearance.set_point_color_view_counts('object_type',counts,len(ids),total_counts=counts,total=len(ids))
+        # Use the actual splitters to collapse unrelated panels for a focused view.
+        host.resize(1040, 550)
+        host.findChild(QtWidgets.QSplitter,'splitter_left_middle').setSizes([0,660])
+        host.findChild(QtWidgets.QSplitter,'splitter').setSizes([550,0])
+        host.findChild(QtWidgets.QSplitter,'splitter_discovery_sidebar').setSizes([0,550])
+        host.findChild(QtWidgets.QSplitter,'splitter_3').setSizes([650,380])
+        if view == 'discovery-colors':
+            # Omit unrelated panes, including their collapsed splitter handles.
+            # The actual Canvas/Appearance layouts retain their own sizing rules.
+            for name in ('splitter_discovery_left', 'panel_slicer_host', 'panel_snapshots_host', 'panel_canvas_layers_host'):
+                host.findChild(QtWidgets.QWidget, name).hide()
+            host.resize(820, 420)
+            host.findChild(QtWidgets.QSplitter,'splitter_3').setSizes([506,305])
+        host.show()
+        tools.set_active_mode('pan')
+        canvas.set_interaction_mode('pan')
+        settle(lambda: canvas._render_backend is not None)
+        if not canvas._render_backend_name.startswith('qtquick_native_'):
+            raise RuntimeError('Native renderer not available; refusing a fallback screenshot')
+        frames = []
+        canvas.render_timing_changed.connect(lambda duration: frames.append(duration))
+        style = build_canvas_style(CanvasStyleRequest(1,ids,rows,appearance.point_style(),appearance.point_color_style(),appearance.border_style(),(),'',(),0,()))
+        canvas.set_points(points, colors=style.colors, size=style.point_size, metadata_ids=ids, edge_color=style.edge_colors, edge_width=style.edge_widths)
+        settle(lambda: canvas._last_native_upload_point_count == len(ids) and len(frames) >= 2, timeout=15)
+        canvas.set_camera_state({"x_min":-3.8,"x_max":3.8,"y_min":-2.1,"y_max":3.9}, preserve_aspect=True)
+        canvas._quick.grabFramebuffer()
+        settle()
+        # Require actual non-background point pixels in the renderer's framebuffer.
+        framebuffer = canvas._quick.grabFramebuffer().convertToFormat(QtGui.QImage.Format.Format_RGBA8888)
+        rgba = np.frombuffer(framebuffer.constBits(),dtype=np.uint8).reshape(framebuffer.height(),framebuffer.bytesPerLine()//4,4)
+        colored = ((rgba[:,:,:3].max(axis=2)-rgba[:,:,:3].min(axis=2))>30) & (rgba[:,:,3]>200)
+        if int(colored.sum()) < 400:
+            raise RuntimeError('Native framebuffer contains too few colored pixels; no screenshot saved')
+        dependencies = ['src/DiscoveryArea/ui/discovery_area.ui','src/DiscoveryArea/ui/canvas_tools.ui','src/DiscoveryArea/ui/canvas_layers.ui','src/DiscoveryArea/ui/appearance_panel.ui','src/DiscoveryArea/controllers/canvas_tools_panel_controller.py','src/DiscoveryArea/controllers/canvas_layers_panel_controller.py','src/DiscoveryArea/controllers/appearance_panel_controller.py','src/DiscoveryArea/canvas/widget.py','src/DiscoveryArea/canvas/style_preparation.py','src/DiscoveryArea/canvas/quick/discovery_canvas_native.qml']
+        runtime = detect_native_renderer_runtime()
+        sizing = {'reason':'Actual Discovery parent and splitters; unrelated panels collapsed for this detail. No control relayout or renderer patch.', 'backend':canvas._render_backend_name.split(':',1)[0], 'native_binary_sha256':hashlib.sha256(runtime.library_path.read_bytes()).hexdigest(), 'uploaded_points':len(ids),'completed_frames':len(frames),'colored_framebuffer_pixels':int(colored.sum()),'fixture':'assets/examples/discovery-example.csv','logical_font_pixels':16}
+        try:
+            if view == 'discovery-colors':
+                panes = [host.findChild(QtWidgets.QWidget,n) for n in ('panel_canvas_center','panel_appearance_host')]
+                edges = [(p.mapTo(host,QtCore.QPoint()).y(),p.height()) for p in panes]
+                if edges[0] != edges[1]:
+                    raise RuntimeError(f'Canvas/Appearance edges are not aligned: {edges}')
+                sizing.update(reason='Actual parent layout with unrelated panes hidden for this focused detail; native splitter and all control sizing preserved.', requested_size=[820,420], aligned_panel_edges=list(edges[0]), panel_widths=[p.width() for p in panes])
+                save(host,view,['combo_point_color_column','table_point_colors','documentation_native_canvas'],dependencies,'72 synthetic Items; Object type mapped to three colors through the real appearance style builder and native renderer. Example coordinates, not research results.',sizing)
+            else:
+                before_lasso = canvas._quick.grabFramebuffer()
+                polygon=[[-3.4,-1.7],[-.65,-1.7],[-.3,.5],[-1.2,.9],[-3.4,.4]]
+                tools.set_active_mode('lasso')
+                canvas.set_interaction_mode('lasso')
+                canvas.set_lasso_area_payloads([{'area_id':'example-area','label':'Leaf region','color_hex':'#318678','polygon':polygon}])
+                canvas.set_lasso_selected_polygon_index(0)
+                settle(lambda: canvas._quick.grabFramebuffer() != before_lasso, timeout=10)
+                sizing["lasso_frame_changed"] = True
+                center=host.findChild(QtWidgets.QWidget,'panel_canvas_center')
+                handle = canvas._world_to_screen(np.array(polygon[3]))
+                offset = canvas.mapTo(center,QtCore.QPoint(0,0))
+                handle_rect = QtCore.QRect(round(handle[0])+offset.x()-12,round(handle[1])+offset.y()-12,24,24)
+                for vertex in polygon:
+                    sx,sy = canvas._world_to_screen(np.array(vertex))
+                    if not (8 <= sx <= canvas.width()-8 and 8 <= sy <= canvas.height()-8):
+                        raise RuntimeError('A lasso corner is clipped')
+                save(center,view,{'button_lasso_tool':None,'lasso_corner_handle':handle_rect},dependencies,'The same synthetic projection in Lasso mode with a saved example area. The area is loaded into the real native overlay renderer; no project or group is written.',sizing)
+        finally:
+            appearance.shutdown();tools.shutdown();layers.shutdown();canvas.close();host.close()

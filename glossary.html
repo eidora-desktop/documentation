@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A short reference for the terms used in EIDORA.">
+<title>Glossary · EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/brand/eidora_icon.svg">
+<script src="navigation.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quick start</a>
+<p class="nav-caption">User guide</p>
+<a href="projects.html">Projects</a>
+<a href="assets.html">Media</a>
+<a href="embeddings.html">Embeddings</a>
+<a href="metadata.html">Metadata</a>
+<a href="discovery.html">Discovery</a>
+<a href="figures.html">Figures</a>
+<p class="nav-caption">Help</p>
+<a href="glossary.html" aria-current="page">Glossary</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1">
+<p class="breadcrumb">Help</p>
+<h1>Glossary</h1>
+<p class="lead">A short reference for the terms used in EIDORA.</p>
+<p class="page-meta">EIDORA 0.3.0 · Content draft for review</p>
+<details class="page-contents"><summary>On this page</summary><nav aria-label="Page sections"><a href="#collection">Projects and collection data</a>
+<a href="#analysis">Vectors and analysis</a>
+<a href="#views">Views and saved results</a></nav></details>
+<section id="collection">
+<h2>Projects and collection data</h2>
+<dl><dt>Project</dt><dd>A collection’s saved data and workspace state, stored in a project folder.</dd><dt>Item</dt><dd>An entry established by importing or successfully calculating a vector representation. It appears in the central Metadata Items table and can be represented in Discovery. Unembedded source records are separate.</dd><dt>Item ID</dt><dd>EIDORA’s internal identifier for an item. It is separate from identifiers imported from your collection.</dd><dt>Media source</dt><dd>A registered file, folder, or archive containing original image, video, audio, or text assets.</dd><dt>Preview Assets</dt><dd>Generated thumbnails, clips, or excerpts used for efficient display. They are separate from originals.</dd><dt>Metadata source</dt><dd>An imported table of descriptive records, such as titles, dates, or catalogue numbers.</dd><dt>Source record</dt><dd>A row in an imported descriptive table. It can exist before any vectors; linking it to an Item makes its fields available for that Item without turning every source row into a new point.</dd><dt>Link</dt><dd>An association between an item and a source record or media asset. Matching identifiers are used to establish it.</dd></dl>
+</section>
+<section id="analysis">
+<h2>Vectors and analysis</h2>
+<dl><dt>Model</dt><dd>The computation that turns supported input media into a numeric representation.</dd><dt>Embedding / vector</dt><dd>A sequence of numbers representing an item’s features according to a particular model.</dd><dt>Vector Data</dt><dd>A saved set of vectors associated with Items. A project can contain several sets from different runs or imports.</dd><dt>Dimensions</dt><dd>The number of numeric components in each vector. Reducing dimensions produces a smaller representation.</dd><dt>Modality</dt><dd>A type of model input, such as image, text, audio, or video.</dd><dt>Normalization</dt><dd>A transformation of vector length. L2 normalization scales a nonzero vector to unit length, affecting how magnitude contributes to later comparisons.</dd><dt>Cosine similarity</dt><dd>A comparison of vector direction; larger values indicate more similar directions.</dd><dt>Euclidean distance</dt><dd>Straight-line distance in vector space; smaller values indicate closer vectors. It is not necessarily the distance visible in a projection.</dd><dt>Projection</dt><dd>A set of two-dimensional display coordinates. Calculated projections approximate relationships in vectors; the Random view has arbitrary positions.</dd><dt>Cluster</dt><dd>A group assigned by a clustering method. Density-based methods can label some items as noise.</dd><dt>Nearest neighbors</dt><dd>Items closest to a selected item under a chosen vector-space similarity or distance measure.</dd></dl>
+</section>
+<section id="views">
+<h2>Views and saved results</h2>
+<dl><dt>Filter</dt><dd>Conditions that include or exclude items. A canvas filter leaves existing coordinates unchanged; a projection’s input filter limits the calculation’s input.</dd><dt>Slicer</dt><dd>A moving interval or sequence through a metadata field that changes which items are included.</dd><dt>Transform</dt><dd>A display arrangement, such as a grid or overlap removal, that retains the original projection coordinates.</dd><dt>Group</dt><dd>A saved set of item memberships from clustering, a manual lasso, or a nearest-neighbor result.</dd><dt>Pin</dt><dd>An item annotation kept on the canvas, with chosen text or preview content.</dd><dt>Preset</dt><dd>Reusable settings for a component. Applying a preset copies its values.</dd><dt>Snapshot</dt><dd>A captured Discovery view and its settings, which can be restored or used in a figure.</dd><dt>Figure</dt><dd>A saved page composition or animated sequence made from captured views, with optional text and legends.</dd></dl>
+</section>
+
+<footer class="footer">EIDORA · The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#collection">Projects and collection data</a>
+<a href="#analysis">Vectors and analysis</a>
+<a href="#views">Views and saved results</a></nav></aside>
+</div>
+</body>
+</html>
