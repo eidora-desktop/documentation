@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Open the prepared MET collection, explore its items, and save a view you can return to.">
-<title>Quick start · EIDORA Documentation</title>
+<title>Quickstart | EIDORA Documentation</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="assets/brand/eidora_icon.svg">
 <script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
-<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
 <a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
 </header>
 <div class="layout">
@@ -23,7 +25,7 @@
 <p class="nav-caption">Getting started</p>
 <a href="index.html">Introduction</a>
 <a href="installation.html">Installation</a>
-<a href="quick-start.html" aria-current="page">Quick start</a>
+<a href="quick-start.html" aria-current="page">Quickstart</a>
 <p class="nav-caption">User guide</p>
 <a href="projects.html">Projects</a>
 <a href="assets.html">Media</a>
@@ -37,39 +39,40 @@
 </nav>
 </details>
 </aside>
-<main class="article" id="content" tabindex="-1">
-<p class="breadcrumb">Getting started</p>
-<h1>Quick start</h1>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>Getting started</p>
+<h1>Quickstart</h1>
 <p class="lead">Open the prepared MET collection, explore its items, and save a view you can return to.</p>
-<p class="page-meta">EIDORA 0.3.0 · Content draft for review</p>
-<details class="page-contents"><summary>On this page</summary><nav aria-label="Page sections"><a href="#example">Open the example collection</a>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.0 | Content draft for review</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections"><a href="#example">Open the example collection</a>
 <a href="#explore">Explore the collection</a>
 <a href="#save">Save and restore your view</a>
 <a href="#continue">Continue with your own question</a></nav></details>
-<section id="example">
+<section id="example" data-pagefind-title="Open the example collection">
 <h2>Open the example collection</h2>
 <p>Start from the project chooser shown when EIDORA opens. If a project is already open, click its name and choose <strong>Switch Projects…</strong>.</p>
 <ol><li>On an empty chooser, click <strong>Download MET Example</strong>. If projects are already listed, use <strong>More Options...</strong> → <strong>Create MET Example…</strong>.</li><li>Wait for the collection to download and prepare. Keep EIDORA open during setup; use <strong>Cancel</strong> if you need to stop.</li><li>When the prepared project is selected in the chooser, click <strong>Open</strong>.</li></ol>
 <p>The example includes media, metadata, vectors, projections, and snapshots. You do not need to install a model or calculate new embeddings for this walkthrough. If the introductory tour appears, follow it or close it; you can reopen it from the main window’s settings menu → <strong>Take a Tour</strong>.</p>
 <p>The example already has vector-backed Items, which is why its Items table and Discovery views are populated immediately. In a new project, importing descriptive metadata alone will not produce that state.</p>
 </section>
-<section id="explore">
+<section id="explore" data-pagefind-title="Explore the collection">
 <h2>Explore the collection</h2>
 <ol><li>Open <strong>Discovery</strong>.</li><li>Select a prepared entry in <strong>Projections</strong>. Choose a calculated projection rather than <strong>Random</strong> when you want to explore similarities.</li><li>Use <strong>Pan mode</strong> to drag the map. Scroll over the area you want to inspect to zoom toward the pointer. Use <strong>Fit canvas to items</strong> to return to the whole view.</li><li>Hover over a point to see its tooltip. Switch to <strong>Item selection</strong> and click an item to open its details.</li></ol>
 <p>A point represents an item. Nearby points in a calculated projection are clues to similarity in the chosen embedding, but a two-dimensional view cannot preserve every relationship. Inspect the items and their metadata before drawing conclusions.</p>
+<p>Use the <a href="discovery.html#panels">Discovery workspace overview</a> to locate all panels, including the layer settings above the canvas and the Slicer below it.</p>
 </section>
-<section id="save">
+<section id="save" data-pagefind-title="Save and restore your view">
 <h2>Save and restore your view</h2>
 <ol><li>Pan or zoom to a part of the collection that interests you.</li><li>Open the <strong>Snapshots</strong> options menu (<strong>...</strong>) and choose <strong>Save Snapshot…</strong>.</li><li>Enter <strong>First exploration</strong> and click <strong>Save</strong>.</li><li>Move the canvas elsewhere, then select your saved snapshot to restore the captured view and settings.</li></ol>
 <p>A snapshot is a saved exploration state, not just an image. It also provides the starting point for a figure. To retain both an earlier and a later view, save them with different names; overwriting replaces the selected snapshot.</p>
 </section>
-<section id="continue">
+<section id="continue" data-pagefind-title="Continue with your own question">
 <h2>Continue with your own question</h2>
 <p>Use <a href="discovery.html#filters">filters</a> to narrow the collection or <a href="discovery.html#appearance">color items by a metadata field</a>. To share what you see, <a href="figures.html#create">create a figure from your snapshot</a>.</p>
 <p>When you are ready to use your own data, start with <a href="projects.html#create">a new project</a>. The MET example remains a separate project you can return to.</p>
 </section>
 
-<footer class="footer">EIDORA · The Embedding Space Explorer</footer>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
 </main>
 <aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#example">Open the example collection</a>
 <a href="#explore">Explore the collection</a>

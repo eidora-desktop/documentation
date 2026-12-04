@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Connect descriptive records to items, inspect their values, and work with saved groups.">
-<title>Metadata · EIDORA Documentation</title>
+<title>Metadata | EIDORA Documentation</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="assets/brand/eidora_icon.svg">
 <script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
-<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
 <a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
 </header>
 <div class="layout">
@@ -23,7 +25,7 @@
 <p class="nav-caption">Getting started</p>
 <a href="index.html">Introduction</a>
 <a href="installation.html">Installation</a>
-<a href="quick-start.html">Quick start</a>
+<a href="quick-start.html">Quickstart</a>
 <p class="nav-caption">User guide</p>
 <a href="projects.html">Projects</a>
 <a href="assets.html">Media</a>
@@ -37,12 +39,13 @@
 </nav>
 </details>
 </aside>
-<main class="article" id="content" tabindex="-1">
-<p class="breadcrumb">User guide</p>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide</p>
 <h1>Metadata</h1>
 <p class="lead">Connect descriptive records to items, inspect their values, and work with saved groups.</p>
-<p class="page-meta">EIDORA 0.3.0 · Content draft for review</p>
-<details class="page-contents"><summary>On this page</summary><nav aria-label="Page sections"><a href="#embeddings-workflow">Link metadata to existing embeddings</a>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.0 | Content draft for review</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections"><a href="#panels">Find the Metadata panels</a>
+<a href="#embeddings-workflow">Link metadata to existing embeddings</a>
 <a href="#import">Import a metadata table</a>
 <a href="#link">Match source records to Items</a>
 <a href="#relationships">Choose a reliable match</a>
@@ -50,7 +53,12 @@
 <a href="#replace">Update or unlink a source</a>
 <a href="#groups">Use clusters and saved groups</a>
 <a href="#export">Export tables or groups</a></nav></details>
-<section id="embeddings-workflow">
+<section id="panels" data-pagefind-title="Find the Metadata panels"><h2>Find the Metadata panels</h2>
+<p>The <strong>Metadata Table</strong> panel shows one table at a time. The <strong>Groups</strong> panel organizes saved memberships. Imported source records can be inspected here before embeddings exist; the <strong>Items</strong> tab is populated only by vector-backed Items.</p><figure class="screenshot overview-image"><a class="image-link" href="assets/images/metadata-overview-view.html" aria-label="Enlarge: Metadata Table with Items and Botanical catalogue tabs beside the Manual Groups list."><img src="assets/images/metadata-overview.png" width="2080" height="700" alt="Metadata Table with Items and Botanical catalogue tabs beside the Manual Groups list." loading="lazy"><img class="annotations" src="assets/images/metadata-overview-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>The four Items and linked catalogue use the downloadable example files. Group counts can overlap. Select the image to enlarge.</figcaption></figure>
+<ol class="image-key"><li>Switch between <strong>Items</strong> and a metadata source tab; the chain marker identifies a linked source.</li><li>Read, search, sort, and edit the selected table in <strong>Metadata Table</strong>.</li><li>Use <strong>Groups</strong> to browse <strong>Clusters</strong>, <strong>Manual</strong>, and <strong>Nearest Neighbors</strong>.</li></ol>
+<div class="table-scroll"><table><thead><tr><th scope="col">Panel or control</th><th scope="col">What you can do</th></tr></thead><tbody><tr><td><strong>Metadata Table | Items</strong></td><td>Inspect project Items and their linked descriptive values. Search within all columns or a chosen field, sort, edit supported values, manage columns, and export the table.</td></tr><tr><td><strong>Metadata Table | source tabs</strong></td><td>Inspect each imported source’s records, including records that have no matching Item. Add files, review import options, link records, rename/export a table, replace changed source data, unlink, or delete after reviewing dependencies.</td></tr><tr><td><strong>Groups | Clusters</strong></td><td>Browse clustering runs and their subgroups. Counts refer to each saved result; an Item can occur in more than one clustering result.</td></tr><tr><td><strong>Groups | Manual</strong></td><td>Browse saved lasso groups beneath their projection. Groups may overlap; the parent count counts distinct members rather than adding every subgroup count.</td></tr><tr><td><strong>Groups | Nearest Neighbors</strong></td><td>Browse groups saved from vector similarity searches. Each group retains its saved members until you create a new result.</td></tr></tbody></table></div><p>The Groups menu offers <strong>Export Groups…</strong> and <strong>Add to Metadata…</strong>. Row menus provide naming and removal actions. To rename a Manual parent heading, rename its projection in Discovery; the subgroup has its own name.</p>
+</section>
+<section id="embeddings-workflow" data-pagefind-title="Link metadata to existing embeddings">
 <h2>Link metadata to existing embeddings</h2>
 <p>Use this workflow when you already have vectors and want to add titles, dates, categories, or other descriptive fields. You do not need to calculate the embeddings again.</p>
 <p>The example uses four vector records identified as <code>BOT-001</code> to <code>BOT-004</code>, and a catalogue with five records. You can try it with these small synthetic files: <a href="assets/examples/linking-vectors.csv" download>example vectors</a> and <a href="assets/examples/linking-metadata.csv" download>example metadata</a>. Their numbers are for practicing import and matching, not interpreting model similarity.</p>
@@ -63,40 +71,43 @@
 <p>If embeddings are already present, start at step 2. File order does not establish a relationship: the catalogue may be sorted differently from the vectors and still link correctly through its identifiers.</p>
 <p>If your vector import had no identifiers, EIDORA could not infer which catalogue row belongs to which vector. Recover the original identifier mapping, or use explicit record links when you know the correspondence. Do not assign meaning by guessing from row order.</p>
 </section>
-<section id="import">
+<section id="import" data-pagefind-title="Import a metadata table">
 <h2>Import a metadata table</h2>
 <p><strong>Items</strong> is the project’s central table of explored records. Each imported metadata source gets its own tab. Importing a table does not add its rows to Items; first create Items by importing vectors or completing an embedding run, then link the source to them.</p>
 <ol><li>Open <strong>Metadata</strong> and click <strong>Add Files</strong>.</li><li>Select your metadata file. For a workbook, choose the worksheet; for structured data, choose the records to read if needed.</li><li>Open <strong>Import options</strong>. Under <strong>Columns</strong>, select the fields to include and check their names and types. Under <strong>File reading</strong>, check settings such as encoding, delimiter, header row, or record path.</li><li>Review the sample and click <strong>Import</strong>. EIDORA validates the full source before saving it.</li><li>If Items exist, review the linking dialog that follows. You can also link the source later.</li></ol><div class="table-scroll"><table><thead><tr><th scope="col">Data</th><th scope="col">Supported input</th></tr></thead><tbody><tr><td>Delimited tables</td><td>CSV, TSV, TAB, and delimited TXT</td></tr><tr><td>Spreadsheets</td><td>XLSX and ODS</td></tr><tr><td>Structured records</td><td>JSON, JSONL / NDJSON, XML / TEI</td></tr><tr><td>Columnar data</td><td>Parquet and Arrow IPC / Feather</td></tr><tr><td>XML / TEI collections</td><td>ZIP archives containing XML or TEI files</td></tr></tbody></table></div>
 <p>Choose text types for identifiers whose leading zeros matter. Check date and number formats before importing. Nested scalar fields can become dotted column names, and simple lists can remain lists. Arrays of objects need an appropriate record path or restructuring into records.</p>
 <p>The import preview is a sample, not the whole source. A source field named <code>id</code> is renamed to avoid replacing EIDORA’s internal item identifier. The original source file is not edited.</p>
 </section>
-<section id="link">
+<section id="link" data-pagefind-title="Match source records to Items">
 <h2>Match source records to Items</h2>
 <p>Linking tells EIDORA which descriptive records belong to which items. Use a shared identifier such as <code>catalogue_number</code> or a matching filename. Matching is exact and case-sensitive; values with different spelling, case, extensions, or leading zeros may not match.</p>
 <ol><li>Select the imported source tab and click <strong>Link...</strong>.</li><li>Review the suggested source-to-Items match. Choose <strong>Source column</strong> and <strong>Target column</strong> if the suggestion is unsuitable. Expand <strong>Matching tools</strong> to use <strong>Find best match</strong> again.</li><li>Inspect <strong>All records</strong>, <strong>Unmatched</strong>, and <strong>Multiple matches</strong>. The counts summarize the full match; the displayed rows are examples.</li><li>Enable <strong>Link all matching records when a value has multiple matches</strong> only if the relationship is intended to include all of them.</li><li>Click <strong>Link Records</strong>.</li></ol>
 <p>Existing links are preserved and unmatched records remain unlinked. List-valued fields are not linking keys. Derived filename or relative-path fields can help when media filenames provide the shared identifier.</p>
 <p>A chain marker on a source tab means it has a direct link to Items; it does not mean every row matched. New links connect sources to Items, rather than chaining one imported source to another.</p><figure class="screenshot dialog-image"><a class="image-link" href="assets/images/metadata-link-view.html" aria-label="Enlarge: Botanical catalogue matched to Items by catalogue_number, with four matches and one unmatched record."><img src="assets/images/metadata-link.png" width="1520" height="1440" alt="Botanical catalogue matched to Items by catalogue_number, with four matches and one unmatched record." loading="lazy"><img class="annotations" src="assets/images/metadata-link-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>BOT-005 has no vector-backed Item and stays unlinked. Select the image to enlarge.</figcaption></figure><ol class="image-key"><li>Choose the catalogue’s <strong>Source column</strong>.</li><li>Choose the corresponding <strong>Target column</strong> in Items.</li><li>Review matches and unmatched records before applying the link.</li><li>Choose <strong>Link Records</strong> to make matched records available to their Items.</li></ol>
 </section>
-<section id="relationships">
+<section id="relationships" data-pagefind-title="Choose a reliable match">
 <h2>Choose a reliable match</h2>
 <p>Use a key that identifies the same real-world entry in both sources. A catalogue number is usually more dependable than a title, which may be repeated or edited. For media-based runs, the read-only <strong>Filename (source)</strong> or <strong>Relative path (source)</strong> fields can provide the shared key.</p><div class="table-scroll"><table><thead><tr><th scope="col">Situation</th><th scope="col">How to handle it</th></tr></thead><tbody><tr><td>One source record matches one Item</td><td>The usual case: check the value and link it.</td></tr><tr><td>Several source records describe one Item</td><td>Link them when that relationship is intended, such as several observations of one specimen. Inspect conflicting scalar values before using them for colors or sizes.</td></tr><tr><td>One source value matches several Items</td><td>Check whether the key is too broad. Approve all matches only when every association is intended.</td></tr><tr><td>No match</td><td>Compare spelling, case, zero padding, extensions, and relative paths. A metadata record without a corresponding vector-backed Item remains a source record.</td></tr><tr><td>The same filename occurs in different subfolders</td><td>Use the source-specific relative path instead of the filename alone.</td></tr></tbody></table></div><p>Unlinking removes the relationship while keeping the records. It does not remove a vector representation. Importing another table with more records does not automatically create additional Items or expand a saved projection.</p>
 </section>
-<section id="inspect">
+<section id="inspect" data-pagefind-title="Find and edit values">
 <h2>Find and edit values</h2>
 <p>Select <strong>Items</strong> for an item-centered view, or a source tab to inspect its original imported rows. Use the search field and column selector to find values. Case-sensitive, whole-word, and regular-expression controls refine the search; previous and next arrows move between matches. Searching the table does not filter the Discovery canvas.</p>
 <p>Double-click an editable cell to change its value inside the project. Linked values can open the contributing source record, or a chooser when several records contribute. Tooltips help identify their origin. Editing a source value updates the project’s copy, not the original spreadsheet or file.</p>
-<p>For a change across several records, select their rows, right-click, and choose <strong>Set Value…</strong>. Choose the field and value carefully: the action updates every selected record. For individual linking exceptions, <strong>Link Records…</strong> lets you choose target Items directly. <strong>Assign Source…</strong> assigns a shared source file to the selected records.</p>
 <p>Internal identifiers and derived media fields are read-only. Enter list values as valid JSON arrays, for example <code>["painting", "landscape"]</code>. Renaming a displayed column label in Items is different from renaming the underlying field in its source table.</p>
 <p>Click a column heading to sort its values. Right-click a heading for <strong>Rename Column…</strong> or <strong>Delete Column…</strong> where available. Deletion removes data and can affect saved work; review the dependency check. It is not a way to temporarily hide a column.</p>
 <p>When several linked records supply different scalar values for one item, there may be no single value to use for a color or size mapping. Inspect the contributing records rather than assuming that a blank mapping means the source is missing.</p>
+<p>In Discovery, field selectors separate <strong>Metadata</strong>, <strong>Clusters</strong>, <strong>Manual Groups</strong>, and <strong>Nearest Neighbors</strong>. Only populated sections appear. A disabled field can be incompatible with the selected control; hover over it for the reason. A cluster labeled with a number is still a category, so it is not automatically a numeric measurement for a size mapping or range filter.</p>
+<h3>Act on selected records</h3>
+<ol><li>Select the intended rows in <strong>Items</strong> or a source table, then right-click the selection.</li><li>Choose <strong>Set Value…</strong> to set one supported field to the same value on all selected rows. Check both the field and the selected-record count before applying.</li><li>For a known source-to-Item relationship that cannot be matched by a field, use <strong>Link Records…</strong> from the source table and select the target Items in the record picker. Use <strong>Link Tables…</strong> for matching by identifier instead.</li></ol>
+<p><strong>Assign Source…</strong> associates one individual media file with the selected records. This replaces their existing media links of that media type, so use it only when those records should share that original. It does not calculate embeddings or create Items.</p>
 </section>
-<section id="replace">
+<section id="replace" data-pagefind-title="Update or unlink a source">
 <h2>Update or unlink a source</h2>
 <p>Click <strong>Add Files</strong> and select the changed file at the same source location to open <strong>Replace source</strong>. Review the matching field and the counts of retained, added, and removed records before confirming. Retained records keep their identity and links. Removing fields or records that saved work depends on can be blocked.</p>
 <p>Adding the same unchanged source again focuses its existing tab. If its content changed, EIDORA offers replacement rather than silently making a duplicate.</p>
-<p>Right-click the source tab and choose <strong>Unlink</strong> to remove its relationship to Items while keeping both tables. Deleting source data is a separate operation: inspect the dependency preview and cancel if you do not want the listed effects.</p>
+<p>Source-tab menus distinguish <strong>Unlink</strong>, which keeps the records, from <strong>Delete Table…</strong>, which removes source data after a dependency review. The Items-tab menu has <strong>Unlink All</strong> and <strong>Delete All…</strong>; these apply to the central Items table. Read the listed effects before proceeding, because dependent saved work may also be affected.</p>
 </section>
-<section id="groups">
+<section id="groups" data-pagefind-title="Use clusters and saved groups">
 <h2>Use clusters and saved groups</h2>
 <p>The <strong>Groups</strong> panel collects memberships created elsewhere in the project:</p>
 <ul><li><strong>Clusters:</strong> results of clustering a vector set in Embeddings.</li><li><strong>Manual:</strong> groups saved from lasso areas in Discovery.</li><li><strong>Nearest Neighbors:</strong> similarity-search results saved from an item’s details.</li></ul>
@@ -104,7 +115,7 @@
 <p>A Manual group saved from a lasso belongs to that projection. Refining or renaming the area in Discovery updates the associated group. Changing filters alone does not recalculate its saved membership. Nearest-neighbor groups likewise keep the saved result until you run and save a new search.</p>
 <p>To add memberships as ordinary metadata columns, select the groups and choose <strong>Add to Metadata…</strong> from the Groups options. Choose lists, true/false membership columns, or cluster numbers where applicable. EIDORA creates new, uniquely named columns rather than replacing existing ones.</p>
 </section>
-<section id="export">
+<section id="export" data-pagefind-title="Export tables or groups">
 <h2>Export tables or groups</h2>
 <p>Right-click a source tab and choose <strong>Export Table…</strong>, or right-click <strong>Items</strong> and choose <strong>Export…</strong>. Save the selected table as CSV, TSV, or JSON.</p>
 <p>For memberships, select the groups and choose <strong>Export Groups…</strong> from the Groups options menu. Choose CSV, TSV, JSON, or XML and an <strong>Identifier</strong> that the receiving tool can recognize. Selections remain checked when switching between <strong>Clusters</strong>, <strong>Manual</strong>, and <strong>Nearest Neighbors</strong>. The <strong>All</strong> checkbox applies to the current tab.</p>
@@ -115,9 +126,11 @@
 <p>CSV and TSV store list cells as JSON arrays such as <code>["Leaf studies", "Flower studies"]</code>; JSON retains arrays and boolean values as structured data. Check the preview after changing the layout. Export writes the complete selected result, not just the sample rows shown.</p>
 </section>
 
-<footer class="footer">EIDORA · The Embedding Space Explorer</footer>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
 </main>
-<aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#embeddings-workflow">Link metadata to existing embeddings</a>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#panels">Find the Metadata panels</a>
+<a href="#embeddings-workflow">Link metadata to existing embeddings</a>
 <a href="#import">Import a metadata table</a>
 <a href="#link">Match source records to Items</a>
 <a href="#relationships">Choose a reliable match</a>

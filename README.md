@@ -1,26 +1,27 @@
 # EIDORA documentation
 
-A buildless GitHub Pages user guide. Open `index.html` in a browser or serve this
-directory locally. Read [AGENTS.md](AGENTS.md) for composition, source verification,
-screenshot production, and privacy rules.
+A plain HTML/CSS GitHub Pages user guide. The articles can be opened directly;
+full-text search needs the generated Pagefind index and an HTTP server. GitHub
+Actions generates the index before deployment. Read [AGENTS.md](AGENTS.md) for
+composition, source verification, screenshot production, and privacy rules.
 
 ## Structure
 
-- **Getting started:** Introduction, Installation, Quick start.
+- **Getting started:** Introduction, Installation, Quickstart.
 - **User guide:** Projects, Media, Embeddings, Metadata, Discovery, Figures.
 - **Help:** Glossary, Troubleshooting.
 
 The 11 pages contain expanded content drafts for review. Tasks, concepts, formats,
 and important settings are explained together on the relevant page. The MET
-example is part of Quick start; project opening and creation share one Projects
+example is part of Quickstart; project opening and creation share one Projects
 page. Former URLs redirect to their replacement pages. `assets.html` remains the
 Media URL.
 
 Desktop navigation shows every page directly. Narrow layouts use a native
 Contents toggle, plus an optional on-page section list. A small dependency-free
 script adapts the main menu to screen width. With JavaScript disabled, the links
-remain available. There are no analytics, external fonts, or third-party browser
-libraries.
+remain available. Search uses Pagefind, served from the same site and loaded on
+demand. There are no analytics, external fonts, or external search services.
 
 The navigation definition is `navigation.json`. After changing it, run:
 
@@ -29,7 +30,67 @@ python3 scripts/update_navigation.py
 ```
 
 Edit each page's HTML directly and keep both section lists in sync with its
-headings. Redirect pages are excluded from navigation generation.
+headings. Run the navigation script after adding or renaming sections: it also
+maintains the shared search button/script, index boundaries, and Pagefind section
+titles while retaining existing anchor URLs. Redirect pages are excluded.
+
+## Search and local preview
+
+Use Node.js 24 and Python 3. The pinned development dependencies include Pagefind
+for indexing and Playwright for browser checks. They do not change HTML authoring.
+
+```sh
+npm ci
+npm run build
+npm run preview
+```
+
+Open `http://127.0.0.1:4173`. Choose **Search docs** in the header, then type a
+term such as `lasso` or `match source records`. Results contain page links,
+matching section links, and highlighted excerpts. Escape or Close dismisses the
+dialog. Rebuild after editing content; the preview server does not rebuild it.
+
+The build checks the guide, copies public HTML/CSS/JavaScript and assets to
+`_site/`, and generates `_site/pagefind/`. It excludes repository configuration,
+source scripts, coverage records, tests, and dependencies from the deployment.
+Only the 11 canonical guide articles have `data-pagefind-body`; navigation,
+draft notices, redirects, and image enlargement pages are excluded from search.
+`data-pagefind-title` on existing sections supplies task links. Search assets and
+result URLs work at a domain root or a repository subpath. Staging adds whitespace
+between adjacent table cells and glossary terms/definitions so search does not
+join their words together.
+
+Generated output and dependencies are ignored by Git. Opening source HTML with
+`file://` still allows reading and navigation, but search needs the HTTP preview.
+If the index cannot load, the dialog reports that search is unavailable and
+points readers back to Contents. Without JavaScript, the search control stays
+hidden and navigation remains available.
+
+Run the browser checks against a fresh build:
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+With an existing Chrome installation, use `PLAYWRIGHT_CHANNEL=chrome npm test`
+instead of downloading Chromium. Checks cover actual search results, index scope,
+section navigation, keyboard focus, query races, unavailable assets, mobile
+layouts, JavaScript-disabled navigation, and repository subpaths. Browser output
+goes to ignored `test-results/`; set `PLAYWRIGHT_OUTPUT_DIR` to put it elsewhere.
+
+## GitHub Pages workflow
+
+`.github/workflows/pages.yml` installs locked dependencies, builds the site and
+search index, and runs browser checks. Pull requests build and test only. Pushes
+to `main`, or manual workflow runs on `main`, also upload `_site/` and deploy it
+through the `github-pages` environment. No generated index needs to be committed.
+
+For deployment, set the repository's **Settings → Pages → Build
+and deployment → Source** to **GitHub Actions**. Keep the existing custom domain;
+the build preserves `CNAME`. Review any environment branch restrictions before
+the first deployment. Publishing was authorized on 2026-12-04. Deployment runs and their results are
+recorded in GitHub Actions.
 
 ## Content review and evidence
 
@@ -45,9 +106,12 @@ existing embeddings, attaching media afterward, comparing vector sets, exploring
 a question, and composing comparison figures. The small synthetic CSVs under
 `assets/examples/` make the metadata-linking example reproducible.
 
-Nine source UI captures support the guide: project chooser, metadata linking,
-canvas modes, video-preview settings, figure settings, mapped Discovery colors,
-saved lasso area, vector reduction, and group export. Numbered overlays match
+Twenty application-rendered captures support the guide. The panel review adds
+Media, Embeddings, Metadata, Discovery, and Figures overviews, plus focused Pins
+settings and animation-timeline views. Existing details cover the project chooser,
+metadata linking, canvas modes, preview/figure settings, Discovery colors and lasso,
+vector reduction/import, group export, Advanced Filters, Slicer, and Item details.
+Numbered overlays match
 the nearby explanations. The four mode details reuse one toolbar PNG and highlight
 a different icon. Enlargement pages preserve the overlays and provide the original.
 The remaining instructions stand on their own without screenshot placeholders.
@@ -57,7 +121,11 @@ The remaining instructions stand on their own without screenshot placeholders.
 ```sh
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --views project-chooser metadata-link canvas-tools preview-settings figure-settings
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --views vector-reduction group-export
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --views filter-query slicer-controls
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --views item-details vector-import
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --platform native --views discovery-colors discovery-lasso
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision 43252fc --views media-overview embeddings-overview metadata-overview pins-settings figures-overview animation-timeline
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision 43252fc --platform native --views discovery-overview
 python3 scripts/annotate_ui.py
 python3 scripts/check_docs.py
 ```
@@ -69,11 +137,53 @@ target widget geometry, and fixture state in `assets/images/capture-manifest.jso
 The annotation script uses that geometry and keeps overlays separate from UI pixels.
 If capture dimensions change, update the HTML image dimensions and displayed size.
 
+Use `--revision` to render a tracked application revision from a temporary git
+archive, excluding unrelated worktree changes. The selected source revision is
+`43252fcee82bf5f000a8235ce5c098021e4c69ef`; its tracked `src/` matches the reviewed
+0.3.0 release build. Native captures reuse the checkout's available binary and
+record its hash separately. Omitting `--revision` uses the working source, so
+review its recorded hashes before treating a new capture as release evidence.
+
+`scripts/panel_fixtures.py` mounts the real Media, Embeddings, Metadata, and Pins
+controllers with synthetic adapters. `scripts/figure_panel_fixtures.py` uses the
+real Figures renderer for both the plot and three timeline thumbnails. The full
+Discovery overview retains all panels and uses the native-renderer checks below.
+No project is created, model run, snapshot persisted, or figure exported.
+
+The Pins form clips the connector-width value at the shared font. Its fixture
+sets that input's minimum width to its actual size hint and lets the parent layout
+resolve the popover size. The source defect and 40-to-78 px adjustment are recorded
+in coverage and the capture manifest; application source remains unchanged.
+Timeline markers use separate 28 px top and bottom gutters so their leaders do
+not cross frame thumbnails. The Pins detail displays at its 361 px logical width;
+workspace overviews display at up to 880 px and have marked enlargement pages.
+
 `scripts/workspace_fixtures.py` renders the real reduction and group-export dialogs
 with synthetic vector counts and overlapping botanical groups. Neither calculation
 nor export is submitted. The 600×466 reduction view shows every parameter row;
 the 800×720 export view respects the dialog's minimum width and shows both groups,
 the explanation, and all four example rows. Capture checks reject clipped content.
+
+`scripts/exploration_controls_fixture.py` uses the real Discovery parent layouts
+and Filters/Slicer controllers with four synthetic Items. It evaluates the guide's
+Advanced query examples with EIDORA's evaluator and checks the active Slicer range.
+The focused controls are 476×303 and 796×48 logical pixels. Slicer markers occupy
+a separate 28 px gutter above the image, scaled with it in the guide and enlargement;
+UI pixels remain unchanged. No canvas is included in these control details, so they
+use offscreen Qt. Discovery canvas captures still require the native renderer.
+
+`scripts/workflow_fixtures.py` supplies two workflow images. Vector import
+uses the real probe, validation/staging, and matching services with an empty Items
+adapter and temporary storage; it never commits the import. Item details uses the
+real dialog and thumbnail callback with a public-domain 1915 botanical plate from
+Curtis's Botanical Magazine and an example original path. The image was supplied
+through My Modern Met and traced to the Biodiversity Heritage Library. Preferences
+are redirected to temporary storage. Annotation targets come from widget geometry.
+
+The related workflows connect import to metadata/media linking, Item inspection
+to saved neighbors and pins, and consistent snapshots to a finished comparison.
+They remain in the existing sections. These fixtures verify preparation and rendering,
+not end-to-end project publication, snapshot persistence, or figure export files.
 
 Use a consistent light theme and 2x output. Size dialogs so labels remain legible;
 the chooser instruction must stay on one line. Resolve tool-panel sizing through
@@ -110,11 +220,12 @@ behaviors were checked in source; screenshot rendering does not establish an
 end-to-end import or group-saving test. Keep recordings for interactions where
 motion adds useful information. Routine model-input choices remain in text.
 
-The other workspace guides cover media-link status and preview reuse, model
-compatibility, standalone reduction versus clustering preparation, metadata table
-controls and group output layouts, and figure overrides, legends, and animation
-edits. These additions stay in existing sections; no new navigation levels or
-repeated workspace overviews were added.
+Every workspace now begins with a panel inventory explaining its functions.
+The coverage record maps 39 panels, subpanels, and shared control surfaces to their
+task sections, including Tooltip/Pins/Previews settings, figure component controls,
+animation playback, and application settings/reports. Overview images orient the
+reader once per workspace; task details explain the controls where they are used.
+Navigation remains shallow, and verification limits remain explicit.
 
 ## Review locally
 

@@ -30,6 +30,8 @@ checkout is not necessarily the published release. Record verification limits.
 - Use exact UI labels in bold. Explain choices and their consequences. Document
   the options needed to complete each task; avoid exhaustive parameter dumps.
   Link only when another page supplies a useful next action or necessary detail.
+- Use `|` as the text separator throughout the docs, including page titles,
+  page metadata, footers, and examples.
 - Use short paragraphs, sentence-case headings, and direct language. Avoid
   marketing, unnecessary jargon, repeated introductions, and decorative callouts.
 - Overview pages orient readers; task pages help them complete an action. Do not

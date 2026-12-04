@@ -39,6 +39,7 @@ def capture_discovery(view, source, scratch, app, settle, save):
     # Redirect the actual palette/gradient repositories before constructing controls.
     # No personal settings, saved palettes, project databases or recent files are read.
     with patch('shared.paths.application_data_root', return_value=scratch/'application-data'):
+        extra_controllers = []
         host = load_ui('DiscoveryArea', 'ui/discovery_area.ui')
         tools = CanvasToolsPanelController()
         layers = CanvasLayersPanelController()
@@ -53,6 +54,31 @@ def capture_discovery(view, source, scratch, app, settle, save):
         appearance.apply_preset_payload({'point':{'size':8,'opacity':1}, 'point_colors':{'appearance_mode':'mapped','mode':'categorical','column':'object_type','mapping':mapping},'border':{'width':0}})
         settle(lambda: not appearance._metadata_options._pending and appearance._metadata_options._active is None)
         appearance.set_point_color_view_counts('object_type',counts,len(ids),total_counts=counts,total=len(ids))
+        if view == 'discovery-overview':
+            from DiscoveryArea.controllers.discovery_panel_controller import DiscoveryPanelController
+            from DiscoveryArea.controllers.transform_panel_controller import TransformPanelController
+            from DiscoveryArea.controllers.filters_panel_controller import FiltersPanelController
+            from DiscoveryArea.controllers.slicer_panel_controller import SlicerPanelController
+            from DiscoveryArea.controllers.snapshots_panel_controller import SnapshotsPanelController
+            from DiscoveryArea.domain import DiscoveryOption
+            projections = DiscoveryPanelController()
+            transform = TransformPanelController()
+            filters = FiltersPanelController()
+            slicer = SlicerPanelController()
+            snapshots = SnapshotsPanelController()
+            extra_controllers = [projections, transform, filters, slicer, snapshots]
+            for name, controller in zip(('panel_projection_host','panel_transform_host','panel_filters_host','panel_slicer_host','panel_snapshots_host'),extra_controllers):
+                add_widget_to_container(host.findChild(QtWidgets.QWidget,name),controller.widget)
+            projections.set_project(SimpleNamespace())
+            projections.set_discovery_options([DiscoveryOption('example','Botanical example','imported',None)],enabled=True,selected_key='example')
+            transform.set_projection(None,populated=True)
+            class OverviewMetadata(ExampleMetadata):
+                def distinct_values(self, name): return sorted(counts)
+            for controller in (filters,slicer):
+                controller.set_metadata_access(OverviewMetadata())
+                controller.set_project(SimpleNamespace())
+            filters.set_filtered_item_counts(72,72)
+            snapshots.set_project(SimpleNamespace())
         # Use the actual splitters to collapse unrelated panels for a focused view.
         host.resize(1040, 550)
         host.findChild(QtWidgets.QSplitter,'splitter_left_middle').setSizes([0,660])
@@ -66,6 +92,13 @@ def capture_discovery(view, source, scratch, app, settle, save):
                 host.findChild(QtWidgets.QWidget, name).hide()
             host.resize(820, 420)
             host.findChild(QtWidgets.QSplitter,'splitter_3').setSizes([506,305])
+        elif view == 'discovery-overview':
+            host.resize(1200,640)
+            host.findChild(QtWidgets.QSplitter,'splitter_3').setSizes([880,310])
+            host.findChild(QtWidgets.QSplitter,'splitter_left_middle').setSizes([310,560])
+            host.findChild(QtWidgets.QSplitter,'splitter_discovery_left').setSizes([145,155,322])
+            host.findChild(QtWidgets.QSplitter,'splitter_discovery_sidebar').setSizes([145,485])
+            host.findChild(QtWidgets.QSplitter,'splitter').setSizes([580,50])
         host.show()
         tools.set_active_mode('pan')
         canvas.set_interaction_mode('pan')
@@ -90,7 +123,19 @@ def capture_discovery(view, source, scratch, app, settle, save):
         runtime = detect_native_renderer_runtime()
         sizing = {'reason':'Actual Discovery parent and splitters; unrelated panels collapsed for this detail. No control relayout or renderer patch.', 'backend':canvas._render_backend_name.split(':',1)[0], 'native_binary_sha256':hashlib.sha256(runtime.library_path.read_bytes()).hexdigest(), 'uploaded_points':len(ids),'completed_frames':len(frames),'colored_framebuffer_pixels':int(colored.sum()),'fixture':'assets/examples/discovery-example.csv','logical_font_pixels':16}
         try:
-            if view == 'discovery-colors':
+            if view == 'discovery-overview':
+                from DiscoveryArea.presets_repository import PresetEntry
+                from shared.qt.thumbnail import square_thumbnail
+                preview = QtGui.QPixmap.fromImage(framebuffer)
+                with patch.object(snapshots, '_snapshot_pixmap', side_effect=lambda path, edge: square_thumbnail(preview,edge)):
+                    snapshots.set_snapshot_entries([PresetEntry('All Items',Path('/example/projects/Botanical_collection/snapshots/All Items.json'),1768471200)])
+                    settle()
+                    dependencies += ['src/DiscoveryArea/ui/'+p+'.ui' for p in ('projections_panel','transform_panel','transform_grid_element','transform_overlap_element','filters_panel','slicer_panel','snapshots_panel')]
+                    dependencies += ['src/DiscoveryArea/controllers/'+p+'.py' for p in ('discovery_panel_controller','transform_panel_controller','transform_element_controllers','filters_panel_controller','slicer_panel_controller','snapshots_panel_controller')]
+                    sizing.update(reason='Complete real Discovery layout; all panels mounted, splitters sized for orientation. Saved-view thumbnail is the completed native fixture framebuffer. No project opened.',requested_size=[1200,640])
+                    save(host,view,['splitter_discovery_left','panel_canvas_center','panel_slicer_host','splitter_discovery_sidebar'],dependencies,
+                         '72 synthetic vector-backed Items on the native canvas with all workspace panels, one example imported projection and one in-memory snapshot entry. All Items included; no filter, transform, group or snapshot persisted.',sizing)
+            elif view == 'discovery-colors':
                 panes = [host.findChild(QtWidgets.QWidget,n) for n in ('panel_canvas_center','panel_appearance_host')]
                 edges = [(p.mapTo(host,QtCore.QPoint()).y(),p.height()) for p in panes]
                 if edges[0] != edges[1]:
@@ -116,4 +161,5 @@ def capture_discovery(view, source, scratch, app, settle, save):
                         raise RuntimeError('A lasso corner is clipped')
                 save(center,view,{'button_lasso_tool':None,'lasso_corner_handle':handle_rect},dependencies,'The same synthetic projection in Lasso mode with a saved example area. The area is loaded into the real native overlay renderer; no project or group is written.',sizing)
         finally:
+            for controller in extra_controllers: controller.shutdown()
             appearance.shutdown();tools.shutdown();layers.shutdown();canvas.close();host.close()

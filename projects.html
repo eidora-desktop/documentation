@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Create a collection, reopen saved work, and manage where EIDORA keeps it.">
-<title>Projects · EIDORA Documentation</title>
+<title>Projects | EIDORA Documentation</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="assets/brand/eidora_icon.svg">
 <script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
-<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
 <a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
 </header>
 <div class="layout">
@@ -23,7 +25,7 @@
 <p class="nav-caption">Getting started</p>
 <a href="index.html">Introduction</a>
 <a href="installation.html">Installation</a>
-<a href="quick-start.html">Quick start</a>
+<a href="quick-start.html">Quickstart</a>
 <p class="nav-caption">User guide</p>
 <a href="projects.html" aria-current="page">Projects</a>
 <a href="assets.html">Media</a>
@@ -37,30 +39,34 @@
 </nav>
 </details>
 </aside>
-<main class="article" id="content" tabindex="-1">
-<p class="breadcrumb">User guide</p>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide</p>
 <h1>Projects</h1>
 <p class="lead">Create a collection, reopen saved work, and manage where EIDORA keeps it.</p>
-<p class="page-meta">EIDORA 0.3.0 · Content draft for review</p>
-<details class="page-contents"><summary>On this page</summary><nav aria-label="Page sections"><a href="#open">Open or switch projects</a>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.0 | Content draft for review</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections"><a href="#controls">Find project and application controls</a>
+<a href="#open">Open or switch projects</a>
 <a href="#create">Create a project</a>
 <a href="#save">Keep and back up your work</a>
 <a href="#rename-delete">Rename or delete a project</a>
 <a href="#settings">Appearance, startup, and storage</a>
 <a href="#methods">Find methods and citations</a></nav></details>
-<section id="open">
+<section id="controls" data-pagefind-title="Find project and application controls"><h2>Find project and application controls</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Panel or control</th><th scope="col">What you can do</th></tr></thead><tbody><tr><td><strong>Project chooser</strong></td><td>Create or open a project, import a folder or ZIP, and download the MET example. <strong>More Options...</strong> also provides settings and diagnostics.</td></tr><tr><td><strong>Project-name menu</strong></td><td>Switch projects, rename the current project, export a bundle, inspect <strong>Methods &amp; Citations…</strong>, or delete the project from disk.</td></tr><tr><td><strong>Workspace buttons</strong></td><td>Move between <strong>Media</strong>, <strong>Embeddings</strong>, <strong>Metadata</strong>, <strong>Discovery</strong>, and <strong>Figures</strong>. Discovery needs Items; Figures needs a saved snapshot.</td></tr><tr><td><strong>Settings menu</strong></td><td>Open <strong>Settings…</strong>, restart <strong>Take a Tour</strong>, collect <strong>Diagnostics…</strong>, or inspect <strong>About EIDORA…</strong> and update controls.</td></tr><tr><td><strong>Status and save controls</strong></td><td>Read current operation progress and errors. Use a cancellation control when the operation offers one. <strong>Retry Save</strong> appears when project saving fails.</td></tr></tbody></table></div><p>Workspace dividers let you allocate space to the panels you are using. The guide’s images use isolated example data and a shared light rendering style; native window decoration and some platform dialogs can differ.</p>
+</section>
+<section id="open" data-pagefind-title="Open or switch projects">
 <h2>Open or switch projects</h2>
 <p>The project chooser lists projects in your configured projects folder and recently opened projects stored elsewhere. Select a project and click <strong>Open</strong>. To return to the chooser from a workspace, click the project name and choose <strong>Switch Projects…</strong>.</p>
 <p>For a project outside the list, use <strong>Open Project…</strong>:</p>
 <ul><li><strong>Folder…</strong> opens an existing EIDORA project in place. Changes are saved in that folder.</li><li><strong>ZIP…</strong> extracts a project bundle into your configured projects folder and opens that separate copy.</li></ul>
 <p>Choose the project’s root folder, not an individual media file or a folder inside the project. If EIDORA cannot write there, use the offered <strong>Copy to My Projects and Open</strong> action to work in a writable copy.</p><figure class="screenshot "><a class="image-link" href="assets/images/project-chooser-view.html" aria-label="Enlarge: Project chooser with MET_Example and Botanical_collection using example paths."><img src="assets/images/project-chooser.png" width="1760" height="840" alt="Project chooser with MET_Example and Botanical_collection using example paths." loading="lazy"><img class="annotations" src="assets/images/project-chooser-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>The project chooser with two example collections. Select the image to enlarge.</figcaption></figure><ol class="image-key"><li><strong>New Project</strong> starts a collection.</li><li><strong>Projects</strong> lists known collections; select the one you want.</li><li><strong>Open</strong> opens the selected project.</li></ol>
 </section>
-<section id="create">
+<section id="create" data-pagefind-title="Create a project">
 <h2>Create a project</h2>
 <ol><li>In the chooser, click <strong>New Project</strong>.</li><li>Enter a <strong>Project name</strong>, such as <code>Botanical_collection</code>.</li><li>Check <strong>Create project inside</strong>. Use <strong>Choose Folder…</strong> to change the parent folder if needed; for example, <code>/example/projects</code> or <code>C:\Example\Projects</code>.</li><li>Check the destination shown in the dialog and click <strong>Create</strong>.</li></ol>
 <p>Use a distinct project name. EIDORA normalizes the folder name and reports a conflict if that destination already exists. The new project starts empty: <a href="assets.html#add">add media</a> to calculate embeddings, or <a href="embeddings.html#import">import existing vectors</a>.</p>
 </section>
-<section id="save">
+<section id="save" data-pagefind-title="Keep and back up your work">
 <h2>Keep and back up your work</h2>
 <p>EIDORA stores project data and saved workspace state in the project folder. Use explicit save actions for named objects such as snapshots and presets. Watch for save errors in the main window; <strong>Retry Save</strong> retries a failed project save after you resolve the cause.</p>
 <p>For a portable copy of the project, click its name and choose <strong>Export Bundle…</strong>, then choose a ZIP destination. Opening that ZIP later extracts a separate project.</p>
@@ -68,26 +74,30 @@
 <p>To hand a project to another person, export a bundle, gather any external media separately, and include the mapping between their folder locations and the registered sources. On the receiving computer, open the ZIP as a project, reconnect sources if necessary, and inspect one known Item before continuing.</p>
 <p>Keep the originals if you intend to rerun models or generate different previews. Existing vectors can be explored without recalculating them, while recreating results needs the original inputs and the appropriate installed model.</p>
 </section>
-<section id="rename-delete">
+<section id="rename-delete" data-pagefind-title="Rename or delete a project">
 <h2>Rename or delete a project</h2>
 <p>Click the project name and choose <strong>Rename Project…</strong> to rename it. Let EIDORA finish saving before leaving or moving the project.</p>
 <p><strong>Delete From Disk…</strong> removes the project and its saved work after confirmation. It is not a way to hide a project from the list. External original media are separate from the project; review the confirmation before deleting.</p>
 </section>
-<section id="settings">
+<section id="settings" data-pagefind-title="Appearance, startup, and storage">
 <h2>Appearance, startup, and storage</h2>
 <p>Open the main window’s settings menu and choose <strong>Settings…</strong>, or choose <strong>Settings…</strong> from the chooser’s <strong>More Options...</strong> menu.</p>
 <ul><li><strong>General:</strong> choose System, Light, or Dark appearance, and whether startup shows the chooser or reopens the last project. The startup choice applies the next time EIDORA opens. Restoring general defaults resets these preferences.</li><li><strong>Storage:</strong> inspect disk usage and change the default projects or downloaded-models folder. Use the folder-move controls and review whether existing content will be moved. EIDORA may need to close the active project and wait for running jobs.</li><li><strong>Clear cache:</strong> removes rebuildable application data while keeping projects, saved results, and downloaded models.</li><li><strong>Presets:</strong> manage saved appearance, camera, figure, filter, slicer, and transform presets by project. The <strong>Custom gradients</strong> category manages the shared library across projects. Custom palettes are shared through the Appearance color pickers. Deleting a preset does not undo copies already applied to saved views; dependencies can prevent deletion.</li></ul>
 <p>The storage actions for deleting projects and removing downloaded models are separate from clearing cache. Read their scope before confirming; the projects action applies to the configured projects folder.</p>
+<p>Within <strong>Presets</strong>, choose the project and preset category, select entries, then use <strong>Delete selected…</strong> to review removal. <strong>Clear selection</strong> only clears the checked selection. General settings apply immediately except the stated next-startup choice; restoring general defaults does not reset your project analyses.</p>
 </section>
-<section id="methods">
+<section id="methods" data-pagefind-title="Find methods and citations">
 <h2>Find methods and citations</h2>
 <p>Click the project name and choose <strong>Methods &amp; Citations…</strong> to inspect the available reports for saved analyses. Reports describe recorded models, methods, parameters, and software. Copy the relevant methods text or export the bibliography for your work.</p>
 <p>Use the corresponding report on an individual vector set, clustering result, projection, or snapshot when you need its specific history. Review generated wording and any missing reference information before using it in a publication.</p>
+<p>In <strong>Methods &amp; Citations</strong>, choose the <strong>Saved result</strong> and <strong>Scope</strong> where available. <strong>Copy Methods</strong> copies methods text with attribution links; <strong>Copy Caption</strong> copies caption wording without technical notes; <strong>Copy BibTeX</strong> copies bibliography entries. <strong>Export…</strong> saves the available report output. Expand <strong>Detailed methods &amp; technical record</strong> when you need the underlying saved parameters.</p>
 </section>
 
-<footer class="footer">EIDORA · The Embedding Space Explorer</footer>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
 </main>
-<aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#open">Open or switch projects</a>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#controls">Find project and application controls</a>
+<a href="#open">Open or switch projects</a>
 <a href="#create">Create a project</a>
 <a href="#save">Keep and back up your work</a>
 <a href="#rename-delete">Rename or delete a project</a>

@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Install EIDORA on your computer and open the project chooser.">
-<title>Installation · EIDORA Documentation</title>
+<title>Installation | EIDORA Documentation</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="assets/brand/eidora_icon.svg">
 <script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
-<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
 <a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
 </header>
 <div class="layout">
@@ -23,7 +25,7 @@
 <p class="nav-caption">Getting started</p>
 <a href="index.html">Introduction</a>
 <a href="installation.html" aria-current="page">Installation</a>
-<a href="quick-start.html">Quick start</a>
+<a href="quick-start.html">Quickstart</a>
 <p class="nav-caption">User guide</p>
 <a href="projects.html">Projects</a>
 <a href="assets.html">Media</a>
@@ -37,45 +39,45 @@
 </nav>
 </details>
 </aside>
-<main class="article" id="content" tabindex="-1">
-<p class="breadcrumb">Getting started</p>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>Getting started</p>
 <h1>Installation</h1>
 <p class="lead">Install EIDORA on your computer and open the project chooser.</p>
-<p class="page-meta">EIDORA 0.3.0 · Content draft for review</p>
-<details class="page-contents"><summary>On this page</summary><nav aria-label="Page sections"><a href="#download">Choose your download</a>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.0 | Content draft for review</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections"><a href="#download">Choose your download</a>
 <a href="#macos">macOS</a>
 <a href="#windows">Windows</a>
 <a href="#linux">Linux</a>
 <a href="#first-launch">Confirm the first launch</a>
 <a href="#updates">Check for updates</a></nav></details>
-<section id="download">
+<section id="download" data-pagefind-title="Choose your download">
 <h2>Choose your download</h2>
 <p>Get EIDORA 0.3.0 from the <a href="https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.0">official release page</a>. Windows is distributed through the <a href="https://apps.microsoft.com/detail/9P0WFNT5DZS5">Microsoft Store</a>.</p><div class="table-scroll"><table><thead><tr><th>Computer</th><th>Download</th></tr></thead><tbody><tr><td>Mac with Apple Silicon, macOS 15 or later</td><td>macOS arm64 DMG</td></tr><tr><td>Mac with Intel processor, macOS 15 or later</td><td>macOS x86_64 DMG</td></tr><tr><td>Windows 10 or 11, x64</td><td>Microsoft Store</td></tr><tr><td>Linux x64; tested on Ubuntu 24.04</td><td>DEB or AppImage</td></tr></tbody></table></div>
 </section>
-<section id="macos">
+<section id="macos" data-pagefind-title="macOS">
 <h2>macOS</h2>
 <ol class="steps"><li><h3>Download the matching DMG</h3><p>Choose Apple Silicon or Intel for your Mac. If unsure, check the chip or processor in <strong>About This Mac</strong>.</p></li><li><h3>Install the application</h3><p>Open the DMG and drag EIDORA into <strong>Applications</strong>. After copying finishes, eject the disk image.</p></li><li><h3>Open EIDORA</h3><p>Launch EIDORA from Applications. If macOS asks you to confirm opening the downloaded app, confirm that it is the official EIDORA download.</p></li></ol>
 </section>
-<section id="windows">
+<section id="windows" data-pagefind-title="Windows">
 <h2>Windows</h2>
 <ol class="steps"><li><h3>Open the Store listing</h3><p>Follow the <a href="https://apps.microsoft.com/detail/9P0WFNT5DZS5">EIDORA Microsoft Store link</a>.</p></li><li><h3>Install EIDORA</h3><p>Use the installation action in the Store and wait for it to finish.</p></li><li><h3>Launch the app</h3><p>Open EIDORA from the Store or the Start menu.</p></li></ol>
 </section>
-<section id="linux">
+<section id="linux" data-pagefind-title="Linux">
 <h2>Linux</h2>
 <p>Choose the <strong>DEB</strong> for a compatible Debian/Ubuntu system, or the <strong>AppImage</strong> to keep the application as a file.</p><ul><li><strong>DEB:</strong> open the downloaded package with your software installer, install it, and launch EIDORA from the application menu.</li><li><strong>AppImage:</strong> save it in a folder you want to keep, allow execution in the file’s permissions, and open it. Permission controls vary by desktop environment.</li></ul>
 </section>
-<section id="first-launch">
+<section id="first-launch" data-pagefind-title="Confirm the first launch">
 <h2>Confirm the first launch</h2>
 <p>You should see the <a href="projects.html#open">project chooser</a>. A new installation may have no projects listed. Choose the MET example to try EIDORA before bringing your own data.</p><p>If installation or launch fails, note your operating system, the downloaded file, and the exact message. See <a href="troubleshooting.html#installation">installation troubleshooting</a>.</p>
 </section>
-<section id="updates">
+<section id="updates" data-pagefind-title="Check for updates">
 <h2>Check for updates</h2>
 <p>In the main window’s settings menu, choose <strong>About EIDORA…</strong> to check your installed version and open its update controls.</p>
 <p>On Mac and Linux, <strong>Check for Updates</strong> checks the available release and offers a link to download it. Follow the release instructions to install the new version. On Windows, the update action opens the Microsoft Store; manage EIDORA updates there.</p>
 <p>Keep a project backup before moving important work to a new application version. A project bundle and any external original media together preserve the data you need to reopen it.</p>
 </section>
-<nav class="related" aria-label="Next guide"><a href="quick-start.html"><span>Next</span>Quick start</a></nav>
-<footer class="footer">EIDORA · The Embedding Space Explorer</footer>
+<nav class="related" aria-label="Next guide"><a href="quick-start.html"><span>Next</span>Quickstart</a></nav>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
 </main>
 <aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#download">Choose your download</a>
 <a href="#macos">macOS</a>

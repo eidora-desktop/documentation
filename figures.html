@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Arrange saved views, add explanatory text, and export still figures or animated sequences.">
-<title>Figures · EIDORA Documentation</title>
+<title>Figures | EIDORA Documentation</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="assets/brand/eidora_icon.svg">
 <script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
-<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
 <a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
 </header>
 <div class="layout">
@@ -23,7 +25,7 @@
 <p class="nav-caption">Getting started</p>
 <a href="index.html">Introduction</a>
 <a href="installation.html">Installation</a>
-<a href="quick-start.html">Quick start</a>
+<a href="quick-start.html">Quickstart</a>
 <p class="nav-caption">User guide</p>
 <a href="projects.html">Projects</a>
 <a href="assets.html">Media</a>
@@ -37,26 +39,42 @@
 </nav>
 </details>
 </aside>
-<main class="article" id="content" tabindex="-1">
-<p class="breadcrumb">User guide</p>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide</p>
 <h1>Figures</h1>
 <p class="lead">Arrange saved views, add explanatory text, and export still figures or animated sequences.</p>
-<p class="page-meta">EIDORA 0.3.0 · Content draft for review</p>
-<details class="page-contents"><summary>On this page</summary><nav aria-label="Page sections"><a href="#create">Create a figure from snapshots</a>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.0 | Content draft for review</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections"><a href="#panels">Find the Figures panels</a>
+<a href="#create">Create a figure from snapshots</a>
+<a href="#edit-plots">Edit a plot or figure element</a>
 <a href="#layout">Set page size and layout</a>
 <a href="#text">Add titles and captions</a>
 <a href="#markers-legends">Style markers and legends</a>
 <a href="#comparison">Make a two-view comparison</a>
 <a href="#export">Export a still figure</a>
 <a href="#animation">Create and export an animation</a></nav></details>
-<section id="create">
+<section id="panels" data-pagefind-title="Find the Figures panels"><h2>Find the Figures panels</h2>
+<p>Figures places captured Discovery views into a page or animation. The source list, plot controls, and page settings affect different parts of the result.</p><figure class="screenshot overview-image"><a class="image-link" href="assets/images/figures-overview-view.html" aria-label="Enlarge: Figures workspace with a source snapshot list, a plot with Presets open, and Figure Settings."><img src="assets/images/figures-overview.png" width="2480" height="1360" alt="Figures workspace with a source snapshot list, a plot with Presets open, and Figure Settings." loading="lazy"><img class="annotations" src="assets/images/figures-overview-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>The plot’s Presets controls affect one captured view. Figure Settings controls the composition. Select the image to enlarge.</figcaption></figure>
+<ol class="image-key"><li>Drag a saved view from <strong>Snapshots</strong> into a plot cell or animation timeline.</li><li>Hover over a plot and click <strong>Presets</strong> to open its component controls.</li><li>Choose the source of each plot component; <strong>From snapshot</strong> restores the captured component.</li><li>Use <strong>Figure Settings</strong> for Layout, Text, Markers, and Legend; apply pending changes before export.</li></ol>
+<div class="table-scroll"><table><thead><tr><th scope="col">Panel or control</th><th scope="col">What you can do</th></tr></thead><tbody><tr><td><strong>Snapshots</strong></td><td>Drag saved views into the composition or timeline; adjust list-thumbnail size, refresh the list, rename a source, and inspect its methods/citations. Renaming a source does not replace the captured content already in a figure.</td></tr><tr><td><strong>Figure tabs and canvas</strong></td><td>Create journal/publication, presentation, or animation figures with the <strong>+</strong> tab. Place or replace snapshots, add plots and text, inspect the composed page, edit individual elements, and move/remove pins. Rename a figure tab; closing it deletes the saved figure after confirmation.</td></tr><tr><td><strong>Per-plot Presets</strong></td><td>Inspect the captured <strong>Source snapshot</strong>. Choose the plot’s <strong>Projection</strong>, <strong>Transformation</strong>, <strong>Camera</strong>, <strong>Appearance</strong>, <strong>Filters</strong>, and <strong>Slicer</strong> independently.</td></tr><tr><td><strong>Figure Settings | Layout</strong></td><td>Set page dimensions, rows/columns, alignment, spacing, margins, aspect behavior, and map/grid references. Advanced controls expose additional units and layout choices.</td></tr><tr><td><strong>Figure Settings | Text</strong></td><td>Enable and style titles, subtitles, captions, and panel labels. Use text editors on the canvas to write the content.</td></tr><tr><td><strong>Figure Settings | Markers</strong></td><td>Adjust points and pins, including size, opacity, and pin content. Still figures show static representations of playable previews.</td></tr><tr><td><strong>Figure Settings | Legend</strong></td><td>Configure category legends and numeric color scales separately, including placement, sharing, labels, and sizing.</td></tr><tr><td><strong>Animation | Timeline</strong></td><td>Add snapshots or a Slicer sequence, reorder/select frames, preview playback, set frame timing and repeat behavior, change timeline-thumbnail size, and apply eligible frame edits across the sequence.</td></tr></tbody></table></div><p>The <strong>Figure Settings</strong> menu saves and applies page-setting presets and opens preset management. <strong>apply</strong> updates the selected figure; <strong>export</strong> opens the still-image or animation export route for that figure.</p>
+</section>
+<section id="create" data-pagefind-title="Create a figure from snapshots">
 <h2>Create a figure from snapshots</h2>
 <p>Save at least one snapshot in Discovery first. This enables <strong>Figures</strong> and gives the workspace a captured view to use.</p>
 <ol><li>Open <strong>Figures</strong> and choose <strong>journal / publication</strong> or <strong>presentation</strong> under <strong>create new figure</strong>.</li><li>Drag a snapshot from the source list into the figure’s plot cell.</li><li>Set the layout and page dimensions in <strong>Figure Settings</strong>, then click <strong>apply</strong>.</li><li>Use a plus control beside a plot and choose <strong>Add Plot</strong> to create an adjacent cell, then drag another snapshot into it.</li></ol>
 <p>The figure uses the captured snapshot state. Later changes in Discovery do not automatically update an existing plot. Drag a snapshot into a plot again to replace its captured baseline while retaining the figure’s authored layout and caption work.</p>
 <p>Figure tabs are saved in the project as you work. Rename one by double-clicking its tab or using its rename menu. The tab’s close button deletes that saved figure after confirmation; it does not merely hide the tab. Source snapshots and files you have already exported remain separate.</p>
 </section>
-<section id="layout">
+<section id="edit-plots" data-pagefind-title="Edit a plot or figure element"><h2>Edit a plot or figure element</h2>
+<p>Move the pointer over a plot and click <strong>Presets</strong> to open its component panel. The <strong>Source snapshot</strong> line identifies its captured baseline. Choose a saved component in a selector to change only that part of the plot.</p><p>Check the component selectors if a plot differs from its source snapshot. Figure Settings controls the page composition; these plot controls change how a particular captured view is shown.</p>
+<p>Choose <strong>From snapshot</strong> to restore a component from the figure’s imported snapshot. <strong>None</strong> turns off filtering or slicing; <strong>None (Original)</strong> removes a transform. Selecting a saved component preset applies its settings to this plot. If you later edit that preset, select it again to apply the updated version; an existing figure does not follow changes automatically.</p>
+
+<p><strong>Projection</strong> changes the displayed coordinates; it can also change the represented Item subset. <strong>Transformation</strong> changes their arrangement, <strong>Camera</strong> changes framing, <strong>Appearance</strong> changes styling, and <strong>Filters</strong> and <strong>Slicer</strong> change inclusion. A transform preset can be unavailable when its required source projection is missing.</p>
+<p>Use a plus control beside a plot for <strong>Add Plot</strong>, <strong>Add Plot Subtitle…</strong>, or <strong>Add Caption…</strong>. The title control offers <strong>Add Main Title…</strong>. Right-click an existing text element to edit or remove it; removing that element does not remove its snapshot.</p>
+<p>Right-click a populated plot and choose <strong>Clear Plot</strong> to empty its cell. Drag another snapshot into it to replace its captured view. Move a pin’s box within the figure to adjust its placement, or use <strong>Remove Pin</strong> from its context menu. These edits belong to the figure; they do not edit the source snapshot in Discovery.</p>
+</section>
+
+<section id="layout" data-pagefind-title="Set page size and layout">
 <h2>Set page size and layout</h2>
 <p>Use <strong>Layout</strong> to choose the page dimensions, rows, columns, spacing, and margins. The export dimensions cover the entire page, including captions and legends.</p>
 <ul><li><strong>Compact (auto height):</strong> set the width and let the composition determine the height. This is the starting layout for journal figures.</li><li><strong>Comparison:</strong> use a fixed page for a regular comparison arrangement.</li><li><strong>Custom (saved layout):</strong> retain a manually saved arrangement.</li></ul>
@@ -65,14 +83,14 @@
 <p>Optional map/grid labels provide references within a plot. Grid cell size is relative to the projection’s extent rather than a physical page unit. Use consistent bounds and grid settings when comparing references between snapshots of the same projection.</p>
 <figure class="screenshot figure-panel-image"><a class="image-link" href="assets/images/figure-settings-view.html" aria-label="Enlarge: Figure Settings showing Layout, Text, Markers and Legend pages, figure dimensions, and subplot rows and columns."><img src="assets/images/figure-settings.png" width="880" height="940" alt="Figure Settings showing Layout, Text, Markers and Legend pages, figure dimensions, and subplot rows and columns." loading="lazy"><img class="annotations" src="assets/images/figure-settings-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>Layout controls the final figure size and arrangement of subplots. Select the image to enlarge.</figcaption></figure><ol class="image-key"><li>Switch between <strong>Layout</strong>, <strong>Text</strong>, <strong>Markers</strong>, and <strong>Legend</strong> settings.</li><li>Set the figure dimensions and the number of subplot rows and columns.</li></ol>
 </section>
-<section id="text">
+<section id="text" data-pagefind-title="Add titles and captions">
 <h2>Add titles and captions</h2>
 <p>Open <strong>Text</strong> to enable titles, subtitles, captions, and panel labels. These begin hidden so you can add only what the figure needs. Apply the settings and inspect the resulting page at a readable scale.</p>
 <p>Use panel labels such as A and B to connect plots to the surrounding discussion. Labels follow the plot order across rows, skip empty cells, and are omitted for a single plot. Write captions that explain the question, the data being shown, and the important interpretation. Avoid describing every visible control or repeating the title.</p>
 <p>The caption editor can generate text from the saved snapshot and its display settings. <strong>Insert Snapshot Methods</strong> adds available methods information. Edit generated wording for your audience and verify its claims. Regenerating a caption replaces the automatic text rather than preserving every manual edit.</p>
 <p>Use <strong>Methods…</strong> on the snapshot source to inspect its recorded methods and references. The source report belongs to the captured result; it is not rebuilt from whatever settings happen to be active in Discovery now.</p>
 </section>
-<section id="markers-legends">
+<section id="markers-legends" data-pagefind-title="Style markers and legends">
 <h2>Style markers and legends</h2>
 <p>Use <strong>Markers</strong> to control points and pins in the figure, including their sizes and whether pin content uses previews, text, or both. Video and audio previews appear as static posters in still output.</p>
 <p>Open <strong>Legend</strong> and enable the categories or scales that readers need. <strong>Categories</strong> and <strong>Color scales</strong> have separate visibility, placement, alignment, and margin controls. Open <strong>advanced</strong> in a settings group for its additional options.</p>
@@ -80,31 +98,38 @@
 <p>A legend placed inside a plot covers part of its data. Check for obscured points, clipped labels, and ranges that differ across panels. Keep legends and captions consistent with the final colors and settings, then click <strong>apply</strong>.</p>
 <p>Figure settings presets reuse the composition’s styling. Plot settings separately control the contents of each captured view.</p>
 </section>
-<section id="comparison">
+<section id="comparison" data-pagefind-title="Make a two-view comparison">
 <h2>Make a two-view comparison</h2>
-<ol><li>In Discovery, save the two views you want to compare. For a styling or filter comparison, use the same projection and camera framing so the difference is easy to interpret.</li><li>Create a figure and drag the first snapshot into its plot cell. Use the plus control at the right and choose <strong>Add Plot</strong>, then drop the second snapshot into the new cell.</li><li>Set the page width and spacing, and check that both panels fit. Use consistent point and text sizes where they represent the same thing.</li><li>Enable panel labels and add a short caption explaining what differs. The plus menus offer <strong>Add Plot Subtitle…</strong> and <strong>Add Caption…</strong>; the title control offers <strong>Add Main Title…</strong>.</li><li>Use a shared legend only when the fields, categories, and scale meanings agree. If the panels use different numeric ranges, make the difference explicit.</li><li>Apply the settings, inspect the page edges, and export.</li></ol>
-<p>Each plot has settings for its source snapshot, transformation, camera, appearance, filters, and Slicer. Check those overrides if a plot differs from the intended snapshot. Figure settings control the page composition; plot settings control how a particular captured view is shown.</p>
-<p>Choose <strong>From snapshot</strong> to restore a component from the figure’s imported snapshot. <strong>None</strong> turns off filtering or slicing; <strong>None (Original)</strong> removes a transform. Selecting a saved component preset applies its settings to this plot. If you later edit that preset, select it again to apply the updated version; an existing figure does not follow changes automatically.</p>
+<p>This example compares the full collection with one category highlighted. Both panels keep the same coordinates, colors, framing, and representative pin, making the effect of the filter easy to see.</p>
+<ol><li>In Discovery, color the projection by a category such as <code>object_type</code>, pin a representative Item, and frame the collection with space around its edges. Save a snapshot named <code>All Items</code>.</li><li>Filter for <code>Leaf</code> and set excluded-point opacity to 12% to retain context. Keep the same camera and Appearance settings, then save <code>Leaf Items highlighted</code>.</li><li>Create a figure and drag the first snapshot into its plot cell. Use the plus control at the right and choose <strong>Add Plot</strong>, then drop the second snapshot into the new cell.</li><li>Set the page width and spacing. Under <strong>Text</strong>, enable panel labels and subtitles. The plus menus offer <strong>Add Plot Subtitle…</strong> and <strong>Add Caption…</strong>; the title control offers <strong>Add Main Title…</strong>. Explain what changed between the two panels.</li><li>Enable a shared category legend: both panels use the same field and color meanings. Keep point and text sizes consistent, then click <strong>apply</strong>.</li><li>Inspect the complete page and export it. Open the export at its intended reading size and check labels, pin connectors, legend colors, and points near the edges.</li></ol>
 <p>To compare different embedding models, use a projection from each model and explain that their positions were calculated independently. Matching camera framing alone does not make positions directly comparable.</p>
 </section>
-<section id="export">
+<section id="export" data-pagefind-title="Export a still figure">
 <h2>Export a still figure</h2>
 <ol><li>Select the figure tab and apply any pending settings.</li><li>Inspect all panels, captions, legends, page edges, and any clipping notice.</li><li>Click <strong>export</strong>, choose a destination and format, and save.</li><li>Open the exported file to check its dimensions and readability in the intended document or presentation.</li></ol>
 <p>PNG is useful for raster images; PDF and SVG support scalable figure elements. Available formats are listed in the export dialog. Embedded media previews remain raster content even in a vector-format figure.</p>
 <p>Use the full figure export when you need the arranged page. Discovery’s quick canvas export serves the separate task of capturing the current exploration view.</p>
 </section>
-<section id="animation">
+<section id="animation" data-pagefind-title="Create and export an animation">
 <h2>Create and export an animation</h2>
 <p>An animation can step through a sequence of snapshots or through a Slicer configuration. The timeline controls the sequence; figure settings control how each frame is presented.</p>
 <ol><li>Create an <strong>animation</strong> figure.</li><li>Drag snapshots into the timeline in the desired order. For a Slicer sequence, add a base snapshot and use the option to import a Slicer preset. You can also start from <strong>Create Animation…</strong> in Discovery’s Slicer menu.</li><li>Reorder the frames and set the time between them in milliseconds. Choose <strong>from start</strong> to loop, <strong>ping pong</strong> to reverse at the ends, or <strong>play once</strong>.</li><li>Preview the sequence. Use <strong>apply changes to all frames</strong> deliberately when a style change should affect the whole animation.</li><li>Click <strong>export</strong>. In <strong>Export Animated GIF</strong>, choose the destination, dimensions, quality, and optional dithering, then click <strong>Export GIF</strong>.</li></ol>
 <p>The timeline preview can use reduced quality for responsiveness. Export prepares full-quality frames before encoding, so it may take longer than playback. GIF quality controls palette size; dithering can smooth gradients at the cost of a more textured appearance.</p>
 <p>Edits to a selected frame can remain specific to that frame. Applying its changes to all frames copies the edited pin and display settings across the sequence, so review other frames afterward. Use the previous and next frame controls to check the main preview. Changing thumbnail size affects the timeline display, not export dimensions.</p>
 <p>Review the exported GIF from beginning to end. Confirm that labels stay readable and that transitions show the intended comparison rather than unexplained changes in framing or scale.</p>
+<figure class="screenshot timeline-image" style="--image-width:787px;--image-height:151px"><a class="image-link" href="assets/images/animation-timeline-view.html" aria-label="Enlarge: Animation timeline with All Items, Leaf, and Flower frames, a 600 ms interval, and from start repeat mode."><img src="assets/images/animation-timeline.png" width="1574" height="302" alt="Animation timeline with All Items, Leaf, and Flower frames, a 600 ms interval, and from start repeat mode." loading="lazy"><img class="annotations" src="assets/images/animation-timeline-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>The selected frame is All Items; the other two example frames highlight different categories. Select the image to enlarge.</figcaption></figure>
+<ol class="image-key"><li>Drag frames to change their order; select one to inspect it in the main preview.</li><li>Set the time between frames; this example uses 600 ms.</li><li>Choose <strong>from start</strong>, <strong>ping pong</strong>, or <strong>play once</strong>.</li></ol>
+
+<p>The playback button starts or pauses the timeline. Unlike the Discovery Slicer’s enable/pause button, it advances through frames automatically. Previous/next controls inspect adjacent frames without changing their order.</p>
+<p><strong>apply changes to all frames</strong> appears when a selected frame has applicable edits or the sequence needs those changes applied. It can be unavailable while previews are being prepared. Review the other frames after using it; a sequence may intentionally need different filters or styles.</p>
 </section>
 
-<footer class="footer">EIDORA · The Embedding Space Explorer</footer>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
 </main>
-<aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#create">Create a figure from snapshots</a>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#panels">Find the Figures panels</a>
+<a href="#create">Create a figure from snapshots</a>
+<a href="#edit-plots">Edit a plot or figure element</a>
 <a href="#layout">Set page size and layout</a>
 <a href="#text">Add titles and captions</a>
 <a href="#markers-legends">Style markers and legends</a>

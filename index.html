@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore collections through embeddings, connect them with metadata, and turn your findings into figures.">
-<title>Introduction · EIDORA Documentation</title>
+<meta name="description" content="Explore multimodal collections in Discovery's interactive map, connect embeddings with metadata, and turn findings into figures.">
+<title>Introduction | EIDORA Documentation</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="assets/brand/eidora_icon.svg">
 <script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
-<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt=""><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
 <a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
 </header>
 <div class="layout">
@@ -23,7 +25,7 @@
 <p class="nav-caption">Getting started</p>
 <a href="index.html" aria-current="page">Introduction</a>
 <a href="installation.html">Installation</a>
-<a href="quick-start.html">Quick start</a>
+<a href="quick-start.html">Quickstart</a>
 <p class="nav-caption">User guide</p>
 <a href="projects.html">Projects</a>
 <a href="assets.html">Media</a>
@@ -37,43 +39,43 @@
 </nav>
 </details>
 </aside>
-<main class="article" id="content" tabindex="-1">
-<p class="breadcrumb">Getting started</p>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>Getting started</p>
 <h1>Introduction</h1>
-<p class="lead">Explore collections through embeddings, connect them with metadata, and turn your findings into figures.</p>
-<p class="page-meta">EIDORA 0.3.0 · Content draft for review</p>
-<details class="page-contents"><summary>On this page</summary><nav aria-label="Page sections"><a href="#start">Start with an example</a>
+<p class="lead">Explore multimodal collections in Discovery's interactive map, connect embeddings with metadata, and turn findings into figures.</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.0 | Content draft for review</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections"><a href="#start">Start with an example</a>
 <a href="#items">When does something become an Item?</a>
 <a href="#your-data">Bring your own collection</a>
 <a href="#workspaces">Find your way around</a>
 <a href="#about-guide">About this guide</a></nav></details>
-<section id="start">
+<section id="start" data-pagefind-title="Start with an example">
 <h2>Start with an example</h2>
-<p>EIDORA is a desktop application for exploring image, video, audio, and text collections. It can calculate embeddings, display items on a map, and help you compare patterns with information about your collection.</p>
-<p>If this is your first visit, <a href="installation.html">install EIDORA</a>, then follow the <a href="quick-start.html">Quick start</a>. The prepared MET example includes everything you need to explore a collection and save your first view.</p>
+<p>EIDORA is a desktop application for exploring multimodal collections of images, video, audio, and text. It can calculate embeddings, let you explore items interactively in Discovery, and help you compare patterns with information about your collection.</p>
+<p>If this is your first visit, <a href="installation.html">install EIDORA</a>, then follow the <a href="quick-start.html">Quickstart</a>. The prepared MET example includes everything you need to explore a collection.</p>
 </section>
-<section id="items">
+<section id="items" data-pagefind-title="When does something become an Item?">
 <h2>When does something become an Item?</h2>
 <p><strong>Only entries with a vector representation become Items for exploration.</strong> Registering media files or importing a metadata table does not create Items. Until vectors are calculated or imported, those entries do not appear in Discovery or in Metadata’s central <strong>Items</strong> tab.</p>
 <p>You can still inspect an imported metadata file in its own source tab. That source table and the Items table serve different purposes: the source contains descriptive records; Items contains the entries established by your vectors.</p><div class="table-scroll"><table><thead><tr><th scope="col">What you add</th><th scope="col">Where it appears</th><th scope="col">What happens next</th></tr></thead><tbody><tr><td>Original files</td><td>Media Sources</td><td>Calculate embeddings, or link the files to Items established by imported vectors.</td></tr><tr><td>A metadata table</td><td>Its own Metadata source tab</td><td>Match its records to Items using a shared identifier.</td></tr><tr><td>Calculated or imported vectors</td><td>Vector Data and the central Items table</td><td>Explore the represented Items in Discovery.</td></tr><tr><td>A Discovery snapshot</td><td>Snapshots, then Figures</td><td>Restore the view or compose an export.</td></tr></tbody></table></div><p>A project can contain several vector sets. Each set may represent a different subset of Items, and a projection shows only the items included in that projection. Linking more metadata does not add new points to an existing projection.</p>
 </section>
-<section id="your-data">
+<section id="your-data" data-pagefind-title="Bring your own collection">
 <h2>Bring your own collection</h2>
 <p>A <strong>project</strong> keeps the collection’s data and saved work together. Within it, <strong>items</strong> are the records you explore. An item is created when it receives a vector representation through a successful embedding run or vector import. Media and descriptive metadata can then be associated with that item.</p>
 <ol><li><a href="projects.html#create">Create a project</a>.</li><li><a href="assets.html#add">Add media</a>, then <a href="embeddings.html#run">run a compatible model</a>. If you already have embeddings, <a href="embeddings.html#import">import those vectors</a> instead. These workflows create or match the Items used by the rest of the app.</li><li><a href="metadata.html#import">Import metadata</a> and link it to Items using a shared identifier. Link additional media sources when needed.</li><li><a href="discovery.html#projections">Create a projection</a>, explore it, and save useful views as snapshots.</li><li><a href="figures.html#create">Arrange snapshots into figures</a> or animations and export them.</li></ol>
 <p>You can import media and metadata in either order. Adding media files or importing a metadata table alone does not populate <strong>Items</strong>; create or import embeddings before linking those sources to Items.</p>
 </section>
-<section id="workspaces">
+<section id="workspaces" data-pagefind-title="Find your way around">
 <h2>Find your way around</h2>
 <div class="table-scroll"><table><thead><tr><th scope="col">Workspace</th><th scope="col">Use it to</th></tr></thead><tbody><tr><td>Media</td><td>Register original files, link them to items, and generate thumbnails, clips, or text excerpts.</td></tr><tr><td>Embeddings</td><td>Install models, calculate or import vectors, reduce their dimensions, and find clusters.</td></tr><tr><td>Metadata</td><td>Import descriptive tables, connect records to items, edit values, and manage groups.</td></tr><tr><td>Discovery</td><td>Explore projections, inspect items, filter and style the map, and save snapshots.</td></tr><tr><td>Figures</td><td>Compose saved views with captions and legends, then export still figures or animations.</td></tr></tbody></table></div><p>Use the workspace buttons in the application to move between these tasks. <strong>Discovery</strong> becomes available when the project has Items; <strong>Figures</strong> becomes available after you save a snapshot.</p>
 </section>
-<section id="about-guide">
+<section id="about-guide" data-pagefind-title="About this guide">
 <h2>About this guide</h2>
 <p>This guide covers EIDORA 0.3.0. Instructions use the labels shown in the app. Mac, Windows, and Linux share the same workspace instructions; installation and any platform-specific choices are explained where they differ.</p>
 <p>The illustrated examples use demonstration collections and example paths. Your available fields, previews, and saved results depend on the data in your project.</p>
 </section>
 
-<footer class="footer">EIDORA · The Embedding Space Explorer</footer>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
 </main>
 <aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#start">Start with an example</a>
 <a href="#items">When does something become an Item?</a>

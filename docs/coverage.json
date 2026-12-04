@@ -4,7 +4,7 @@
   "release_build_revision": "11a4fa512aa19b6b65adb765b0b7071866fa5d95",
   "review_date": "2026-12-04",
   "release_source": "https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.0",
-  "content_stage": "Expanded user guide with nine annotated UI captures; workspace feature review and local browser QA complete, unpublished",
+  "content_stage": "Expanded user guide with twenty annotated application renders | local reader review",
   "evidence": [
     "Public GitHub release API verified v0.3.0 installer names, requirements, and publication date.",
     "git diff of src/ between the release build and reviewed source revision is empty.",
@@ -13,7 +13,8 @@
     "Expanded canvas behaviors checked in canvas/widget.py; source record versus Item lifecycle checked in MetadataArea and MediaArea ownership contracts.",
     "Isolated native Qt Quick fixture rendering executed for Discovery: 72 points uploaded, native frames completed, colored framebuffer pixels verified, lasso framebuffer changed, and all corners validated inside the canvas. No end-to-end project import, persistence or group save was performed.",
     "Appearance controls reviewed against UI/controller and color services, including current preset management UI. Corrected the gradient deletion route to Settings → Presets → Custom gradients; no Across all projects navigation entry exists in the current controller.",
-    "Media, Embeddings, Metadata and Figures revisited against exposed controllers and forms. A README claim of an explicit animation thumbnail-refresh action was not confirmed in current UI wiring and was omitted; current controller behavior takes precedence."
+    "Media, Embeddings, Metadata and Figures revisited against exposed controllers and forms. A README claim of an explicit animation thumbnail-refresh action was not confirmed in current UI wiring and was omitted; current controller behavior takes precedence.",
+    "Panel-by-panel inventory reviewed against source revision 43252fc. Seven additional views rendered from a temporary git archive of that revision; local development changes excluded. Functions remain source-reviewed unless the specific isolated fixture check is listed."
   ],
   "pages": [
     {
@@ -115,6 +116,10 @@
       "status": "expanded-source-reviewed",
       "tasks": [
         {
+          "anchor": "controls",
+          "title": "Find project and application controls"
+        },
+        {
           "anchor": "open",
           "title": "Open or switch projects"
         },
@@ -142,7 +147,13 @@
       "evidence": [
         "src/MainWindow/controllers/project_panel_controller.py",
         "src/MainWindow/controllers/settings_storage_panel_controller.py",
-        "src/project/README.md"
+        "src/project/README.md",
+        "src/MainWindow/controllers/main_controller.py",
+        "src/MainWindow/controllers/settings_dialog_controller.py",
+        "src/MainWindow/controllers/presets_panel_controller.py",
+        "src/MainWindow/ui/settings_dialog.ui",
+        "src/shared/qt/methods_citations_dialog.py",
+        "src/shared/qt/ui/methods_citations_dialog.ui"
       ],
       "workflow_execution": "not performed in this documentation task"
     },
@@ -150,6 +161,10 @@
       "page": "assets.html",
       "status": "expanded-source-reviewed",
       "tasks": [
+        {
+          "anchor": "panels",
+          "title": "Find the Media panels"
+        },
         {
           "anchor": "add",
           "title": "Add a media source"
@@ -180,7 +195,10 @@
         "src/MediaArea/controllers/media_sources_panel_controller.py",
         "src/MediaArea/ui/new_thumbnails_dialog.ui",
         "src/MediaArea/controllers/thumbnails_panel_controller.py",
-        "src/MediaArea/controllers/preview_parameters_panel_controller.py"
+        "src/MediaArea/controllers/preview_parameters_panel_controller.py",
+        "src/MediaArea/controllers/clip_inspector_controller.py",
+        "src/MediaArea/controllers/text_inspector_controller.py",
+        "src/MediaArea/controllers/preview_asset_row_controller.py"
       ],
       "workflow_execution": "not performed in this documentation task"
     },
@@ -188,6 +206,10 @@
       "page": "embeddings.html",
       "status": "expanded-source-reviewed",
       "tasks": [
+        {
+          "anchor": "panels",
+          "title": "Find the Embeddings panels"
+        },
         {
           "anchor": "choose-route",
           "title": "Choose how to create your Items"
@@ -229,7 +251,11 @@
         "src/EmbeddingsArea/controllers/models_panel_controller.py",
         "src/EmbeddingsArea/controllers/reduction_dialog_controller.py",
         "src/EmbeddingsArea/reduction/parameters.py",
-        "src/EmbeddingsArea/clustering/pipeline.py"
+        "src/EmbeddingsArea/clustering/pipeline.py",
+        "src/EmbeddingsArea/controllers/embedding_import_dialog_controller.py",
+        "src/EmbeddingsArea/exchange/service.py",
+        "src/EmbeddingsArea/exchange/importer.py",
+        "src/EmbeddingsArea/controllers/vector_data_card_controller.py"
       ],
       "workflow_execution": "not performed in this documentation task"
     },
@@ -237,6 +263,10 @@
       "page": "metadata.html",
       "status": "expanded-source-reviewed",
       "tasks": [
+        {
+          "anchor": "panels",
+          "title": "Find the Metadata panels"
+        },
         {
           "anchor": "embeddings-workflow",
           "title": "Link metadata to existing embeddings"
@@ -276,7 +306,10 @@
         "src/MetadataArea/controllers/tables_panel_controller.py",
         "src/MetadataArea/ui/link_tables_dialog.ui",
         "src/MetadataArea/controllers/metadata_groups_export_dialog_controller.py",
-        "src/MetadataArea/controllers/metadata_groups_export_selection_panel_controller.py"
+        "src/MetadataArea/controllers/metadata_groups_export_selection_panel_controller.py",
+        "src/DiscoveryArea/README.md",
+        "src/MetadataArea/controllers/metadata_groups_panel_controller.py",
+        "src/MediaArea/record_link_service.py"
       ],
       "workflow_execution": "not performed in this documentation task"
     },
@@ -284,6 +317,10 @@
       "page": "discovery.html",
       "status": "expanded-source-reviewed",
       "tasks": [
+        {
+          "anchor": "panels",
+          "title": "Find the Discovery panels"
+        },
         {
           "anchor": "scope",
           "title": "Understand which Items you are viewing"
@@ -303,6 +340,18 @@
         {
           "anchor": "layers",
           "title": "Choose layers and frame a view"
+        },
+        {
+          "anchor": "tooltip-settings",
+          "title": "Configure hover tooltips"
+        },
+        {
+          "anchor": "pin-settings",
+          "title": "Configure pin contents and styling"
+        },
+        {
+          "anchor": "preview-layer",
+          "title": "Control images on the canvas"
         },
         {
           "anchor": "filters",
@@ -353,7 +402,21 @@
         "src/shared/color_gradients.py",
         "src/DiscoveryArea/canvas/style_preparation.py",
         "src/application_settings/presets_service.py",
-        "src/MainWindow/controllers/presets_panel_controller.py"
+        "src/MainWindow/controllers/presets_panel_controller.py",
+        "src/DiscoveryArea/controllers/filters_panel_controller.py",
+        "src/DiscoveryArea/advanced_query.py",
+        "src/DiscoveryArea/slicing.py",
+        "src/DiscoveryArea/nearest_neighbors.py",
+        "src/DiscoveryArea/transforms.py",
+        "src/DiscoveryArea/controllers/layers_setting_panel_controller.py",
+        "src/DiscoveryArea/controllers/transform_panel_controller.py",
+        "src/DiscoveryArea/controllers/transform_element_controllers.py",
+        "src/DiscoveryArea/controllers/snapshots_panel_controller.py",
+        "src/DiscoveryArea/controllers/canvas_tools_panel_controller.py",
+        "src/DiscoveryArea/ui/pins_settings.ui",
+        "src/DiscoveryArea/ui/tooltip_settings.ui",
+        "src/DiscoveryArea/ui/previews_settings.ui",
+        "src/DiscoveryArea/domain.py"
       ],
       "workflow_execution": "not performed in this documentation task",
       "expanded_topics": [
@@ -387,8 +450,16 @@
       "status": "expanded-source-reviewed",
       "tasks": [
         {
+          "anchor": "panels",
+          "title": "Find the Figures panels"
+        },
+        {
           "anchor": "create",
           "title": "Create a figure from snapshots"
+        },
+        {
+          "anchor": "edit-plots",
+          "title": "Edit a plot or figure element"
         },
         {
           "anchor": "layout",
@@ -421,7 +492,14 @@
         "src/FiguresArea/controllers/figure_settings_panel_controller.py",
         "src/FiguresArea/controllers/snapshot_animation_tab_controller.py",
         "src/FiguresArea/ui/animation_export_dialog.ui",
-        "src/FiguresArea/controllers/plot_tab_controller.py"
+        "src/FiguresArea/controllers/plot_tab_controller.py",
+        "src/FiguresArea/renderer.py",
+        "src/FiguresArea/domain.py",
+        "src/FiguresArea/legend_data.py",
+        "src/FiguresArea/page_layout.py",
+        "src/FiguresArea/controllers/snapshot_sources_panel_controller.py",
+        "src/FiguresArea/ui/plot_preset_panel.ui",
+        "src/FiguresArea/ui/animation_panel.ui"
       ],
       "workflow_execution": "not performed in this documentation task"
     },
@@ -496,7 +574,7 @@
     }
   ],
   "screenshots": {
-    "status": "Nine real UI captures embedded with numbered overlays and twelve enlargement pages",
+    "status": "Twenty application-rendered captures with numbered overlays and twenty-three enlargement pages",
     "generated_in_this_pass": true,
     "embedded_in_guides": true,
     "approved_scope": [
@@ -508,7 +586,18 @@
       "discovery-colors",
       "discovery-lasso",
       "vector-reduction",
-      "group-export"
+      "group-export",
+      "filter-query",
+      "slicer-controls",
+      "item-details",
+      "vector-import",
+      "media-overview",
+      "embeddings-overview",
+      "metadata-overview",
+      "discovery-overview",
+      "pins-settings",
+      "figures-overview",
+      "animation-timeline"
     ],
     "rendered": [
       "assets/images/project-chooser.png",
@@ -516,10 +605,21 @@
       "assets/images/canvas-tools.png",
       "assets/images/preview-settings.png",
       "assets/images/figure-settings.png",
-      "assets/images/discovery-colors.png",
       "assets/images/discovery-lasso.png",
+      "assets/images/discovery-colors.png",
       "assets/images/vector-reduction.png",
-      "assets/images/group-export.png"
+      "assets/images/group-export.png",
+      "assets/images/filter-query.png",
+      "assets/images/slicer-controls.png",
+      "assets/images/vector-import.png",
+      "assets/images/item-details.png",
+      "assets/images/metadata-overview.png",
+      "assets/images/pins-settings.png",
+      "assets/images/figures-overview.png",
+      "assets/images/animation-timeline.png",
+      "assets/images/media-overview.png",
+      "assets/images/embeddings-overview.png",
+      "assets/images/discovery-overview.png"
     ],
     "remaining_descriptions": [],
     "manifest": "assets/images/capture-manifest.json",
@@ -532,9 +632,12 @@
       "Add two focused views: mapped colors with the actual Appearance panel, and a selected lasso with every handle visible. Collapse unrelated panels through the real splitters.",
       "Use 72 deterministic synthetic vector-backed fixture records and example coordinates; these images demonstrate controls and are not an analytical result. No personal project is opened.",
       "Canvas and Appearance detail revised to 820×420 logical pixels, with a 305 px Appearance pane. Unrelated panes and layer bar omitted through widget visibility; panel edges align, fonts and controls retain native sizes. Only two orientation badges, no large outlines.",
-      "Add reduction setup to connect method, dimensionality and storage; add group-export preview to show overlapping memberships. Keep Media and Figures additions in text alongside their existing images. Use real dialog sizing: 600×466 and 800×720, with visible-row and help-text bounds checks; no UI relayout."
+      "Add reduction setup to connect method, dimensionality and storage; add group-export preview to show overlapping memberships. At that audit, Media and Figures additions stayed in text; the later panel review adds their orientation views. Use real dialog sizing: 600×466 and 800×720, with visible-row and help-text bounds checks; no UI relayout.",
+      "Add a 476×303 Advanced Filters panel to explain query construction and excluded-point opacity; add a 796×48 Slicer toolbar detail to identify icon-only range controls. Both use the actual Discovery parent layout with unrelated panes hidden. Slicer annotations have a separate 28 px gutter above UI pixels. Keep query syntax and other behaviors in text, without additional mode screenshots.",
+      "Keep Item details to connect media and metadata to a point and vector-import preview to explain identifiers and proposed Items. Remove the completed comparison image after reader review; the comparison task remains in text. Markers come from real widget geometry.",
+      "Panel review adds five workspace overviews plus Pins settings and animation timeline detail. Overviews use a few region badges; focused controls keep geometry-based markers outside labels. Timeline timing/repeat markers occupy a bottom gutter, while the frame-list marker uses a top gutter. Existing toolbar and detail images are reused."
     ],
-    "policy": "Local content and capture work authorized. No commit or publication requested.",
+    "policy": "Publication of the latest documentation, including search, authorized on 2026-12-04.",
     "native_validation": {
       "discovery-colors.png": {
         "reason": "Actual parent layout with unrelated panes hidden for this focused detail; native splitter and all control sizing preserved.",
@@ -568,30 +671,52 @@
         "fixture": "assets/examples/discovery-example.csv",
         "logical_font_pixels": 16,
         "lasso_frame_changed": true
+      },
+      "discovery-overview.png": {
+        "reason": "Complete real Discovery layout; all panels mounted, splitters sized for orientation. Saved-view thumbnail is the completed native fixture framebuffer. No project opened.",
+        "backend": "qtquick_native_v6_item_native_thumbnails",
+        "native_binary_sha256": "eb97f9e662bfeef14c8e360fc0d5da4cece6fe5597b5b9489c1373ca95612baa",
+        "uploaded_points": 72,
+        "completed_frames": 3,
+        "colored_framebuffer_pixels": 14990,
+        "fixture": "assets/examples/discovery-example.csv",
+        "logical_font_pixels": 16,
+        "requested_size": [
+          1200,
+          640
+        ]
       }
     }
   },
   "validation": {
-    "local_links_and_anchors": "Passed: 11 guides, 74 sections, 12 enlargement pages, 469 local references.",
+    "local_links_and_anchors": "Passed: 11 guides, 84 sections, 23 enlargement pages, 584 local references.",
     "page_structure": "passed",
     "public_html_and_manifest_privacy": "passed",
-    "desktop_mobile_keyboard": "Passed again after workspace additions: all 11 guides and 7 redirects at 1440/768/390/320 px; image loading, keyboard menu/skip/section navigation, no-JavaScript fallback, and no horizontal page overflow or JavaScript errors.",
-    "images": "Nine source captures at exact 2x; image hashes and geometry checked. Native frame checks retained for Discovery. New dialog parameter/group rows, layout help and preview rows verified unclipped; raw images visually inspected.",
-    "visual_review": "Passed: new reduction and group-export images inspected raw and at displayed desktop size; parameter rows, group names, preview rows and explanatory text are visible. Marker positions adjusted to clear labels. Mobile content and enlargement reviewed. The earlier compact Canvas/Appearance review remains valid; its images were unchanged.",
-    "annotated_enlargement": "Passed: 16 checks for new images at desktop/mobile sizes and all 12 enlargement pages. Overlays align, images decode, back links work, and viewer scrolling stays within the page.",
-    "maintenance": "Python scripts parse, referenced source paths exist, and git diff --check passes."
+    "desktop_mobile_keyboard": "11 browser checks passed; all 11 guides checked at 1440, 768, 390 and 320 CSS px for overflow and current navigation. New enlargement links and overlays checked.",
+    "images": "Twenty application renders at exact 2x; image hashes and geometry checked. Seven new captures use the selected tracked source revision; source hashes match that revision. Native overview frame and point checks passed.",
+    "visual_review": "Seven new images inspected at full resolution and desktop/narrow displayed size. Markers adjusted to avoid labels and timeline content. Local reviewer screenshots remain outside the publishable site.",
+    "annotated_enlargement": "Twenty-three enlargement pages preserve separate overlays and link to original PNGs; local references passed.",
+    "maintenance": "Python scripts parse; all recorded source paths and panel task anchors exist; 110 source hashes for the seven new captures match the selected revision; git diff --check and navigation idempotence pass."
   },
   "remaining_validation": [
     "Native installation and update checks on supported operating systems.",
     "Execute full collection import, model, analysis, exploration, and export workflows with example data; source inspection and isolated UI rendering do not establish end-to-end coverage."
   ],
-  "source_worktree_note": "Application checkout has unrelated uncommitted CHANGELOG.md and FiguresArea/animation_export_service.py changes. They were left untouched; no animation exports were executed. Screenshot forms/controllers match the recorded source hashes.",
+  "source_worktree_note": "Application checkout has unrelated changes in CHANGELOG.md, DiscoveryArea/canvas/widget.py, DiscoveryArea/controllers/main_controller.py and FiguresArea/animation_export_service.py. Left untouched. The seven panel-review captures load a temporary archive of the selected tracked revision and record the reused native binary hash. Earlier captures retain their recorded source hashes. No animation export workflow executed.",
   "examples": {
     "files": [
       "assets/examples/linking-vectors.csv",
-      "assets/examples/linking-metadata.csv"
+      "assets/examples/linking-metadata.csv",
+      "assets/examples/curtis-botanical-plate-8620.jpg"
     ],
-    "validation": "Application vector reader accepted 4 finite vectors in 3 dimensions and 4 unique catalogue identifiers; CSV matching verified 4 matches and unmatched BOT-005. Full publication workflow not executed."
+    "validation": "Application vector reader accepted 4 finite vectors in 3 dimensions and 4 unique catalogue identifiers; CSV matching verified 4 matches and unmatched BOT-005. Full publication workflow not executed.",
+    "botanical_plate": {
+      "file": "assets/examples/curtis-botanical-plate-8620.jpg",
+      "downloaded_from": "https://mymodernmet.com/wp/wp-content/uploads/2017/11/nature-illustrations-biodiversity-heritage-library-3.jpg",
+      "original_record": "https://www.flickr.com/photos/biodivlibrary/35667350570/",
+      "credit": "Curtis's Botanical Magazine, 1915 | Biodiversity Heritage Library",
+      "rights": "Original BHL Flickr record identifies the plate as public domain. The local JPEG is the exact user-supplied My Modern Met image."
+    }
   },
   "workspace_audit": {
     "status": "completed: source review, focused captures, prose revisions and local browser QA",
@@ -627,5 +752,683 @@
       "group-export"
     ],
     "execution_limit": "Actual isolated UI/controllers rendered; source-backed prose. No embedding calculation, group export, personal project, or full application workflow executed."
+  },
+  "exploration_review": {
+    "status": "complete: source review, two focused captures, query and Slicer fixture assertions, responsive browser QA",
+    "planned_additions": [
+      "Filter rule types and Advanced query examples with apply/error behavior",
+      "Slicer integer ranges, ordered-value counts, stepping and pause semantics",
+      "Nearest-neighbor scope and score interpretation",
+      "Transform strengths and restoring coordinates"
+    ],
+    "selected_images": [
+      "filter-query",
+      "slicer-controls"
+    ],
+    "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+    "execution_limit": "Verified three Advanced query examples with the application evaluator and active integer Slicer range with its controller. No real project, canvas filtering workflow, neighbor-group save, or animation export executed.",
+    "corrections": [
+      "Slicer navigation repeats only while holding an arrow; play/pause button enables or pauses the filter.",
+      "Slicer uses numeric intervals only when all distinct values are integers; other values use ordered positions/counts.",
+      "Advanced query changes require apply; invalid edits leave the prior query active; Simple and Advanced modes alternate rather than combine."
+    ]
+  },
+  "workflow_review": {
+    "status": "complete: workflow prose, two application-rendered captures and responsive browser QA; comparison image removed after reader review",
+    "planned_additions": [
+      "Import vectors and reconnect metadata/media",
+      "Investigate an Item and save a neighbor group",
+      "Compose and check a two-view figure"
+    ],
+    "selected_images": [
+      "item-details",
+      "vector-import"
+    ],
+    "verification": [
+      "Vector-import probe, complete preparation and matching preview executed against four CSV vectors and an empty Items adapter; all four proposed as new, three dimensions each.",
+      "Item details rendered through the real dialog and thumbnail callback using the public-domain 1915 Curtis botanical plate, with adapted metadata, virtual example original path, isolated preferences, and no original file opened.",
+      "No import commit, saved project/snapshot, neighbor-group publication, or application export workflow executed."
+    ]
+  },
+  "documentation_search": {
+    "status": "implemented and locally reviewed; publication authorized on 2026-12-04",
+    "planned_capabilities": [
+      "Pagefind full-text search across the 11 canonical guide pages",
+      "Section links and matching excerpts in an accessible responsive dialog",
+      "Local assets, lazy loading, empty and unavailable states",
+      "GitHub Actions index generation and Pages deployment workflow"
+    ],
+    "verification": [
+      "npm run build passed: documentation checks, public-file staging, and generation of an English index containing exactly the 11 canonical guide pages.",
+      "11 Playwright checks passed in headless Chrome, followed by three consecutive full passes (33 checks). Verified section results and excerpts, lazy local loading, keyboard focus and Escape, same-page scrolling, pagination, stale-query handling, empty/unavailable states, JavaScript-disabled navigation, and repository subpaths.",
+      "All 11 guide pages checked for overflow and search access at 1440, 768, 390 and 320 CSS px; desktop and narrow screenshots visually inspected.",
+      "actionlint passed for the Pages workflow; git diff --check and the navigation generator idempotence check passed.",
+      "Staged text assets and decompressed index fragments scanned for private home paths; index excludes draft notices, navigation, redirects, and enlargement pages.",
+      "An intermittent local browser-test startup initially missed the search control. Isolated concurrent loads and the final full-suite repetitions passed; failure diagnostics remain in the browser checks."
+    ],
+    "execution_limit": "All 11 local Chrome checks passed again before publication on 2026-12-04. No real mobile keyboard or assistive-technology session tested. Remote build and deployment results are recorded in GitHub Actions; local checks alone do not verify deployed search.",
+    "review_date": "2026-12-04",
+    "pagefind_version": "1.6.0",
+    "indexed_pages": 11,
+    "indexed_sections": 84
+  },
+  "panel_review": {
+    "status": "complete | source review, seven application renders, prose and local browser QA | reader review pending",
+    "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+    "planned_capabilities": [
+      "Named workspace panel inventories with purpose, actions, prerequisites and state/scope explanations",
+      "Separate Tooltip, Pins and Previews settings, including rendering density and field/connector controls",
+      "Figure plot controls and editing, animation timeline, and transform apply/cancel/reset behavior",
+      "Application-level project, settings, help and report controls"
+    ],
+    "selected_images": [
+      "media-overview",
+      "embeddings-overview",
+      "metadata-overview",
+      "discovery-overview",
+      "pins-settings",
+      "figures-overview",
+      "animation-timeline"
+    ],
+    "validation_limits": [
+      "Isolated fixtures and source inspection; no real project, embedding calculation, persistence, installation or export workflow."
+    ],
+    "publication": "Commit, push and publication authorized on 2026-12-04.",
+    "panel_inventory": [
+      {
+        "panel": "Project chooser",
+        "sections": [
+          "projects.html#controls",
+          "projects.html#open",
+          "projects.html#create",
+          "quick-start.html#example"
+        ],
+        "functions": [
+          "List/open projects",
+          "Create a project",
+          "Open folder or ZIP",
+          "Download MET example",
+          "More Options settings and diagnostics"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Project menu and main-window controls",
+        "sections": [
+          "projects.html#controls",
+          "projects.html#save",
+          "projects.html#rename-delete"
+        ],
+        "functions": [
+          "Switch/rename/delete project",
+          "Export bundle",
+          "Select workspace",
+          "Inspect operation/save state and retry failed save",
+          "Methods & Citations"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Settings | General",
+        "sections": [
+          "projects.html#settings"
+        ],
+        "functions": [
+          "Appearance",
+          "Startup choice",
+          "Restore general defaults"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Settings | Storage",
+        "sections": [
+          "projects.html#settings"
+        ],
+        "functions": [
+          "Inspect usage",
+          "Move project/model folders",
+          "Clear rebuildable cache",
+          "Delete projects or downloaded models with scope review"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Settings | Presets",
+        "sections": [
+          "projects.html#settings",
+          "discovery.html#appearance"
+        ],
+        "functions": [
+          "Select project/category",
+          "Delete selected presets subject to dependencies",
+          "Clear selection",
+          "Manage shared custom gradients"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Help, About and updates",
+        "sections": [
+          "projects.html#controls",
+          "installation.html#updates",
+          "troubleshooting.html#report"
+        ],
+        "functions": [
+          "Restart tour",
+          "View About/update controls",
+          "Collect/review diagnostic report"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Methods & Citations",
+        "sections": [
+          "projects.html#methods"
+        ],
+        "functions": [
+          "Choose saved result and scope",
+          "Inspect detailed technical record",
+          "Copy methods/caption/BibTeX",
+          "Export report"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Media Sources",
+        "sections": [
+          "assets.html#panels",
+          "assets.html#add",
+          "assets.html#link",
+          "assets.html#maintain"
+        ],
+        "functions": [
+          "Import file/folder/ZIP by media type",
+          "Inspect paths and linked/total counts",
+          "Link/relink",
+          "Create previews",
+          "Locate/rescan/rename/remove source"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Preview Assets",
+        "sections": [
+          "assets.html#panels",
+          "assets.html#previews",
+          "assets.html#manage-previews"
+        ],
+        "functions": [
+          "Follow progress",
+          "Expand settings/results/errors",
+          "Pause/resume/cancel/retry/dismiss by job state",
+          "Inspect/repeat/derive/rename/remove generated set"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Preview inspectors",
+        "sections": [
+          "assets.html#manage-previews"
+        ],
+        "functions": [
+          "Select generated clip or excerpt",
+          "Play/seek/mute supported media",
+          "Previous/next item",
+          "Inspect excerpt position"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Models",
+        "sections": [
+          "embeddings.html#panels",
+          "embeddings.html#models",
+          "embeddings.html#run"
+        ],
+        "functions": [
+          "Browse Model Zoo",
+          "Inspect model inputs and compatibility",
+          "Install/cancel/uninstall",
+          "Run a compatible model"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Vector Data | Progress and Info",
+        "sections": [
+          "embeddings.html#panels",
+          "embeddings.html#import",
+          "embeddings.html#export",
+          "embeddings.html#reduce"
+        ],
+        "functions": [
+          "Import vectors and inspect proposed Items",
+          "Expand progress and details",
+          "Pause/resume/cancel/retry as available",
+          "Rename/export/remove/reduce/repeat",
+          "Inspect methods"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Vector Data | Clusters",
+        "sections": [
+          "embeddings.html#panels",
+          "embeddings.html#clusters"
+        ],
+        "functions": [
+          "Add clustering",
+          "Inspect nested run details and counts",
+          "Configure normalization/reduction",
+          "Inspect methods and manage results"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Metadata Table | Items",
+        "sections": [
+          "metadata.html#panels",
+          "metadata.html#inspect",
+          "metadata.html#replace",
+          "metadata.html#export"
+        ],
+        "functions": [
+          "Search/sort",
+          "Edit supported values and columns",
+          "Inspect linked records",
+          "Set shared values",
+          "Assign individual media",
+          "Unlink/delete/export with scope review"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Metadata Table | source tabs",
+        "sections": [
+          "metadata.html#import",
+          "metadata.html#link",
+          "metadata.html#inspect",
+          "metadata.html#replace"
+        ],
+        "functions": [
+          "Import/sample/type fields",
+          "Link by key or explicit records",
+          "Inspect records before Items exist",
+          "Rename/export/replace/unlink/delete sources"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Groups | Clusters, Manual and Nearest Neighbors",
+        "sections": [
+          "metadata.html#panels",
+          "metadata.html#groups",
+          "metadata.html#export"
+        ],
+        "functions": [
+          "Browse source-specific saved membership",
+          "Interpret distinct/overlapping counts",
+          "Rename/remove where available",
+          "Add membership metadata",
+          "Export selected groups in chosen layout"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Projections",
+        "sections": [
+          "discovery.html#scope",
+          "discovery.html#projections"
+        ],
+        "functions": [
+          "Random and saved coordinate views",
+          "Calculate with input/method/readiness checks",
+          "Import/export coordinates",
+          "Rename/delete",
+          "Inspect progress/errors/methods"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Transform",
+        "sections": [
+          "discovery.html#transform"
+        ],
+        "functions": [
+          "Snap To Grid",
+          "No Overlap",
+          "Blend/aspect/spacing",
+          "Enable/disable/cancel",
+          "Restore original arrangement",
+          "Save/apply presets"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Filters | Simple and Advanced",
+        "sections": [
+          "discovery.html#filters"
+        ],
+        "functions": [
+          "Selection/slider/range rules",
+          "All/any",
+          "Enable/pause/remove",
+          "Compose/apply/clear Advanced queries",
+          "Included counts",
+          "Excluded opacity/tooltips",
+          "Presets"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Canvas tools",
+        "sections": [
+          "discovery.html#navigate",
+          "discovery.html#groups"
+        ],
+        "functions": [
+          "Pan/select/zoom/lasso",
+          "Temporary pan and cancel",
+          "Fit",
+          "Find internal Item ID",
+          "Background",
+          "Quick canvas export",
+          "Edit saved lasso geometry"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Layers, camera and crop",
+        "sections": [
+          "discovery.html#layers"
+        ],
+        "functions": [
+          "Enable layers/open settings",
+          "Camera fit/save/apply",
+          "Snapshot ratio",
+          "Hide crop guides"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Tooltip settings",
+        "sections": [
+          "discovery.html#tooltip-settings"
+        ],
+        "functions": [
+          "Select/order/copy metadata and group fields",
+          "Enable text/previews independently",
+          "Preview source/position/size",
+          "Text excerpt font/width",
+          "Clip looping"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Pins settings",
+        "sections": [
+          "discovery.html#pin-settings",
+          "discovery.html#inspect"
+        ],
+        "functions": [
+          "Select/order/copy fields",
+          "Font/color/label/value styling",
+          "Preview source/size/position",
+          "Box fill/opacity/border",
+          "Connector anchor/width/color",
+          "Pin scope/move/remove"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Previews settings",
+        "sections": [
+          "discovery.html#preview-layer"
+        ],
+        "functions": [
+          "Select image preview set",
+          "Set display size",
+          "Automatic/manual rendering density",
+          "Interpret absent assets versus density limits"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Slicer",
+        "sections": [
+          "discovery.html#slicer"
+        ],
+        "functions": [
+          "Choose field",
+          "Start/interval-or-count/step",
+          "Move/hold arrows",
+          "Enable/pause range",
+          "Held-arrow speed",
+          "Presets",
+          "Create animation"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Appearance | Points",
+        "sections": [
+          "discovery.html#appearance"
+        ],
+        "functions": [
+          "Single/mapped size and fill",
+          "Category/gradient/conditional colors",
+          "Palette/gradient editing and saving",
+          "Distribution scopes",
+          "Opacity",
+          "Presets"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Appearance | Borders",
+        "sections": [
+          "discovery.html#appearance"
+        ],
+        "functions": [
+          "Border width/color/opacity",
+          "Single/mapped/conditional color choices"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Appearance | Previews",
+        "sections": [
+          "discovery.html#appearance",
+          "discovery.html#preview-layer"
+        ],
+        "functions": [
+          "Image opacity",
+          "Preview background and frame styling",
+          "Distinguish styling from layer source/density"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Snapshots",
+        "sections": [
+          "discovery.html#snapshots"
+        ],
+        "functions": [
+          "Save/restore/update/rename/delete views",
+          "List thumbnail size",
+          "Component preset distinction",
+          "Supply Figures sources"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Item details and Nearest Neighbors",
+        "sections": [
+          "discovery.html#inspect",
+          "discovery.html#groups"
+        ],
+        "functions": [
+          "Inspect media/metadata",
+          "Choose source",
+          "Locate original/Metadata record",
+          "Create scoped pin",
+          "Search vector candidates by metric/Top K/radius",
+          "Save group"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Figures | Snapshots",
+        "sections": [
+          "figures.html#panels",
+          "figures.html#create",
+          "figures.html#text"
+        ],
+        "functions": [
+          "Drag into plot/timeline",
+          "Thumbnail size",
+          "Refresh/rename",
+          "Methods and citations"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Figures | tabs and canvas",
+        "sections": [
+          "figures.html#create",
+          "figures.html#edit-plots"
+        ],
+        "functions": [
+          "Create/rename/delete figure",
+          "Place/replace/clear plot",
+          "Add plot/title/subtitle/caption",
+          "Edit/remove text",
+          "Move/remove figure-local pin"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Per-plot Presets",
+        "sections": [
+          "figures.html#edit-plots"
+        ],
+        "functions": [
+          "Identify captured source",
+          "Projection/transformation/camera/appearance/filters/Slicer overrides",
+          "Restore From snapshot or None",
+          "Reapply changed preset"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Figure Settings | Layout",
+        "sections": [
+          "figures.html#layout"
+        ],
+        "functions": [
+          "Page size/mode/units/DPI",
+          "Rows/columns/spacing/margins/alignment",
+          "Plot aspect",
+          "Map/grid references",
+          "Clipping interpretation"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Figure Settings | Text",
+        "sections": [
+          "figures.html#text"
+        ],
+        "functions": [
+          "Title/subtitle/caption/panel-label visibility and style",
+          "Label order",
+          "Text editor",
+          "Generated snapshot methods"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Figure Settings | Markers",
+        "sections": [
+          "figures.html#markers-legends"
+        ],
+        "functions": [
+          "Point and pin size/opacity",
+          "Preview/text pin content",
+          "Static playable-media representation"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Figure Settings | Legend",
+        "sections": [
+          "figures.html#markers-legends"
+        ],
+        "functions": [
+          "Independent category/color-scale controls",
+          "Placement/alignment/margins",
+          "Columns/marker size",
+          "Length/thickness/ticks/labels",
+          "Compatible sharing"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Figure Settings | presets and output",
+        "sections": [
+          "figures.html#panels",
+          "figures.html#export"
+        ],
+        "functions": [
+          "Save/apply/manage page-setting presets",
+          "Apply pending changes",
+          "Export and inspect still output"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      },
+      {
+        "panel": "Animation timeline",
+        "sections": [
+          "figures.html#animation"
+        ],
+        "functions": [
+          "Snapshot/Slicer frames",
+          "Reorder/select",
+          "Play/pause/previous/next",
+          "Timing and repeat mode",
+          "Thumbnail size",
+          "Apply eligible frame edits across sequence",
+          "GIF export settings"
+        ],
+        "verification": "source-reviewed | isolated fixture where pictured | full workflow not executed"
+      }
+    ],
+    "image_questions": {
+      "media-overview": "Where are originals managed, and where can I inspect generated preview sets?",
+      "embeddings-overview": "Where do model actions and vector results live, and how do I reach Clusters/Add New?",
+      "metadata-overview": "How do Items, imported source tabs, and the three group categories fit together?",
+      "discovery-overview": "Where are all Discovery panels relative to the canvas?",
+      "pins-settings": "Which controls change pin contents, box, and connector?",
+      "figures-overview": "Which settings affect one plot and which affect the whole figure?",
+      "animation-timeline": "Where do I arrange frames, set timing, and choose repeat behavior?"
+    },
+    "image_omissions": "Tooltip and Previews settings remain in text beside the shared layer overview; routine input fields, confirmations and inspector navigation do not need duplicate screenshots.",
+    "source_ui_defects": [
+      {
+        "source": "src/DiscoveryArea/ui/pins_settings.ui",
+        "control": "spin_connector_width",
+        "observed": "At the shared 16 logical px font, the form resolves the connector-width input to 40 px and clips its decimal value.",
+        "fixture_adjustment": "Set the input minimum width to its real sizeHint (78 px) and let the popover parent resolve layout; recorded in the capture manifest. Application source unchanged.",
+        "scope": "Observed in the documentation fixture; native platform behavior not established."
+      }
+    ],
+    "verification": [
+      "New captures use tracked source from the selected revision, excluding unrelated application worktree edits.",
+      "Native Discovery overview: 72 uploaded Items, 3 completed frames, 14990 colored framebuffer pixels; native binary hash recorded.",
+      "Offscreen views use actual forms/controllers with isolated example adapters. Figures and frame thumbnails use the real Matplotlib renderer. No project or export is written.",
+      "11 existing browser checks passed. All 11 guides checked at 1440, 768, 390 and 320 CSS px; seven new figure links/enlargements checked. Desktop and narrow image review completed.",
+      "All 110 recorded source-file hashes for the seven new images match the selected commit. Public text assets and the capture manifest pass the private-path scan. One Pins sizing defect and its fixture-only adjustment are documented."
+    ]
   }
 }

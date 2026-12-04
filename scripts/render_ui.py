@@ -8,19 +8,23 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import socket
+import shutil
 import subprocess
 import sys
 import tempfile
+import tarfile
 import time
 from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-VIEWS = ('project-chooser', 'metadata-link', 'canvas-tools', 'preview-settings', 'figure-settings', 'discovery-colors', 'discovery-lasso', 'vector-reduction', 'group-export')
+VIEWS = ('project-chooser', 'metadata-link', 'canvas-tools', 'preview-settings', 'figure-settings', 'discovery-colors', 'discovery-lasso', 'vector-reduction', 'group-export', 'filter-query', 'slicer-controls', 'item-details', 'vector-import')
+VIEWS += ('media-overview', 'embeddings-overview', 'metadata-overview', 'discovery-overview', 'pins-settings', 'figures-overview', 'animation-timeline')
 
 
 def main():
@@ -29,23 +33,38 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT / 'assets/images')
     parser.add_argument('--views', nargs='+', required=True, choices=VIEWS)
     parser.add_argument('--platform', choices=('offscreen', 'native'), default='offscreen')
+    parser.add_argument('--revision', help='Render tracked source at this commit in temporary storage; reuse the native binary, recording its hash.')
     args = parser.parse_args()
     if any(v.startswith('discovery-') for v in args.views) and args.platform != 'native':
         parser.error('Discovery captures require --platform native and a working graphics session.')
     source = args.source.resolve()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    sys.path.insert(0, str(source / 'src'))
     sys.dont_write_bytecode = True
     os.environ['QT_QPA_PLATFORM'] = 'offscreen' if args.platform == 'offscreen' else ('cocoa' if sys.platform == 'darwin' else 'windows' if sys.platform == 'win32' else 'xcb')
     os.environ['QT_SCALE_FACTOR'] = '2' if args.platform == 'offscreen' else '1'
     os.environ['EIDORA_DISCOVERY_QUICK_HOST'] = 'widget'
     with tempfile.TemporaryDirectory(prefix='eidora-docs-fixtures-') as scratch:
-        render(args.views, source, output, Path(scratch))
+        scratch = Path(scratch)
+        revision = subprocess.check_output(['git', '-C', str(source), 'rev-parse', args.revision or 'HEAD'], text=True).strip()
+        if args.revision:
+            frozen = scratch / 'source'
+            frozen.mkdir()
+            archive = subprocess.check_output(['git', '-C', str(source), 'archive', revision, 'src'])
+            with tarfile.open(fileobj=io.BytesIO(archive)) as bundle:
+                bundle.extractall(frozen, filter='data')
+            native = Path('src/DiscoveryArea/canvas/native')
+            for relative in (native/'packaged/DiscoveryRenderer', native/'build/DiscoveryRenderer', Path('build/discovery_renderer/DiscoveryRenderer')):
+                if (source/relative).is_dir():
+                    shutil.copytree(source/relative, frozen/relative, dirs_exist_ok=True)
+            source = frozen
+        sys.path.insert(0, str(source / 'src'))
+        render(args.views, source, output, scratch, revision)
 
 
-def render(views, source, output, scratch):
+def render(views, source, output, scratch, revision):
     os.environ["MPLCONFIGDIR"] = str(scratch / "matplotlib")
+    os.environ["XDG_CACHE_HOME"] = str(scratch / "cache")
     from PySide6 import QtCore, QtGui, QtWidgets
     from shared.qt.theme import install_theme
     from eidora_version import __version__
@@ -88,6 +107,8 @@ def render(views, source, output, scratch):
                     values.append(value)
             if isinstance(child, (QtWidgets.QLabel, QtWidgets.QLineEdit, QtWidgets.QAbstractButton)):
                 values.append(child.text())
+            if isinstance(child, (QtWidgets.QPlainTextEdit, QtWidgets.QTextEdit)):
+                values.append(child.toPlainText())
             if isinstance(child, QtWidgets.QComboBox):
                 values.extend(child.itemText(i) for i in range(child.count()))
             if isinstance(child, QtWidgets.QAbstractItemView) and child.model():
@@ -107,7 +128,8 @@ def render(views, source, output, scratch):
     def save(widget, view, targets, dependencies, state, sizing=None):
         widget.ensurePolished()
         theme.apply_to(widget)
-        widget.layout().activate()
+        if widget.layout():
+            widget.layout().activate()
         settle()
         text = visible_text(widget)
         bounds = widget.rect()
@@ -139,6 +161,7 @@ def render(views, source, output, scratch):
             'pixel_size': [pixmap.width(), pixmap.height()], 'targets': rectangles,
             'visible_text': text, 'fixture_state': state, 'fixture_sizing': sizing or {},
             'source_hashes': {p: hashlib.sha256((source/p).read_bytes()).hexdigest() for p in paths},
+            'source_revision': revision,
             'image_sha256': hashlib.sha256((output/filename).read_bytes()).hexdigest(),
         })
 
@@ -312,6 +335,19 @@ def render(views, source, output, scratch):
         from workspace_fixtures import capture_workspace
         capture_workspace(view, settle, save)
 
+    def controls(view):
+        from exploration_controls_fixture import capture_controls
+        capture_controls(view, settle, save)
+
+    def workflow(view):
+        from workflow_fixtures import capture_workflow
+        capture_workflow(view, scratch, settle, save)
+
+    def overview(view):
+        from panel_fixtures import capture_panel
+        with patch('shared.paths.application_data_root', return_value=scratch/'application-data'):
+            capture_panel(view, scratch, settle, save)
+
     def deny_network(*_, **__):
         raise RuntimeError('Network access is disabled for documentation fixtures')
 
@@ -320,10 +356,16 @@ def render(views, source, output, scratch):
                      'discovery-colors': lambda: discovery('discovery-colors'),
                      'discovery-lasso': lambda: discovery('discovery-lasso'),
                      'vector-reduction': lambda: workspace('vector-reduction'),
-                     'group-export': lambda: workspace('group-export')}
+                     'group-export': lambda: workspace('group-export'),
+                     'filter-query': lambda: controls('filter-query'),
+                     'slicer-controls': lambda: controls('slicer-controls'),
+                     'item-details': lambda: workflow('item-details'),
+                     'vector-import': lambda: workflow('vector-import')}
+        renderers['discovery-overview'] = lambda: discovery('discovery-overview')
+        for view in ('media-overview', 'embeddings-overview', 'metadata-overview', 'pins-settings', 'figures-overview', 'animation-timeline'):
+            renderers[view] = lambda view=view: overview(view)
         for view in dict.fromkeys(views):
             renderers[view]()
-    revision = subprocess.run(['git', '-C', str(source), 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True).stdout.strip()
     prior = json.loads((output/'capture-manifest.json').read_text()) if (output/'capture-manifest.json').exists() else {}
     refreshed = {item['file'] for item in images}
     retained = [item for item in prior.get('images', []) if item['file'] not in refreshed and item['file'].removesuffix('.png') in VIEWS]
@@ -337,7 +379,7 @@ def render(views, source, output, scratch):
         'isolation': 'Read-only in-memory fixtures, isolated QSettings, no personal projects/preferences; Python socket connections blocked.',
         'capture_scope': 'Real form/controller renders, not native-platform appearance or end-to-end app validation.',
         'fixture_hashes': {f'assets/examples/{name}': hashlib.sha256((ROOT/'assets/examples'/name).read_bytes()).hexdigest()
-                           for name in ('linking-vectors.csv', 'linking-metadata.csv', 'discovery-example.csv')},
+                           for name in ('linking-vectors.csv', 'linking-metadata.csv', 'discovery-example.csv', 'curtis-botanical-plate-8620.jpg')},
         'images': retained + images,
     }
     (output/'capture-manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False)+'\n')

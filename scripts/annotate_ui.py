@@ -8,6 +8,13 @@ OUT = ROOT / 'assets/images'
 manifest = json.loads((OUT / 'capture-manifest.json').read_text())
 images = {i['file'].removesuffix('.png'): i for i in manifest['images']}
 SPECS = {
+    'media-overview': ('media-overview', 'Find the Media panels', 'assets.html#panels', [('panel_media_sources_host', 'Media Sources: register and link originals'), ('panel_thumbnails_host', 'Preview Assets: inspect generated sets and jobs')]),
+    'embeddings-overview': ('embeddings-overview', 'Find the Embeddings panels', 'embeddings.html#panels', [('panel_local_models', 'Models: install, inspect and run models'), ('tabs_run_details', 'Vector Data: expand Progress, Info and Clusters'), ('button_add_clustering', 'Add a clustering calculation to this vector set')]),
+    'metadata-overview': ('metadata-overview', 'Find the Metadata panels', 'metadata.html#panels', [('tabs_metadata', 'Switch between Items and imported source tables'), ('table_metadata', 'Inspect the selected table'), ('tabs_metadata_groups', 'Browse Clusters, Manual and Nearest Neighbors groups')]),
+    'discovery-overview': ('discovery-overview', 'Find the Discovery panels', 'discovery.html#panels', [('splitter_discovery_left', 'Left: Projections, Transform and Filters'), ('panel_canvas_center', 'Center: canvas tools, layers, camera and crop'), ('panel_slicer_host', 'Below the canvas: Slicer'), ('splitter_discovery_sidebar', 'Right: Snapshots and Appearance')]),
+    'pins-settings': ('pins-settings', 'Configure pin contents and styling', 'discovery.html#pin-settings', [('list_pin_selected_metadata_fields', 'Choose and order Info Fields'), ('panel_pin_box_controls', 'Style the pin box'), ('panel_pin_connector_controls', 'Choose the connector anchor, width and color')]),
+    'figures-overview': ('figures-overview', 'Find the Figures controls', 'figures.html#panels', [('panel_snapshots_host', 'Drag a source snapshot into a plot'), ('button_plot_settings_0_0', 'Open Presets for this plot'), ('panel_plot_presets', 'Override one plot component at a time'), ('panel_figure_settings_host', 'Set page-wide Layout, Text, Markers and Legend options')]),
+    'animation-timeline': ('animation-timeline', 'Arrange and time animation frames', 'figures.html#animation', [('list_animation_sequence', 'Drag frames to change their order; select a frame to inspect it'), ('spin_speed_ms', 'Set the time between frames'), ('combo_repeat_style', 'Choose looping, ping pong or a single pass')]),
     'project-chooser': ('project-chooser', 'Choose a project', 'projects.html#open', [('button_new_project', 'Start a new project'), ('list_projects', 'Select a listed project'), ('button_open_project', 'Open the selection')]),
     'metadata-link': ('metadata-link', 'Link metadata to existing Items', 'metadata.html#link', [('combo_source_column', 'Source identifier'), ('combo_target_column', 'Items identifier'), ('label_match_coverage', 'Review matched and unmatched records'), ('button_link', 'Create the link')]),
     'preview-settings': ('preview-settings', 'Create video previews', 'assets.html#previews', [('combo_preview_kind', 'Preview type'), ('edit_thumbnail_variant_name', 'Output name'), ('tree_parameters', 'Duration and position')]),
@@ -16,6 +23,10 @@ SPECS = {
     'figure-settings': ('figure-settings', 'Set the figure layout', 'figures.html#layout', [('panel_page_buttons', 'Settings pages'), ('tree_figure_parameters', 'Figure and subplot dimensions')]),
     'vector-reduction': ('vector-reduction', 'Reduce vector dimensions', 'embeddings.html#reduce', [('combo_reduction_method', 'Choose the reduction method'), ('spin_reduction_dimensions', 'Set the output dimensions'), ('label_reduction_storage', 'Compare vector-size estimates')]),
     'group-export': ('group-export', 'Export overlapping groups', 'metadata.html#export', [('tabs_export_groups', 'Select groups to include'), ('combo_export_memberships', 'Choose the membership representation'), ('table_export_group_preview', 'Check identifiers and overlapping memberships')]),
+    'filter-query': ('filter-query', 'Build an Advanced filter', 'discovery.html#filters', [('combo_query_field', 'Insert a field using its stable identifier'), ('edit_advanced_query', 'Apply the query and check the matching count'), ('spin_filtered_point_opacity_2', 'Keep excluded points faintly visible, or hide them at zero')]),
+    'slicer-controls': ('slicer-controls', 'Set the Slicer range and step', 'discovery.html#slicer', [('panel_slicer_start', 'Starting value: 1900'), ('panel_slicer_spread', 'Interval width: 20, including both endpoints'), ('panel_slicer_steps', 'Advance per step: 10')]),
+    'vector-import': ('vector-import', 'Check vector identities before importing', 'embeddings.html#import', [('combo_vector_source', 'Select the numeric vector columns'), ('combo_identifier_source', 'Keep the catalogue identifier'), ('table_import_embedding_preview', 'Review the proposed Items')]),
+    'item-details': ('item-details', 'Inspect an Item and keep a pin', 'discovery.html#inspect', [('label_metadata_thumbnail', 'Inspect the linked example media'), ('tree_metadata_excerpt', 'Check the Item identity and metadata'), ('button_pin_menu', 'Keep an annotation using the pin control')]),
 }
 for n, mode in enumerate(('pan', 'selection', 'zoom', 'lasso'), 1):
     SPECS['canvas-' + mode] = ('canvas-tools', ('Pan', 'Item selection', 'Zoom', 'Lasso selection')[n-1], 'discovery.html#navigate', [('button_' + mode + '_tool', str(n))])
@@ -25,10 +36,14 @@ for name, (base, title, back, targets) in SPECS.items():
     w, h = info['logical_size']
     toolbar = base == 'canvas-tools'
     canvas_w = w + 26 if toolbar else w
-    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {canvas_w} {h}" width="{canvas_w}" height="{h}">']
+    top_pad = 28 if base in {'slicer-controls', 'animation-timeline'} else 0
+    bottom_pad = 28 if base == 'animation-timeline' else 0
+    canvas_h = h + top_pad + bottom_pad
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {canvas_w} {canvas_h}" width="{canvas_w}" height="{canvas_h}">']
     for number, (target, label) in enumerate(targets, 1):
         x,y,rw,rh = info['targets'][target]
-        if name not in {'discovery-colors', 'group-export'} and target != 'label_reduction_storage':
+        y += top_pad
+        if not name.endswith('-overview') and name not in {'discovery-colors', 'group-export', 'item-details', 'pins-settings', 'animation-timeline'} and target != 'label_reduction_storage':
             svg.append(f'<rect x="{x+1}" y="{y+1}" width="{rw-2}" height="{rh-2}" rx="3" fill="none" stroke="#28605a" stroke-width="2"/>')
         if toolbar:
             cx,cy,r,num = w+14,y+rh/2,10,label
@@ -39,17 +54,46 @@ for name, (base, title, back, targets) in SPECS.items():
             # Above these controls, labels occupy the left edge. Anchor badges
             # over the clear right edge so they never cover the label text.
             if target in {'combo_reduction_method', 'label_reduction_storage',
-                          'combo_export_memberships', 'table_export_group_preview'}:
+                          'combo_export_memberships', 'table_export_group_preview',
+                          'combo_query_field', 'edit_advanced_query', 'spin_filtered_point_opacity_2'}:
                 cx = x+rw-12
+            if target == 'spin_filtered_point_opacity_2':
+                cx,cy = x-40,y+rh/2
+            if name == 'vector-import':
+                cx,cy = (x+rw+14,y+rh/2) if target.startswith('combo_') else (x+rw-12,y-6)
+            if name == 'item-details':
+                if target == 'label_metadata_thumbnail': cx,cy = x+14,y+14
+                elif target == 'tree_metadata_excerpt': cx,cy = x+rw-12,y-6
+                else: cx,cy = x-14,y+rh/2
+            if name.endswith('-overview'):
+                cx,cy = x+rw-15,y+rh-15
+                if target == 'panel_slicer_host': cx,cy=x+10,y-2
+                if target == 'tabs_metadata': cx,cy=x+rw-15,y+16
+                if target == 'table_metadata': cx,cy=x+16,y+rh-16
+                if target == 'button_add_clustering': cx,cy=x-15,y+rh/2
+                if target == 'button_plot_settings_0_0': cx,cy=x-15,y+rh/2
+                if target == 'panel_plot_presets': cx,cy=x+rw-14,y+14
+                if target in {'panel_snapshots_host', 'panel_figure_settings_host', 'splitter_discovery_left', 'splitter_discovery_sidebar'}:
+                    cx,cy=x+rw-70,y+20
+            if name == 'pins-settings': cx,cy=x+rw-10,y-10
+            if target == 'panel_pin_connector_controls': cx,cy=x-10,y+rh/2
+            if top_pad:
+                cx,cy = x+rw/2,13
+                if bottom_pad and target != 'list_animation_sequence':
+                    cy = h+top_pad+15
+                    svg.append(f'<path d="M {cx} {y+rh} V {cy-11}" stroke="#28605a" stroke-width="2"/>')
+                else:
+                    svg.append(f'<path d="M {cx} {cy+11} V {y}" stroke="#28605a" stroke-width="2"/>')
         svg.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#28605a" stroke="white" stroke-width="2"/><text x="{cx}" y="{cy}" dy=".35em" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="12" font-weight="700">{num}</text>')
     svg.append('</svg>')
     (OUT / f'{name}-annotations.svg').write_text('\n'.join(svg)+'\n')
     # The raw PNG and annotation SVG remain separate and share a coordinate system.
     notes = f'<p>The outline identifies {html.escape(title)}. Pan remains selected in this shared toolbar image.</p>' if toolbar else '<ol>' + ''.join('<li>'+html.escape(t[1])+'</li>' for t in targets) + '</ol>'
     width = canvas_w * 2
+    base_offset = f';position:absolute;top:{top_pad*2}px' if top_pad else ''
     page = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — EIDORA</title>
-<style>body{{margin:24px;font:16px/1.6 system-ui,sans-serif;color:#293d36;background:#fff}}a{{color:#28605a}}h1{{font-size:24px}}.scroll{{max-width:100%;overflow:auto}}.image{{position:relative;width:{width}px;height:{h*2}px}}img{{display:block}}.base{{width:{w*2}px;height:{h*2}px}}.overlay{{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}}</style></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | EIDORA</title>
+<style>body{{margin:24px;font:16px/1.6 system-ui,sans-serif;color:#293d36;background:#fff}}a{{color:#28605a}}h1{{font-size:24px}}.scroll{{max-width:100%;overflow:auto}}.image{{position:relative;width:{width}px;height:{canvas_h*2}px}}img{{display:block}}.base{{width:{w*2}px;height:{h*2}px{base_offset}}}.overlay{{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}}</style></head>
 <body><a href="../../{back}">← Back to the guide</a><h1>{title}</h1>{notes}<p>Full-resolution view. Scroll horizontally on small screens; browser zoom is available. <a href="{base}.png">Open the original image</a>.</p><div class="scroll"><div class="image"><img class="base" src="{base}.png" alt="{html.escape(title)} using example data"><img class="overlay" src="{name}-annotations.svg" alt="" aria-hidden="true"></div></div></body></html>'''
     (OUT / f'{name}-view.html').write_text(page+'\n')
 print(f'Generated {len(SPECS)} overlays and annotated enlargement pages.')

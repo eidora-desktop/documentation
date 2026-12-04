@@ -1,0 +1,13 @@
+{
+  "name": "eidora-documentation",
+  "private": true,
+  "scripts": {
+    "build": "python3 scripts/check_docs.py && python3 scripts/build_site.py && pagefind --site _site --keep-index-url",
+    "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory _site",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "pagefind": "1.6.0"
+  }
+}

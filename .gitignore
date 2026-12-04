@@ -3,3 +3,9 @@
 /prototypes/
 __pycache__/
 *.pyc
+
+# Generated search/site assets and local browser checks.
+/node_modules/
+/_site/
+/test-results/
+/playwright-report/

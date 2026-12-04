@@ -14,6 +14,7 @@ class Page(HTMLParser):
         super().__init__()
         self.ids, self.refs, self.images, self.current, self.sections = [], [], [], [], []
         self.h1 = 0
+        self.search_bodies, self.search_triggers, self.search_sections = 0, 0, []
         self.feed(path.read_text())
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -23,6 +24,9 @@ class Page(HTMLParser):
         if tag == 'img': self.images.append(a)
         if tag == 'h1': self.h1 += 1
         if tag == 'section': self.sections.append(a.get('id'))
+        if 'data-pagefind-body' in a: self.search_bodies += 1
+        if 'search-trigger' in a.get('class', '').split(): self.search_triggers += 1
+        if tag == 'section' and a.get('data-pagefind-title'): self.search_sections.append(a.get('id'))
         if a.get('aria-current') == 'page': self.current.append(a.get('href'))
 
 paths = [*ROOT.glob('*.html'), *ROOT.glob('assets/images/*-view.html')]
@@ -33,8 +37,13 @@ for path, page in pages.items():
     if len(page.ids) != len(set(page.ids)): errors.append(f'Duplicate ID: {path.name}')
     if path in guides:
         if page.h1 != 1 or page.current != [path.name]: errors.append(f'Navigation/heading: {path.name}')
+        if page.search_bodies != 1 or page.search_triggers != 1 or 'search.js' not in page.refs:
+            errors.append(f'Missing search integration: {path.name}')
+        if page.search_sections != page.sections: errors.append(f'Missing search section titles: {path.name}')
         for anchor in page.sections:
             if page.refs.count('#'+anchor) < 2: errors.append(f'Section contents: {path.name}#{anchor}')
+    elif page.search_bodies:
+        errors.append(f'Non-guide page included in search: {path.name}')
     if re.search(r'/Users/|\\Users\\|screenshot-placeholder|\bTODO\b|\bTBD\b', path.read_text()):
         errors.append(f'Private path or unfinished content: {path.name}')
     for ref in page.refs:
