@@ -1444,5 +1444,45 @@
     "release_link": "https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.1",
     "release_link_check": "GitHub's public release API confirmed v0.3.1 on 2026-12-07; published 2026-12-07T14:02:14Z.",
     "verification_limits": "The v0.3.1 link was verified, but the guide's application behavior remains source-reviewed against the earlier recorded revision. Native installation and end-to-end workflows remain unexecuted."
+  },
+  "reader_revision_2026_12_08": {
+    "base_documentation_commit": "c1473504a47223dd7a92485c8252322000320fce",
+    "previous_editorial_base": "c0585a35112835917e821098092760c19aa7ece7",
+    "date": "2026-12-08",
+    "display_version": "0.3",
+    "linked_release": "0.3.1",
+    "review_status": "Reader-oriented editorial revision. Neelesh reviewed and approved the previous preview before the upstream changes were incorporated. Reconciliation preserves the new guide-in-preparation notice; full browser and native workflow verification remain pending.",
+    "changes": [
+      "Targeted improvements across all 11 guides: research-oriented examples, portable Linux terminal instructions, model selection/preparation, metadata linking, interpretation, exports and troubleshooting.",
+      "Previous/Next guide navigation follows existing sidebar order; small responsive footer style and a Playwright regression test.",
+      "Six proposed screenshot views with 20 numbered control explanations in existing style; contributor-only SCREENSHOT_REQUESTS.md records placements and capture requirements. No new screenshots or changes to original figure placements.",
+      "Preserved upstream branding, favicon assets, guide version 0.3, guide-in-preparation notice, verified v0.3.1 release link and coverage record. Linux example filenames refer to 0.3.1."
+    ],
+    "verification_limits": [
+      "No new Desktop source checkout inspected in this editorial pass. Verify the actual 0.3.1 UI labels, exact installer names, native installation and end-to-end workflows; the release link verification is recorded by the upstream author, not independently repeated here.",
+      "The earlier Linux AppImage launch method is the basis of the commands. DEB and native Windows/macOS procedures still require release verification.",
+      "Run the MET example, the four-vector/five-metadata-record example with a suitable projection, and a complete model-to-figure workflow in the distributed application.",
+      "Full Pagefind build and Playwright browser checks must be run on the workstation. No new numerical or hardware certification is claimed."
+    ],
+    "static_validation": {
+      "documentation_checker": {
+        "guides": 11,
+        "sections": 84,
+        "enlargement_pages": 23,
+        "local_references": 632,
+        "source_captures": 20,
+        "status": "passed"
+      },
+      "assets_byte_identical_to_upstream": 77,
+      "original_figures": 19,
+      "original_numbered_keys": 19,
+      "new_numbered_keys": 6,
+      "new_marker_explanations": 20,
+      "footer_links": 20,
+      "original_branding_notice_and_navigation": "unchanged on all guides",
+      "static_staging": "passed",
+      "navigation_test_syntax": "passed",
+      "http_file_readback": "100/100 passed"
+    }
   }
 }

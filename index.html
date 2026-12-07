@@ -54,6 +54,7 @@
 <section id="start" data-pagefind-title="Start with an example">
 <h2>Start with an example</h2>
 <p>EIDORA is a desktop application for exploring multimodal collections of images, video, audio, and text. It can calculate embeddings, let you explore items interactively in Discovery, and help you compare patterns with information about your collection.</p>
+<p>For example, use a collection of historical photographs to explore visual similarities, then compare the results with their dates or places of origin. An <strong>embedding</strong> represents features of an image, recording, or text as a vector. A <strong>projection</strong> places vectors on a two-dimensional map. Inspect the original material before interpreting a pattern.</p>
 <p>If this is your first visit, <a href="installation.html">install EIDORA</a>, then follow the <a href="quick-start.html">Quickstart</a>. The prepared MET example includes everything you need to explore a collection.</p>
 </section>
 <section id="items" data-pagefind-title="When does something become an Item?">
@@ -63,7 +64,7 @@
 </section>
 <section id="your-data" data-pagefind-title="Bring your own collection">
 <h2>Bring your own collection</h2>
-<p>A <strong>project</strong> keeps the collection’s data and saved work together. Within it, <strong>items</strong> are the records you explore. An item is created when it receives a vector representation through a successful embedding run or vector import. Media and descriptive metadata can then be associated with that item.</p>
+<p>A <strong>project</strong> keeps the collection’s data and saved work together. Decide what you want each Item to represent before importing data: for example, one photograph, one document or one video file. If you want separate observations for different excerpts of a recording, prepare those excerpts as separate files. Use the same identifiers when you add descriptive records about those observations.</p>
 <ol><li><a href="projects.html#create">Create a project</a>.</li><li><a href="assets.html#add">Add media</a>, then <a href="embeddings.html#run">run a compatible model</a>. If you already have embeddings, <a href="embeddings.html#import">import those vectors</a> instead. These workflows create or match the Items used by the rest of the app.</li><li><a href="metadata.html#import">Import metadata</a> and link it to Items using a shared identifier. Link additional media sources when needed.</li><li><a href="discovery.html#projections">Create a projection</a>, explore it, and save useful views as snapshots.</li><li><a href="figures.html#create">Arrange snapshots into figures</a> or animations and export them.</li></ol>
 <p>You can import media and metadata in either order. Adding media files or importing a metadata table alone does not populate <strong>Items</strong>; create or import embeddings before linking those sources to Items.</p>
 </section>
@@ -73,10 +74,13 @@
 </section>
 <section id="about-guide" data-pagefind-title="About this guide">
 <h2>About this guide</h2>
-<p>This guide covers EIDORA 0.3. Instructions use the labels shown in the app. Mac, Windows, and Linux share the same workspace instructions; installation and any platform-specific choices are explained where they differ.</p>
+<p>This guide covers EIDORA 0.3. Some illustrations were captured with earlier versions, so individual controls may differ. Mac, Windows, and Linux share the same workspace instructions; installation and any platform-specific choices are explained where they differ.</p>
 <p>The illustrated examples use demonstration collections and example paths. Your available fields, previews, and saved results depend on the data in your project.</p>
 </section>
 
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="installation.html" rel="next"><span>Next</span>Installation</a>
+</nav>
 <footer class="footer">EIDORA | The Embedding Space Explorer</footer>
 </main>
 <aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#start">Start with an example</a>

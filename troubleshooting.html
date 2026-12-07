@@ -58,7 +58,9 @@
 <section id="installation" data-pagefind-title="EIDORA will not install or open">
 <h2>EIDORA will not install or open</h2>
 <p>Check that your installer matches the operating system and processor listed on the <a href="installation.html">Installation page</a>. On Mac, Apple Silicon and Intel use different downloads. On Linux, an AppImage needs execution permission; the DEB requires a compatible system. Windows installations come from the Microsoft Store.</p>
+<p>For an AppImage that does not start from the file manager, try the <a href="installation.html#linux">terminal launch instructions</a>. Keep the terminal output if startup fails. Do not remove your project folders or disable system security to diagnose an installation problem.</p>
 <p>If a download was interrupted, download the official installer again. Keep the exact error message, operating-system version, and installer name for a report. A launch failure and a project-opening failure have different causes, so note whether the project chooser appeared.</p>
+<p>If the terminal reports that the file cannot be found, check the directory and filename using <code>pwd</code> and <code>ls</code>. Use the actual download location rather than assuming it is Downloads.</p>
 </section>
 <section id="project" data-pagefind-title="A project is missing or will not open">
 <h2>A project is missing or will not open</h2>
@@ -85,8 +87,8 @@
 </section>
 <section id="jobs" data-pagefind-title="A model, preview, or calculation fails">
 <h2>A model, preview, or calculation fails</h2>
-<p>Expand the failed job’s details before retrying. Check that its source still exists, the selected model supports that media type, and the destination has free space. For multimodal inputs, verify that each Item has the required unambiguous associations.</p>
-<p>For memory errors, reduce batch size where the model exposes it, use a smaller input selection, or choose less demanding parameters. Projection and reduction estimates help plan memory use but do not guarantee success. CPU and accelerator options depend on the model and hardware.</p>
+<p>If the failure occurs while installing a model, check the network connection and free space in the downloaded-models folder under Settings. If the model is marked <strong>Requires repackaging</strong>, see <a href="embeddings.html#models">Install a model</a>. For an embedding or preview run, expand the failed job’s details before retrying. Check that its source still exists, the selected model supports that media type, and the destination has free space. For multimodal inputs, verify that each Item has the required unambiguous associations.</p>
+<p>For memory errors, reduce batch size where the model exposes it, use a smaller input selection, or choose less demanding parameters. Projection and reduction estimates help plan memory use but do not guarantee success. CPU and accelerator options depend on the model and hardware. If a compatible model fails on an accelerator, try a small selection with CPU and the same preparation settings to distinguish device-specific problems from input or model problems. Report the chosen device and the actual execution details; a successful CPU run does not establish that the accelerator works.</p>
 <p>When importing vectors, check consistent dimensions, finite numbers, identifier uniqueness, and identifier count. Import validation checks the whole dataset, so an error may refer to a row beyond the preview. Fix the input or settings, then use the available retry or new-run action.</p>
 </section>
 <section id="canvas" data-pagefind-title="The map is blank or looks unexpected">
@@ -113,6 +115,9 @@
 <p>Use the support or repository links on the <a href="https://www.eidora.org/">EIDORA website</a> to find the appropriate reporting destination.</p>
 </section>
 
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="glossary.html" rel="prev"><span>Previous</span>Glossary</a>
+</nav>
 <footer class="footer">EIDORA | The Embedding Space Explorer</footer>
 </main>
 <aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#installation">EIDORA will not install or open</a>

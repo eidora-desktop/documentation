@@ -61,9 +61,11 @@
 <section id="add" data-pagefind-title="Add a media source">
 <h2>Add a media source</h2>
 <p>A <strong>media source</strong> registers a file or collection of files. It is separate from the Items you explore and from generated Preview Assets.</p>
+<p>Before importing a large collection, organize a small sample with stable filenames. For example, keep your photographs in an <code>images</code> folder and a separate <code>catalogue.csv</code> containing their identifiers and relative paths. Register the images in Media and import the catalogue in Metadata. You can link descriptive records once the corresponding Items exist.</p>
 <ol><li>Open <strong>Media</strong>.</li><li>In <strong>Media Sources</strong>, use <strong>Import File...</strong> for a file or ZIP archive, or <strong>Import Folder...</strong> for a directory.</li><li>If prompted, choose the media type to register: image, video, audio, or text.</li><li>Wait for indexing to finish, then check the source’s asset count and status.</li></ol>
 <p>For a mixed collection, register the location again for another media type. Adding or rescanning a source indexes its assets; it does not by itself create Items or metadata records. To begin with raw media, next <a href="embeddings.html#run">run a compatible model</a>. A single-modality run can use an unlinked source and create the Items and associations when it succeeds.</p>
 <p>Text media treats each file as a document. A CSV or JSONL file added here is one text document, not a table of records; use <strong>Metadata</strong> when you want to import its rows and columns. Text sources support UTF-8 and BOM-marked UTF-16/UTF-32, with a limit of two million characters per document. This workflow does not extract text from PDF or Word files.</p>
+<p>Convert PDF or Word documents to supported text files first if you intend to calculate text embeddings. For a video, the original recording, the generated preview clip and the portion sampled by the embedding model are separate things. Check the model’s input limits before assuming the vector represents the full recording.</p>
 <p>Keep source locations stable while jobs are running. EIDORA registers originals separately from its generated previews and vector data. The source row’s linked/total count helps distinguish “files are indexed” from “files are connected to Items.”</p>
 <p>Hover over the linked-item indicator to see which Items fields supply the associations. A shortened source path has a tooltip showing the full path. Once a source has links, its main action changes to <strong>Create Previews…</strong>; matching remains available through <strong>Relink…</strong>.</p>
 </section>
@@ -78,7 +80,7 @@
 <h2>Attach media to imported vectors</h2>
 <p>Use this sequence when a vector import has created Items but the map has no images, clips, or excerpts to show.</p>
 <ol><li>In Metadata → Items, find the field that identifies the original media, such as <code>image_path</code>. Confirm that it was retained during vector import, or link a metadata source containing it.</li><li>In Media, add the folder containing those originals.</li><li>Use <strong>Link…</strong> to match the source’s relative path to that Items field. For a folder rooted at <code>/example/media</code>, match <code>plants/fern.jpg</code>, not the absolute path.</li><li>Review the matched and unmatched counts and apply the links.</li><li>Click <strong>Create Previews…</strong>. After generation finishes, select the new set in Discovery’s Tooltip, Pins, or Previews settings.</li></ol>
-<p>You do not need to rerun embeddings just to attach originals or generate previews. Unmatched media stay registered in Media but do not become additional Items unless they receive vectors.</p>
+<p>For example, if you imported vectors identified by catalogue numbers, first link a descriptive table that connects each catalogue number to a real relative file path. A catalogue number alone is not necessarily a filename. You do not need to rerun embeddings just to attach originals or generate previews. Unmatched media stay registered in Media but do not become additional Items unless they receive vectors.</p>
 </section>
 <section id="previews" data-pagefind-title="Create preview assets">
 <h2>Create preview assets</h2>
@@ -107,6 +109,10 @@
 <p>If previews do not appear in Discovery, check both the source’s item links and which Preview Assets set is selected in the relevant tooltip or pin settings.</p>
 </section>
 
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="projects.html" rel="prev"><span>Previous</span>Projects</a>
+<a href="embeddings.html" rel="next"><span>Next</span>Embeddings</a>
+</nav>
 <footer class="footer">EIDORA | The Embedding Space Explorer</footer>
 </main>
 <aside class="toc"><nav aria-label="On this page"><p>On this page</p>
