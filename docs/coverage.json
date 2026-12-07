@@ -1435,5 +1435,13 @@
     "date": "2026-12-04",
     "change": "Removed Content draft for review notices from all 11 published guide pages; retained EIDORA version metadata.",
     "verification_limits": "Publication does not change the recorded source-review and workflow-testing limits."
+  },
+  "guide_review_notice": {
+    "date": "2026-12-07",
+    "display_version": "0.3",
+    "notice": "Guide in preparation | This documentation is still being reviewed. Some instructions may be incomplete or inaccurate.",
+    "placement": "Below version metadata on all 11 guide pages; excluded from Pagefind indexing.",
+    "release_link": "https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.1",
+    "verification_limits": "The release-link target was requested by the user; its current availability was not independently confirmed. Earlier source-review and workflow-testing limits remain unchanged."
   }
 }
