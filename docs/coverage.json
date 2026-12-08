@@ -1865,5 +1865,72 @@
       "All 12 Playwright tests passed with installed Chrome, including desktop and narrow navigation and search.",
       "Private-path scan and git diff whitespace check passed."
     ]
+  },
+  "filter_apply_pause_review_2026_12_08": {
+    "status": "complete | refreshed Filter panel, apply/pause marker and query-entry explanation",
+    "source_revision": "1514145c753735f5c34c66a09ba6e46f2570ccc8",
+    "application_version": "0.3.1",
+    "version_note": "Apply/pause is documented for EIDORA 0.3.2 as requested. The pinned implementation revision still declares runtime version 0.3.1; this is not a capture of a published 0.3.2 release.",
+    "placements": [
+      "discovery.html#filters",
+      "assets/images/filter-query-view.html"
+    ],
+    "image_question": "Where do I type or insert query elements, and which button activates or pauses filtering?",
+    "source_checks": [
+      "src/DiscoveryArea/controllers/filters_panel_controller.py | Apply validates and activates the editor query; pause deactivates it while retaining the expression. Editing an active query requires pause then apply.",
+      "src/DiscoveryArea/controllers/filters_panel_controller.py | Field and operator insertion uses the editor cursor. Text-value insertion is enabled after a comparison operator or within quotes; within quotes it replaces the existing value. Numeric values are typed directly.",
+      "src/DiscoveryArea/ui/filters_panel.ui | Checkable apply/pause button and actual panel geometry at pinned revision 1514145."
+    ],
+    "fixture_checks": [
+      "Real controller button clicked to activate, pause without clearing the expression, and reactivate. Actual evaluator selects 2 of 4 synthetic Items.",
+      "Real Discovery parent layout; panel captured offscreen at 476 × 306 logical pixels and 952 × 612 output pixels, Fusion/light/Arial 16 logical px. No widget geometry overrides.",
+      "Four separate geometry-based markers; apply/pause is marker 3, with a leader below the adjacent tooltip button. Enlargement preserves all four markers."
+    ],
+    "workflow_execution": "Isolated UI fixture and query evaluator only; no real project, database, canvas filtering workflow, or published 0.3.2 binary executed.",
+    "validation": [
+      "Documentation checker and site/Pagefind build passed: 11 guides, 84 sections, 673 local references, 26 source captures and 29 enlargement pages.",
+      "Nine application source hashes match pinned revision 1514145. Python parsing, private-path scans and git diff --check passed.",
+      "Isolated Chrome checks passed at 1440, 390 and 320 CSS px: no page overflow, four matching keys, aligned overlays, decoded images, keyboard enlargement and original-image link.",
+      "Displayed-size screenshot, narrow section and full-resolution enlargement visually inspected; all four markers remain visible and apply/pause marker leaves button labels and the adjacent tooltip button unobscured.",
+      "Changes remain local; browser QA captures are outside the publishable site. No end-to-end application workflow or application test suite run."
+    ]
+  },
+  "simple_filters_review_2026_12_08": {
+    "status": "complete | Simple screenshot and brief numbered explanation, width matched to Advanced",
+    "source_revision": "1514145c753735f5c34c66a09ba6e46f2570ccc8",
+    "application_version": "0.3.1",
+    "placements": [
+      "discovery.html#filters",
+      "assets/images/filter-simple-view.html"
+    ],
+    "image_question": "Where do I add and enable Simple rules, and choose how to combine them?",
+    "source_checks": [
+      "src/DiscoveryArea/controllers/filters_panel_controller.py | Add-rule menu, per-rule activation and match all/any behavior.",
+      "src/DiscoveryArea/ui/filters_panel.ui and filter_rule_selection.ui/filter_rule_range.ui | Actual parent layout and labels.",
+      "src/DiscoveryArea/filters.py | Inclusive range and all/any matching evaluated with the active controller rules."
+    ],
+    "fixture_checks": [
+      "Two active rules select Leaf Items from 1900 through 1940; match all includes 2/4 synthetic Items, match any includes all four. Rule button toggled to verify active rule counts.",
+      "Real panel at 476 × 306 logical px and 952 × 612 output px; same display width and image dimensions as Advanced. No widget geometry overrides.",
+      "Three separate geometry-based markers for add filter, rule activation and matching, retained in enlargement."
+    ],
+    "workflow_execution": "Isolated UI/controller and evaluator only; no real project, database or end-to-end canvas filtering workflow.",
+    "validation": [
+      "Documentation and site/Pagefind build passed: 11 guides, 84 sections, 680 local references, 27 captures and 30 enlargement pages.",
+      "Isolated Chrome at 1440, 390 and 320 CSS px confirmed identical Simple/Advanced image widths, aligned overlays, three numbered keys, no page overflow and working keyboard enlargement/original-image link.",
+      "Displayed-size screenshot, narrow layout and enlargement visually inspected. Adjusted rule marker to leave the Simple tab label and pause icons unobscured.",
+      "Pinned application source hashes, Python parsing, private-path scans and git diff --check passed. Changes remain local; QA images are outside the publishable site."
+    ]
+  },
+  "filter_publication_2026_12_08": {
+    "authorization": "User requested publication after reviewing Advanced and Simple filter updates.",
+    "change": "Publish Advanced apply/pause instructions and 0.3.2 note, query-entry guidance, refreshed Advanced screenshot, and matching-width Simple screenshot with three numbered explanations.",
+    "validation": [
+      "Documentation/site build and Pagefind indexing passed.",
+      "All 12 Playwright navigation and search tests passed with installed Chrome.",
+      "Desktop and narrow screenshot checks, source hashes, private-path scans and git diff --check passed."
+    ],
+    "verification_limits": "Source and isolated fixture checks retain the limits recorded in the filter review entries; no end-to-end application workflow executed.",
+    "deployment": "Push to main triggers the Build and deploy documentation workflow; deployment outcome is recorded in GitHub Actions."
   }
 }

@@ -30,6 +30,7 @@ VIEWS += (MET_VIEW,)
 VIEWS += ('model-execution',)
 VIEWS += ('new-projection',)
 VIEWS += ('model-zoo',)
+VIEWS += ('filter-simple',)
 
 
 def main():
@@ -425,6 +426,7 @@ def render(views, source, output, scratch, revision, met_archive=None):
                      'vector-reduction': lambda: workspace('vector-reduction'),
                      'group-export': lambda: workspace('group-export'),
                      'filter-query': lambda: controls('filter-query'),
+                     'filter-simple': lambda: controls('filter-simple'),
                      'slicer-controls': lambda: controls('slicer-controls'),
                      'item-details': lambda: workflow('item-details'),
                      'vector-import': lambda: workflow('vector-import')}

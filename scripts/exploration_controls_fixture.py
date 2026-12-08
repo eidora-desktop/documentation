@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 def capture_controls(view, settle, save):
     import numpy as np
-    from PySide6 import QtWidgets
+    from PySide6 import QtCore, QtWidgets
     from shared.qt.ui_loader import load_ui
     from shared.qt.widgets import add_widget_to_container
     from DiscoveryArea.controllers.filters_panel_controller import FiltersPanelController
@@ -52,10 +52,51 @@ def capture_controls(view, settle, save):
             targets = ['panel_slicer_start', 'panel_slicer_spread', 'panel_slicer_steps']
             dependencies = ['src/DiscoveryArea/ui/slicer_panel.ui', 'src/DiscoveryArea/controllers/slicer_panel_controller.py', 'src/DiscoveryArea/slicing.py']
             state = 'Four synthetic Items with years 1890, 1905, 1920, 1940. Active inclusive range 1900–1920 contains 1905 and 1920; navigation step 10. Controller active_selection verified. No project opened.'
+        elif view == 'filter-simple':
+            controller.apply_filter_state_payload({'mode':'simple', 'matching':'all',
+                'filtered_opacity':.15, 'rules':[
+                    {'kind':'selection', 'column':'object_type', 'operator':'is', 'value':'Leaf', 'active':True},
+                    {'kind':'range', 'column':'year', 'lower':1900, 'upper':1940, 'active':True}]})
+            settle(lambda: controller._metadata_options._active is None and len(controller.active_filters()) == 2)
+            rows = list(controller._iter_rule_widgets())
+            button = rows[0].findChild(QtWidgets.QPushButton, 'button_apply_element')
+            button.click()
+            assert len(controller.active_filters()) == 1
+            button.click()
+            assert len(controller.active_filters()) == 2
+            from DiscoveryArea.filters import build_mask, FilterMatching
+            data = {k:np.array(v) for k,v in values.items()}
+            numeric = {'year':np.array([1890.,1905.,1920.,1940.])}
+            mask = build_mask(controller.active_filters(), data, numeric, np.arange(4), controller.filter_matching())
+            assert mask.tolist() == [False,False,True,True]
+            # The evaluator returns None when no Items are excluded.
+            assert build_mask(controller.active_filters(), data, numeric, np.arange(4), FilterMatching.ANY) is None
+            controller.set_filtered_item_counts(int(mask.sum()), len(mask))
+            settle()
+            def geometry(widget):
+                return QtCore.QRect(widget.mapTo(controller.widget, QtCore.QPoint()), widget.size())
+            targets = {name:geometry(controller.widget.findChild(QtWidgets.QWidget, name))
+                       for name in ['button_add_filter_rule', 'combo_matching']}
+            targets['selection_rule'] = geometry(rows[0])
+            targets['rule_apply_button'] = geometry(button)
+            dependencies = ['src/DiscoveryArea/ui/filters_panel.ui',
+                'src/DiscoveryArea/ui/filter_rule_selection.ui', 'src/DiscoveryArea/ui/filter_rule_range.ui',
+                'src/DiscoveryArea/controllers/filters_panel_controller.py', 'src/DiscoveryArea/filters.py']
+            state = 'Two active Simple rules: Object type is Leaf and Year 1900–1940 inclusive, match all. Two of four synthetic Items match. Actual rule button paused and reenabled the selection rule; active rule count verified. Excluded opacity 15%. No canvas, project or database used.'
         else:
             expression = '[object_type] == "Leaf" AND [year] >= 1900'
             controller.apply_filter_state_payload({'mode':'advanced', 'advanced_query':expression,
-                                                  'advanced_query_active':True, 'filtered_opacity':.15})
+                                                  'advanced_query_active':False, 'filtered_opacity':.15})
+            apply_button = controller._advanced_apply_button
+            assert apply_button.isCheckable() and apply_button.text() == 'apply'
+            assert not controller._advanced_query_active
+            apply_button.click()
+            assert controller._advanced_query_active and apply_button.text() == 'pause'
+            apply_button.click()
+            assert not controller._advanced_query_active
+            assert controller._advanced_query_editor.toPlainText() == expression
+            apply_button.click()
+            assert controller._advanced_query_active and apply_button.text() == 'pause'
             mask = evaluate_advanced_query(expression, {k:np.array(v) for k,v in values.items()},
                                           {'year':np.array([1890.,1905.,1920.,1940.])}, 4)
             assert mask.tolist() == [False,False,True,True]
@@ -67,9 +108,9 @@ def capture_controls(view, settle, save):
             controller.set_filtered_item_counts(int(mask.sum()), len(mask))
             settle(lambda: controller._metadata_options._active is None)
             assert controller._advanced_query_active
-            targets = ['combo_query_field', 'edit_advanced_query', 'spin_filtered_point_opacity_2']
+            targets = ['combo_query_field', 'edit_advanced_query', 'button_apply_advanced_query', 'spin_filtered_point_opacity_2']
             dependencies = ['src/DiscoveryArea/ui/filters_panel.ui', 'src/DiscoveryArea/controllers/filters_panel_controller.py', 'src/DiscoveryArea/advanced_query.py']
-            state = 'Applied query selects Leaf Items dated 1900 or later: 2 of 4 synthetic Items, verified with the actual query evaluator. IN and IS EMPTY guide examples also evaluated. Excluded opacity 15%. No canvas, project or database used.'
+            state = 'Applied query selects Leaf Items dated 1900 or later: 2 of 4 synthetic Items, verified with the actual query evaluator. IN and IS EMPTY guide examples also evaluated. Actual apply/pause button clicked to verify activation, pausing without clearing the expression, and reactivation. Captured active with pause displayed. Excluded opacity 15%. No canvas, project or database used.'
         save(controller.widget, view, targets, dependencies + ['src/DiscoveryArea/ui/discovery_area.ui', 'src/DiscoveryArea/controllers/metadata_options.py'],
              state, {'requested_host_size':[host.width(),host.height()], 'reason':'Actual Discovery parent and panel layouts, unrelated splitter panes hidden; focused controls only, no relayout.'})
     finally:

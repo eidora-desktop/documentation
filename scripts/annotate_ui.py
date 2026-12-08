@@ -8,6 +8,7 @@ OUT = ROOT / 'assets/images'
 manifest = json.loads((OUT / 'capture-manifest.json').read_text())
 images = {i['file'].removesuffix('.png'): i for i in manifest['images']}
 SPECS = {
+    'filter-simple': ('filter-simple', 'Build Simple filters', 'discovery.html#filters', [('button_add_filter_rule', 'Use add filter to choose a rule type, then set its field and condition'), ('rule_apply_button', 'Click a rule’s play button to enable it; pause suspends that rule without deleting it'), ('combo_matching', 'Choose match all for every active condition, or match any for at least one')]),
     'new-projection': ('new-projection', 'Create a projection', 'discovery.html#projections', [('projection_inputs', 'Vector data and optional Filter: choose the input Items'), ('combo_discovery_method', 'Method: choose how to arrange the vectors'), ('edit_run_name', 'Output name: name the projection'), ('tree_parameters', 'Parameters and readiness check: review settings, estimated memory and readiness'), ('button_run', 'Create Projection: start the calculation')]),
     'model-execution': ('model-execution', 'Review an image embedding run', 'embeddings.html#run', [('combo_input_image', 'Media Source: choose the registered images to process'), ('edit_output_name', 'Output name: name the resulting vector set'), ('execution_device', 'Execution device: Auto is selected; choices depend on the model and computer'), ('tree_parameters', 'Preparation settings: review resizing, interpolation and cropping'), ('button_run', 'Run Model: start after reviewing the inputs and settings')]),
     'discovery-met': ('discovery-met', 'Explore the MET collection', 'quick-start.html#explore', [('list_projections', 'Projections: switch between prepared calculated projections'), ('button_pan_tool', 'Pan mode: drag the map and scroll to zoom'), ('button_selection_tool', 'Item selection: click an Item to open its details')]),
@@ -29,7 +30,7 @@ SPECS = {
     'figure-settings': ('figure-settings', 'Set the figure layout', 'figures.html#layout', [('panel_page_buttons', 'Settings pages'), ('tree_figure_parameters', 'Figure and subplot dimensions')]),
     'vector-reduction': ('vector-reduction', 'Reduce vector dimensions', 'embeddings.html#reduce', [('combo_reduction_method', 'Choose the reduction method'), ('spin_reduction_dimensions', 'Set the output dimensions'), ('label_reduction_storage', 'Compare vector-size estimates')]),
     'group-export': ('group-export', 'Export overlapping groups', 'metadata.html#export', [('tabs_export_groups', 'Select groups to include'), ('combo_export_memberships', 'Choose the membership representation'), ('table_export_group_preview', 'Check identifiers and overlapping memberships')]),
-    'filter-query': ('filter-query', 'Build an Advanced filter', 'discovery.html#filters', [('combo_query_field', 'Insert a field using its stable identifier'), ('edit_advanced_query', 'Apply the query and check the matching count'), ('spin_filtered_point_opacity_2', 'Keep excluded points faintly visible, or hide them at zero')]),
+    'filter-query': ('filter-query', 'Build an Advanced filter', 'discovery.html#filters', [('combo_query_field', 'Choose a field, value or operator, then use insert field, insert value or insert operator'), ('edit_advanced_query', 'Type or edit the query directly in this box; you can also use the insert buttons'), ('button_apply_advanced_query', 'Click apply to activate filtering and check the matching count; click pause to suspend it. Apply/pause is new in EIDORA 0.3.2.'), ('spin_filtered_point_opacity_2', 'Keep excluded points faintly visible, or hide them at zero')]),
     'slicer-controls': ('slicer-controls', 'Set the Slicer range and step', 'discovery.html#slicer', [('panel_slicer_start', 'Starting value: 1900'), ('panel_slicer_spread', 'Interval width: 20, including both endpoints'), ('panel_slicer_steps', 'Advance per step: 10')]),
     'vector-import': ('vector-import', 'Check vector identities before importing', 'embeddings.html#import', [('combo_vector_source', 'Select the numeric vector columns'), ('combo_identifier_source', 'Keep the catalogue identifier'), ('table_import_embedding_preview', 'Review the proposed Items')]),
     'item-details': ('item-details', 'Inspect an Item and keep a pin', 'discovery.html#inspect', [('label_metadata_thumbnail', 'Inspect the linked example media'), ('tree_metadata_excerpt', 'Check the Item identity and metadata'), ('button_pin_menu', 'Keep an annotation using the pin control')]),
@@ -97,6 +98,14 @@ for name, (base, title, back, targets) in SPECS.items():
                 cx = x+rw-12
             if target == 'spin_filtered_point_opacity_2':
                 cx,cy = x-40,y+rh/2
+            if target == 'button_apply_advanced_query':
+                # Leave the adjacent excluded-item tooltip button unobscured.
+                cx,cy = x+rw+50,y+rh/2
+                svg.append(f'<path d="M {x+rw} {y+rh-2} H {cx} V {cy+11}" fill="none" stroke="#28605a" stroke-width="2"/>')
+            if name == 'filter-simple':
+                if target == 'button_add_filter_rule': cx,cy = x+rw+15,y+rh/2
+                elif target == 'rule_apply_button': cx,cy = x+rw/2,y+rh+6
+                else: cx,cy = x+rw-12,y-12
             if name == 'vector-import':
                 cx,cy = (x+rw+14,y+rh/2) if target.startswith('combo_') else (x+rw-12,y-6)
             if name == 'item-details':

@@ -825,11 +825,11 @@
       "file": "filter-query.png",
       "logical_size": [
         476,
-        303
+        306
       ],
       "pixel_size": [
         952,
-        606
+        612
       ],
       "targets": {
         "combo_query_field": [
@@ -844,9 +844,15 @@
           468,
           105
         ],
+        "button_apply_advanced_query": [
+          7,
+          273,
+          77,
+          29
+        ],
         "spin_filtered_point_opacity_2": [
           410,
-          275,
+          278,
           62,
           24
         ]
@@ -890,33 +896,37 @@
         "ends with",
         "is empty",
         "insert operator",
-        "apply query",
+        "pause",
         "Hide tooltips for items excluded by filters",
         "Opacity of items excluded by filters",
         ":",
         "Opacity of items excluded by filters; 0% hides them",
         "15%"
       ],
-      "fixture_state": "Applied query selects Leaf Items dated 1900 or later: 2 of 4 synthetic Items, verified with the actual query evaluator. IN and IS EMPTY guide examples also evaluated. Excluded opacity 15%. No canvas, project or database used.",
+      "fixture_state": "Applied query selects Leaf Items dated 1900 or later: 2 of 4 synthetic Items, verified with the actual query evaluator. IN and IS EMPTY guide examples also evaluated. Actual apply/pause button clicked to verify activation, pausing without clearing the expression, and reactivation. Captured active with pause displayed. Excluded opacity 15%. No canvas, project or database used.",
       "fixture_sizing": {
         "requested_host_size": [
           480,
-          307
+          310
         ],
         "reason": "Actual Discovery parent and panel layouts, unrelated splitter panes hidden; focused controls only, no relayout."
       },
       "source_hashes": {
         "src/DiscoveryArea/advanced_query.py": "922c83ef25be24635e6e77c172d5e2e1dfff496a3f7a40334b7343f99958a655",
-        "src/DiscoveryArea/controllers/filters_panel_controller.py": "3d869d925500b6fbbd079ae1e4bbce66cb5ad06171c12c99c4e492700783b038",
+        "src/DiscoveryArea/controllers/filters_panel_controller.py": "e572e85b70726bf0759503421ffcac1d9ef4ac6dc76af8f05ccf93e44aa018cb",
         "src/DiscoveryArea/controllers/metadata_options.py": "9ea771043231a1ddef1c90809ca2bc0139c81cf050d6e7f3b852f5752357966e",
         "src/DiscoveryArea/ui/discovery_area.ui": "6bdbe5741d5490da46b8d2ec38831ff63e583e24627513cb014217dc444ed6b9",
-        "src/DiscoveryArea/ui/filters_panel.ui": "a455c2e124d5e0540926640f8549fc4871691f675d144f7dd6ed14ac8dadfcf2",
+        "src/DiscoveryArea/ui/filters_panel.ui": "d9fbff74ab734797d7208c60bab5ff11ab9c9e8117104c7874d8a924544836e0",
         "src/shared/qt/icons.py": "6ad5c839c73ff9f78e103557534af52d60bdbc22e34eefaad5586eb5327da631",
         "src/shared/qt/panel_controller.py": "315f1e9067033f7dd863619ad989b4f8105ed07e46acd8706e56a79ac30f7806",
         "src/shared/qt/theme.py": "0791961b2ed354c9281bdb6c8311e2575c4a1f90c2443284746d9d740d3aa8af",
         "src/shared/qt/ui_loader.py": "423f180de24616511c68609adc4857ae54956ce76c3b406f342607ef97f59a0f"
       },
-      "image_sha256": "4a996e07c43625e73cbfcc839e0946b80540ab44af713e35dbc227aab9186b8b"
+      "source_revision": "1514145c753735f5c34c66a09ba6e46f2570ccc8",
+      "image_sha256": "36970441d72da0010b3d11b80454984f6d71b4df0cf57db19034c6eb5040c372",
+      "application_version": "0.3.1",
+      "qt_version": "6.11.2",
+      "version_note": "Apply/pause is documented for EIDORA 0.3.2 as requested. The pinned implementation revision still declares runtime version 0.3.1; this is not a capture of a published 0.3.2 release."
     },
     {
       "capture_platform": "offscreen",
@@ -3192,6 +3202,110 @@
         "scripts/fixtures/model-zoo/README.md": "8e73f1ee33bc9aa376abf976cc14edfa206b29bf2c9e2fccdae73f52ab1c8eb9",
         "scripts/fixtures/model-zoo/config.yaml": "6ebe5ba5473bce4bf8313b15a8e9f4949f30ba9dedd220f926e54fc5382ad770"
       }
+    },
+    {
+      "capture_platform": "offscreen",
+      "render_style": "Fusion / Arial 16 logical px / light / 2x",
+      "file": "filter-simple.png",
+      "logical_size": [
+        476,
+        306
+      ],
+      "pixel_size": [
+        952,
+        612
+      ],
+      "targets": {
+        "button_add_filter_rule": [
+          194,
+          192,
+          89,
+          26
+        ],
+        "combo_matching": [
+          4,
+          276,
+          107,
+          26
+        ],
+        "selection_rule": [
+          5,
+          71,
+          466,
+          58
+        ],
+        "rule_apply_button": [
+          8,
+          76,
+          28,
+          48
+        ]
+      },
+      "visible_text": [
+        "Filters",
+        "Number of visible items after filtering",
+        "2/4",
+        "Open filter options",
+        "...",
+        "Filter using individual field rules",
+        "Simple",
+        "Filter using a query expression",
+        "Advanced",
+        "Add filter rule",
+        "add filter",
+        "Pause this filter rule",
+        "Field to filter",
+        "None",
+        "Metadata",
+        "Object type",
+        "Year",
+        "Choose the comparison",
+        "is",
+        "is not",
+        "contains",
+        "Value to match",
+        "Flower",
+        "Leaf",
+        "Drag handles to adjust range",
+        "Minimum value",
+        "1900",
+        "Numeric field to filter",
+        "Maximum value",
+        "1940",
+        "Match all or any rules",
+        "match all",
+        "match any",
+        "Hide tooltips for items excluded by filters",
+        "Opacity of items excluded by filters",
+        ":",
+        "Opacity of items excluded by filters; 0% hides them",
+        "15%"
+      ],
+      "fixture_state": "Two active Simple rules: Object type is Leaf and Year 1900–1940 inclusive, match all. Two of four synthetic Items match. Actual rule button paused and reenabled the selection rule; active rule count verified. Excluded opacity 15%. No canvas, project or database used.",
+      "fixture_sizing": {
+        "requested_host_size": [
+          480,
+          310
+        ],
+        "reason": "Actual Discovery parent and panel layouts, unrelated splitter panes hidden; focused controls only, no relayout."
+      },
+      "source_hashes": {
+        "src/DiscoveryArea/controllers/filters_panel_controller.py": "e572e85b70726bf0759503421ffcac1d9ef4ac6dc76af8f05ccf93e44aa018cb",
+        "src/DiscoveryArea/controllers/metadata_options.py": "9ea771043231a1ddef1c90809ca2bc0139c81cf050d6e7f3b852f5752357966e",
+        "src/DiscoveryArea/filters.py": "bf075c38e05b921085109ceab01491381ff3dce7c8555c242f0d1888ab17cedd",
+        "src/DiscoveryArea/ui/discovery_area.ui": "6bdbe5741d5490da46b8d2ec38831ff63e583e24627513cb014217dc444ed6b9",
+        "src/DiscoveryArea/ui/filter_rule_range.ui": "70519a0e5f0cd2ad08f730632c0124dc1dceb4d0987dff5571bcbea9d783ae58",
+        "src/DiscoveryArea/ui/filter_rule_selection.ui": "fb00b6978d9276a951e4c0c6347fdb65923be09e7b7e0759708e0aebd1528654",
+        "src/DiscoveryArea/ui/filters_panel.ui": "d9fbff74ab734797d7208c60bab5ff11ab9c9e8117104c7874d8a924544836e0",
+        "src/shared/qt/icons.py": "6ad5c839c73ff9f78e103557534af52d60bdbc22e34eefaad5586eb5327da631",
+        "src/shared/qt/panel_controller.py": "315f1e9067033f7dd863619ad989b4f8105ed07e46acd8706e56a79ac30f7806",
+        "src/shared/qt/theme.py": "0791961b2ed354c9281bdb6c8311e2575c4a1f90c2443284746d9d740d3aa8af",
+        "src/shared/qt/ui_loader.py": "423f180de24616511c68609adc4857ae54956ce76c3b406f342607ef97f59a0f"
+      },
+      "source_revision": "1514145c753735f5c34c66a09ba6e46f2570ccc8",
+      "image_sha256": "b2499948d574cc6ac474b99f18da959f5f01462f484045d636faab19932a6ae4",
+      "application_version": "0.3.1",
+      "qt_version": "6.11.2"
     }
   ]
 }
