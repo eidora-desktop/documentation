@@ -4,7 +4,7 @@
   "release_build_revision": "11a4fa512aa19b6b65adb765b0b7071866fa5d95",
   "review_date": "2026-12-04",
   "release_source": "https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.0",
-  "content_stage": "Expanded user guide with twenty annotated application renders | local reader review",
+  "content_stage": "Expanded user guide with annotated application renders | local reader review",
   "evidence": [
     "Public GitHub release API verified v0.3.0 installer names, requirements, and publication date.",
     "git diff of src/ between the release build and reviewed source revision is empty.",
@@ -107,7 +107,8 @@
       "evidence": [
         "src/MainWindow/controllers/project_chooser_controller.py",
         "src/MainWindow/controllers/starter_collection_controller.py",
-        "src/DiscoveryArea/controllers/snapshots_panel_controller.py"
+        "src/DiscoveryArea/controllers/snapshots_panel_controller.py",
+        "src/MainWindow/ui/project_chooser.ui"
       ],
       "workflow_execution": "not performed in this documentation task"
     },
@@ -574,7 +575,7 @@
     }
   ],
   "screenshots": {
-    "status": "Twenty application-rendered captures with numbered overlays and twenty-three enlargement pages",
+    "status": "Application-rendered captures with numbered overlays and enlargement pages | per-view provenance in the capture manifest",
     "generated_in_this_pass": true,
     "embedded_in_guides": true,
     "approved_scope": [
@@ -597,7 +598,10 @@
       "discovery-overview",
       "pins-settings",
       "figures-overview",
-      "animation-timeline"
+      "animation-timeline",
+      "project-chooser-empty",
+      "model-zoo",
+      "discovery-met"
     ],
     "rendered": [
       "assets/images/project-chooser.png",
@@ -619,7 +623,10 @@
       "assets/images/animation-timeline.png",
       "assets/images/media-overview.png",
       "assets/images/embeddings-overview.png",
-      "assets/images/discovery-overview.png"
+      "assets/images/discovery-overview.png",
+      "assets/images/project-chooser-empty.png",
+      "assets/images/model-zoo.png",
+      "assets/images/discovery-met.png"
     ],
     "remaining_descriptions": [],
     "manifest": "assets/images/capture-manifest.json",
@@ -635,7 +642,10 @@
       "Add reduction setup to connect method, dimensionality and storage; add group-export preview to show overlapping memberships. At that audit, Media and Figures additions stayed in text; the later panel review adds their orientation views. Use real dialog sizing: 600×466 and 800×720, with visible-row and help-text bounds checks; no UI relayout.",
       "Add a 476×303 Advanced Filters panel to explain query construction and excluded-point opacity; add a 796×48 Slicer toolbar detail to identify icon-only range controls. Both use the actual Discovery parent layout with unrelated panes hidden. Slicer annotations have a separate 28 px gutter above UI pixels. Keep query syntax and other behaviors in text, without additional mode screenshots.",
       "Keep Item details to connect media and metadata to a point and vector-import preview to explain identifiers and proposed Items. Remove the completed comparison image after reader review; the comparison task remains in text. Markers come from real widget geometry.",
-      "Panel review adds five workspace overviews plus Pins settings and animation timeline detail. Overviews use a few region badges; focused controls keep geometry-based markers outside labels. Timeline timing/repeat markers occupy a bottom gutter, while the frame-list marker uses a top gutter. Existing toolbar and detail images are reused."
+      "Panel review adds five workspace overviews plus Pins settings and animation timeline detail. Overviews use a few region badges; focused controls keep geometry-based markers outside labels. Timeline timing/repeat markers occupy a bottom gutter, while the frame-list marker uses a top gutter. Existing toolbar and detail images are reused.",
+      "Add the empty project chooser to Quickstart to locate Download MET Example before any projects exist. Mark Download MET Example as 1 and New Project as 2. Keep the populated chooser in Projects; the two images explain different states.",
+      "Add the Model Zoo dialog under Choose a model for your collection with published ResNet50_IN1k selected, its exact model card and application-calculated download size. Pin public catalogue metadata, README and configuration for offline rendering. Keep the three geometry-based badges clear of labels and the card scrollbar.",
+      "Use the actual pinned MET example for Quickstart exploration: prepared t-SNE coordinates, all 5,400 Items, saved k-means colors and a compact real artwork tooltip. Mark Projections, Pan mode and Item selection; keep the synthetic full-workspace overview in Discovery for orientation."
     ],
     "policy": "Publication of the latest documentation, including search, authorized on 2026-12-04.",
     "native_validation": {
@@ -1443,7 +1453,8 @@
     "placement": "Below version metadata on all 11 guide pages; excluded from Pagefind indexing.",
     "release_link": "https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.1",
     "release_link_check": "GitHub's public release API confirmed v0.3.1 on 2026-12-07; published 2026-12-07T14:02:14Z.",
-    "verification_limits": "The v0.3.1 link was verified, but the guide's application behavior remains source-reviewed against the earlier recorded revision. Native installation and end-to-end workflows remain unexecuted."
+    "verification_limits": "The v0.3.1 link was verified, but the guide's application behavior remains source-reviewed against the earlier recorded revision. Native installation and end-to-end workflows remain unexecuted.",
+    "status": "Removed from all guide pages on 2026-12-08 at user request."
   },
   "reader_revision_2026_12_08": {
     "base_documentation_commit": "c1473504a47223dd7a92485c8252322000320fce",
@@ -1484,5 +1495,375 @@
       "navigation_test_syntax": "passed",
       "http_file_readback": "100/100 passed"
     }
+  },
+  "interactive_reader_review_2026_12_08": {
+    "index.html#start": {
+      "updated": "2026-12-08T10:04:15.831132+00:00",
+      "status": "manually edited; approval recorded separately",
+      "verification": "Documentation structure, local links and search build checked. Application source and end-to-end workflows not reverified."
+    },
+    "index.html#your-data": {
+      "updated": "2026-12-08T10:06:06.667437+00:00",
+      "status": "manually edited; approval recorded separately",
+      "verification": "Documentation structure, local links and search build checked. Application source and end-to-end workflows not reverified."
+    },
+    "installation.html#download": {
+      "updated": "2026-12-08T10:07:07.488979+00:00",
+      "status": "manually edited; approval recorded separately",
+      "verification": "Documentation structure, local links and search build checked. Application source and end-to-end workflows not reverified."
+    },
+    "quick-start.html#example": {
+      "updated": "2026-12-08T10:18:53.075002+00:00",
+      "status": "manually edited; approval recorded separately",
+      "verification": "Documentation structure, local links and search build checked. Application source and end-to-end workflows not reverified."
+    },
+    "quick-start.html#explore": {
+      "updated": "2026-12-08T10:23:25.137230+00:00",
+      "status": "manually edited; approval recorded separately",
+      "verification": "Documentation structure, local links and search build checked. Application source and end-to-end workflows not reverified."
+    },
+    "quick-start.html#save": {
+      "updated": "2026-12-08T10:26:49.577407+00:00",
+      "status": "manually edited; approval recorded separately",
+      "verification": "Documentation structure, local links and search build checked. Application source and end-to-end workflows not reverified."
+    },
+    "assets.html#add": {
+      "updated": "2026-12-08T10:30:46.008799+00:00",
+      "status": "manually edited; approval recorded separately",
+      "verification": "Documentation structure, local links and search build checked. Application source and end-to-end workflows not reverified."
+    },
+    "embeddings.html#import": {
+      "updated": "2026-12-08T10:38:00.265566+00:00",
+      "status": "manually edited; approval recorded separately",
+      "verification": "Documentation structure, local links and search build checked. Application source and end-to-end workflows not reverified."
+    },
+    "discovery.html#panels": {
+      "updated": "2026-12-08T10:40:07.680055+00:00",
+      "status": "manually edited; approval recorded separately",
+      "verification": "Documentation structure, local links and search build checked. Application source and end-to-end workflows not reverified."
+    },
+    "discovery.html#projections": {
+      "updated": "2026-12-08T10:41:45.489722+00:00",
+      "status": "manually edited; approval recorded separately",
+      "verification": "Documentation structure, local links and search build checked. Application source and end-to-end workflows not reverified."
+    },
+    "figures.html#create": {
+      "updated": "2026-12-08T10:42:06.727821+00:00",
+      "status": "manually edited; approval recorded separately",
+      "verification": "Documentation structure, local links and search build checked. Application source and end-to-end workflows not reverified."
+    },
+    "figures.html#export": {
+      "updated": "2026-12-08T10:42:52.858255+00:00",
+      "status": "manually edited; approval recorded separately",
+      "verification": "Documentation structure, local links and search build checked. Application source and end-to-end workflows not reverified."
+    },
+    "glossary.html#analysis": {
+      "updated": "2026-12-08T10:44:06.438653+00:00",
+      "status": "manually edited; approval recorded separately",
+      "verification": "Documentation structure, local links and search build checked. Application source and end-to-end workflows not reverified."
+    }
+  },
+  "wording_review_2026_12_08": {
+    "changes": [
+      "Refer to the main window settings menu as EIDORA menu throughout the guide.",
+      "Link the Metropolitan Museum public domain collection in Quick start to its Open Access hub.",
+      "Clarify snapshot restoration and explicit update saving in Quick start and Discovery.",
+      "Remove synthetic botany download links from the metadata linking workflow; retain the illustrative matching example."
+    ],
+    "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+    "source_checks": [
+      "src/DiscoveryArea/controllers/snapshots_panel_controller.py | Row selection loads a snapshot; the update button invokes the update callback and is enabled for changes to the selected snapshot."
+    ],
+    "workflow_execution": "Source inspection only; no application snapshot workflow executed.",
+    "validation": [
+      "Documentation checker passed: 11 guides, 84 sections and 623 local references.",
+      "Site and Pagefind build passed; all 12 existing Playwright checks passed using installed Chrome.",
+      "Quick start, metadata linking and Discovery snapshot sections visually reviewed at 1440 and 390 CSS px; captures kept outside the site.",
+      "HTML/private-path scan and git diff --check passed."
+    ]
+  },
+  "screenshot_review_2026_12_08": {
+    "status": "complete | empty chooser rendered, comment replaced and local browser QA passed",
+    "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+    "selected_images": [
+      "project-chooser-empty"
+    ],
+    "image_question": "Where do I download the MET example before any projects exist, and how does that differ from New Project?",
+    "source_checks": [
+      "src/MainWindow/ui/project_chooser.ui | Empty-state wording, Download MET Example and New Project labels.",
+      "src/MainWindow/controllers/project_chooser_controller.py | refresh shows the empty panel for zero known projects, makes New Project the default and disables Open; Download MET Example invokes the starter preparation flow."
+    ],
+    "workflow_execution": "No download, project creation or opening is performed; capture uses the real form/controller with an isolated empty project service.",
+    "fixture_checks": [
+      "640×420 logical pixels at exact 2x, offscreen Qt, Fusion, Arial 16 logical px and the application light theme.",
+      "Zero projects, empty panel visible, Download MET Example enabled, New Project default and Open disabled; all target rectangles inside the capture and chooser instruction on one line.",
+      "Two separate geometry-based markers preserved in the enlargement page; visible text and the rendered image contain no private paths."
+    ],
+    "validation": [
+      "Documentation checker passed: 11 guides, 84 sections, 630 local references, 21 source captures and 24 enlargement pages.",
+      "Site and Pagefind build passed.",
+      "Isolated Chrome checks passed at 1440, 390 and 320 CSS px: no page overflow, matching image/overlay bounds, decoded images, correct numbered labels, keyboard enlargement and original-image link.",
+      "Desktop and narrow section renders and the full-resolution marked enlargement visually inspected; review captures kept outside the publishable site.",
+      "All 10 recorded source hashes match the selected revision. Public text and capture-manifest privacy checks and git diff --check passed."
+    ]
+  },
+  "embedding_run_review_2026_12_08": {
+    "page": "embeddings.html#run",
+    "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+    "changes": [
+      "Replaced the control key with four task steps; retained concise preparation, text-input and multimodal explanations and a next-action link to Discovery."
+    ],
+    "source_checks": [
+      "src/EmbeddingsArea/controllers/model_execution_dialog_controller.py | Media Source, execution-device availability, conditional preview option, preparation parameters and Low batch performance.",
+      "src/EmbeddingsArea/ui/model_execution_dialog.ui | Output name, Run Model and preview labels; previews follow embedding completion.",
+      "src/EmbeddingsArea/input_preparation.py | Single-modality inputs need no prior Item association; multiple modalities require shared Items, complete inputs and unambiguous associations.",
+      "src/EmbeddingsArea/runtime/text.py | Whole-file reading and token-limit truncation; the exposed dialog selects file-based Media Sources rather than metadata columns.",
+      "src/EmbeddingsArea/runtime/adapters/onnx.py | Each component vector is normalized before equal-weight combination; the resulting vector is normalized.",
+      "src/EmbeddingsArea/controllers/execution_coordinator.py | Requested previews are queued only after a completed embedding run."
+    ],
+    "workflow_execution": "Source inspection only at the recorded revision; no model run or end-to-end application workflow executed. The linked v0.3.1 release has not been reverified.",
+    "validation": [
+      "Documentation checker passed: 11 guides, 84 sections, 634 local references, 21 source captures and 24 enlargement pages; includes local anchors, assets and public-path privacy checks.",
+      "Local site and Pagefind search build passed.",
+      "Isolated Chrome layout checks passed at 1440 and 390 CSS px; section renders visually inspected, four steps and three explanatory subheadings present, no horizontal overflow. Captures stored outside the publishable site.",
+      "Section diff inspected against its pre-edit working copy; git diff --check passed. Existing unrelated edits preserved."
+    ]
+  },
+  "snapshot_illustration_review_2026_12_08": {
+    "status": "complete | shared panel illustration added to Quickstart and Discovery; local QA passed",
+    "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+    "selected_images": [
+      "snapshots-panel"
+    ],
+    "placements": [
+      "quick-start.html#save",
+      "discovery.html#snapshots"
+    ],
+    "image_question": "Where do I save the current view, and where do I select a saved snapshot to restore it?",
+    "source_checks": [
+      "src/DiscoveryArea/ui/snapshots_panel.ui | add new, Snapshots, options and thumbnail-size controls.",
+      "src/DiscoveryArea/controllers/snapshots_panel_controller.py | add new and Save Snapshot… open the same naming dialog; changing the selected row invokes snapshot loading; update explicitly replaces a selected snapshot.",
+      "src/shared/qt/name_dialog.py | Snapshot naming uses the default Save button label."
+    ],
+    "workflow_execution": "Source inspection and an isolated fixture capture only; no project opened or snapshot saved, restored or overwritten in an application workflow.",
+    "validation": [
+      "Documentation checker passed after integration: 11 guides, 84 sections, 645 local references, 22 source captures and 25 enlargement pages; site and Pagefind build passed.",
+      "Isolated Chrome checks passed for both sections at 1440, 390 and 320 CSS px: no page overflow, matching base/overlay bounds, decoded images, two matching numbered steps, keyboard enlargement and original-image link.",
+      "Desktop and narrow renders and the marked enlargement visually inspected at displayed size; QA captures and logs stored outside the publishable site.",
+      "All 33 snapshot source hashes verified against the selected revision. Original capture records preserved; public-path privacy scan and task diff reviewed.",
+      "Final whole-guide checker passed after concurrent additions: 11 guides, 84 sections, 659 local references, 26 source captures and 27 enlargement pages. Snapshot capture integrity and numbered SVG rechecked; git diff --check passed."
+    ],
+    "fixture_checks": [
+      "306×150 logical pixels at exact 2x; native Qt, Fusion, Arial 16 logical px and the application light theme. Actual parent/splitter sizing retained.",
+      "Native renderer uploaded all 72 synthetic Items, completed 3 frames and produced 14,990 colored framebuffer pixels; that framebuffer supplies the snapshot thumbnail.",
+      "One in-memory All Items entry; saved-row bounds and all marked widgets fit inside the panel. Separate SVG markers 1 (add new) and 2 (saved snapshot) preserved in enlargement.",
+      "Application/Qt versions, selected revision, 33 source hashes, native binary hash, visible text, parent sizing and target geometry recorded in the capture manifest."
+    ]
+  },
+  "met_discovery_review_2026_12_08": {
+    "status": "complete | native MET capture, three numbered markers, prose placement and local browser QA",
+    "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+    "selected_images": [
+      "discovery-met"
+    ],
+    "image_question": "What does the prepared MET collection look like, and where are Projections, Pan mode and Item selection?",
+    "dataset": {
+      "archive": "MET_Example-stable-v1.zip",
+      "sha256": "0e3501ff63bd37be09c679e403fb9bd488f005e48a4f8860b2f009c340b350b5",
+      "url": "https://github.com/eidora-desktop/EIDORA/releases/download/starter-met-stable-v1/MET_Example-stable-v1.zip"
+    },
+    "workflow_execution": "Isolated fixture rendering only. No project installation, registration, schema migration, projection calculation, interactive end-to-end exploration or persistence was performed.",
+    "source_checks": [
+      "src/project/resources/starter-collection.json | Public MET archive URL, byte size, checksum and 5,400-Item count.",
+      "src/DiscoveryArea/controllers/discovery_panel_controller.py | Prepared projection labels and selection.",
+      "src/DiscoveryArea/canvas/widget.py | Native renderer, camera fit and selected-Item overlay.",
+      "src/DiscoveryArea/controllers/main_controller.py | Actual artwork tooltip form, image sizing and field display."
+    ],
+    "projection": "DINO_ViTS16_IN1k t-SNE",
+    "artwork": {
+      "object_id": "39799",
+      "title": "The Great Wave",
+      "source": "https://www.metmuseum.org/art/collection/search/39799",
+      "item_id": 1427
+    },
+    "executed_checks": [
+      "Public ZIP byte size and SHA-256 match the selected source revision’s pinned manifest.",
+      "All 5,400 saved projection IDs match the project Items exactly once; every Item has one of the eight prepared k-means memberships. Linked artwork metadata and thumbnail resolve to Item 1427.",
+      "Native renderer uploaded all 5,400 Items, completed frames, and produced 394,194 colored framebuffer pixels. The selected-Item overlay and actual artwork tooltip are visible.",
+      "All three marker targets and the tooltip fit within the captured widget. Tooltip does not cover the targets. Numbered overlays remain separate and persist in enlargement.",
+      "Documentation link/asset/anchor, image-hash, 2x geometry, privacy and Python-syntax checks passed; site and Pagefind build passed.",
+      "Isolated Chrome checks passed at 1440, 768, 390 and 320 CSS px: correct marker labels, decoded images, matching image/overlay bounds, no page overflow, keyboard enlargement and original-image link.",
+      "Native image, desktop/narrow displayed image and marked enlargement visually inspected. Review captures remain outside the publishable site."
+    ],
+    "fixture_adjustments": [
+      "Use the actual parent/splitters with right sidebar and Slicer hidden; requested 1040×620 resolves naturally to 1040×671 logical pixels.",
+      "Use supported tooltip settings: 180 px thumbnail on the left, with Artist, Date and Medium fields. Grab this owned tooltip separately at its actual window position; no desktop pixels captured."
+    ]
+  },
+  "model_zoo_review_2026_12_08": {
+    "status": "superseded | initial illustrative capture replaced by model_zoo_real_card_review_2026_12_08",
+    "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+    "selected_images": [
+      "model-zoo"
+    ],
+    "placement": "embeddings.html#models | Choose a model for your collection",
+    "image_question": "Where do I compare models, inspect the selected model, and install it?",
+    "source_checks": [
+      "src/EmbeddingsArea/ui/model_zoo_dialog.ui | Collection tree, model-card browser, download size and Install model button; actual splitter layout and minimum size.",
+      "src/EmbeddingsArea/controllers/model_zoo_dialog_controller.py | Selected entry loads its card and size asynchronously; uninstalled entries enable Install model, while installed and installing states disable it."
+    ],
+    "workflow_execution": "Isolated example catalogue and install coordinator; no model downloaded, installed or run, no application data accessed, and no end-to-end installation workflow executed.",
+    "validation": [
+      "Documentation checker passed: local links, anchors, assets, capture hashes, 2x geometry, privacy and SVG parsing.",
+      "Isolated Chrome checks passed at 1440, 390 and 320 CSS px: no page overflow, matching base/overlay bounds, decoded images, correct numbered labels, keyboard enlargement and original-image link.",
+      "Desktop and narrow page layouts, displayed-size image and full-resolution marked enlargement visually inspected. Browser captures and QA logs kept outside the publishable site.",
+      "All nine application source hashes match the selected revision, and the fixture module hash matches. Python parsing, published-text privacy scan and git diff --check passed.",
+      "Local site and Pagefind search build passed after placement; no publication or commit performed."
+    ],
+    "fixture_checks": [
+      "Real ModelZooDialogController and form from the selected source revision, with an isolated example catalogue and a coordinator that refuses installation. The controller loads the card and size through its real asynchronous task handlers.",
+      "760×440 logical pixels at exact 2x; offscreen Qt, Fusion, Arial 16 logical px and application light theme. Actual parent splitter retained at 240/480 logical pixels; no font or UI hierarchy changes.",
+      "Selected model is uninstalled, Install model is enabled, example card and 80 MB download size are fully loaded, card has no scrollbars and model groups and labels fit.",
+      "Three separate SVG markers derive from widget geometry and remain on the full-resolution enlargement. All model names, including nested tree rows, are included in visible-text privacy checks."
+    ]
+  },
+  "embedding_run_illustration_2026_12_08": {
+    "status": "complete | actual dialog render, five markers, prose and responsive browser QA | local review",
+    "page": "embeddings.html#run",
+    "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+    "image_question": "What should I review before starting an image embedding run?",
+    "markers": [
+      "Media Source",
+      "Output name",
+      "Execution device",
+      "Preparation settings",
+      "Run Model"
+    ],
+    "workflow_execution": "Isolated real form/controller fixture only; no model installed or executed, no project created, and no Items published.",
+    "validation": [
+      "Rendered the actual UI/controller at 640 by 550 logical px and 1280 by 1100 PNG px, using Fusion, Arial 16 logical px and the light theme. Only the dialog parent was sized; labels and child geometry were not altered.",
+      "Fixture assertions passed: 72 available unlinked image inputs, valid output name, Auto device and batch performance, checked preview option, all four preparation editors visible and enabled at their model defaults, Run Model enabled and no device probe.",
+      "Five geometry-based SVG markers are within image bounds, with matching numbered keys on the guide and enlargement page. Raw PNG and overlay remain separate.",
+      "Documentation links, assets, anchors, image dimensions, capture hashes, SVG parsing and public-path privacy checks passed. Local site and Pagefind search build passed.",
+      "Isolated Chrome checks passed at 1440, 390 and 320 CSS px: no page overflow, matching image/overlay bounds, decoded images, keyboard enlargement, original-image link and horizontally scrollable full-resolution enlargement.",
+      "Desktop displayed-size image, narrow section and full-resolution annotated enlargement visually inspected. Browser captures and logs are outside the publishable site.",
+      "All 15 application source hashes match the selected revision. Pinned upstream model-specification hash, local fixture hash and Python syntax checks passed. Local diff inspected and git diff --check passed."
+    ],
+    "image": "assets/images/model-execution.png",
+    "model_specification": {
+      "repository": "ONNX_pipelines",
+      "revision": "63837e7a70d8ae3a42d2b9c6caee3e862f2f8b70",
+      "path": "models/image-resnet50-imagenet-light.yaml",
+      "sha256": "e438d62d5abc146bc40db53f1445f71aa28c6f4bef90374481ae691cc6a6311c",
+      "release_status": "draft",
+      "scope": "Identity, dimensions, execution providers and preparation copied from the tracked model specification. This fixture does not establish package availability or successful execution."
+    },
+    "source_checks": [
+      "src/EmbeddingsArea/ui/model_execution_dialog.ui | real dialog structure, labels, parameter table, preview checkbox and action buttons.",
+      "src/EmbeddingsArea/controllers/model_execution_dialog_controller.py | compatible Media Source inputs, default device/batch/preview choices, output validation, preparation controls and Run Model availability.",
+      "src/EmbeddingsArea/preparation_contract.py and runtime/preparers.py | model-driven preparation labels, default values and short-edge resizing followed by the selected crop.",
+      "src/shared/qt/parameter_layout.py and widgets.py | real parameter editor hierarchy and parent dialog sizing."
+    ],
+    "verification_limits": "Source inspection and an isolated fixture at the recorded application revision. Model identity and defaults come from a pinned draft packaging specification; package availability, installation and execution were not verified. No personal data accessed and no end-to-end embedding workflow executed. The linked v0.3.1 release has not been reverified."
+  },
+  "new_projection_capture_review": {
+    "date": "2026-12-08",
+    "status": "complete | source review, isolated dialog capture and responsive browser QA",
+    "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+    "selected_images": [
+      "new-projection"
+    ],
+    "page": "discovery.html#projections",
+    "image_question": "What should I check before starting a projection: input subset, method, name, parameters and readiness, and the create action?",
+    "workflow_execution": "Isolated dialog fixture and source inspection only; no vector loading, projection calculation, project creation or persistence.",
+    "source_checks": [
+      "New Projection form, panel controller, parameter editor, method catalog, UMAP configuration and assessment service/controller checked at the documented revision.",
+      "Visible assessment labels are Ready, Review recommended and Cannot run; internal assessment titles are not the displayed labels."
+    ],
+    "fixture_checks": [
+      "Real dialog/controller with 2,400 example Items and 768-dimensional vector-selection metadata; no vector or database files read.",
+      "UMAP 0.6 defaults verified after normalizing editor values; Filter None, Ready, enabled Create Projection, and deterministic estimate of ~31 MB against a 6.4 GB budget.",
+      "Actual parent layout at 640 × 560 logical pixels; captured at 1280 × 1120. Basic rows and selected labels are unclipped; Advanced collapsed.",
+      "Five separate geometry-based markers. Marker 1 groups input and filter; marker 4 brackets the parameter and readiness areas. Enlargement preserves all five markers."
+    ],
+    "validation": [
+      "Documentation checker passed, including local links, anchors, assets, image hashes and dimensions.",
+      "27 source-file hashes match the selected revision. Public text and manifest private-path scans, Python parsing and git diff --check passed.",
+      "Isolated Chrome checks passed at 1440, 390 and 320 CSS px: no page overflow, matching image/overlay bounds, decoded images, five keys, corrected readiness labels, keyboard enlargement and original-image link.",
+      "Desktop and narrow page/figure views and full-resolution enlargement visually inspected. Browser QA artifacts kept outside the publishable site.",
+      "npm run build passed; all 11 guide pages indexed for search."
+    ]
+  },
+  "snapshot_update_marker_review_2026_12_08": {
+    "status": "complete | marker 3 and brief explanation added to both sections and enlargement",
+    "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+    "placements": [
+      "quick-start.html#save",
+      "discovery.html#snapshots",
+      "assets/images/snapshots-panel-view.html"
+    ],
+    "source_checks": [
+      "src/DiscoveryArea/controllers/snapshots_panel_controller.py | update is enabled for changes to the selected existing snapshot and invokes the update callback for that snapshot."
+    ],
+    "capture": "Reuse snapshots-panel.png unchanged; derive marker 3 from recorded button_update_snapshot_0 geometry. The screenshot shows the button disabled before changes.",
+    "workflow_execution": "Source inspection and documentation rendering only; no snapshot overwritten and no end-to-end application workflow executed.",
+    "validation": [
+      "Documentation checker and site/Pagefind build passed: 11 guides, 84 sections, 673 local references, 26 source captures and 29 enlargement pages.",
+      "Both sections verified in isolated Chrome at 1440, 390 and 320 CSS px: three matching numbered explanations, decoded images, aligned overlays, no page overflow and keyboard enlargement with all three keys.",
+      "Annotated image, desktop section and narrow section visually inspected; marker 3 sits beside update without covering its text. All three SVG badges remain inside image bounds.",
+      "Task diff reviewed and git diff --check passed. Original PNG reused unchanged; browser QA artifacts kept outside the publishable site."
+    ]
+  },
+  "model_zoo_real_card_review_2026_12_08": {
+    "status": "complete | published model and exact card rendered, three markers preserved, local browser QA passed",
+    "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+    "selected_images": [
+      "model-zoo"
+    ],
+    "placement": "embeddings.html#models | Choose a model for your collection",
+    "model": "EIDORA/ResNet50_IN1k",
+    "workflow_execution": "Only public catalogue metadata, README and configuration fetched for an offline fixture. No weights downloaded, model installed or model run; no personal application data accessed.",
+    "validation": [
+      "Ten application source hashes match the selected revision. All four fixture hashes and original public-response hashes verified; published README/configuration bytes match the downloaded files exactly.",
+      "Documentation checker passed: local links, anchors, assets, capture and fixture hashes, 2x geometry, privacy and SVG parsing.",
+      "Isolated Chrome checks passed at 1440, 390 and 320 CSS px: no page overflow, matching image/overlay bounds, decoded images, correct numbered labels, keyboard enlargement, original-image link and pinned model-card link.",
+      "Desktop and narrow page layouts, displayed-size image and full-resolution marked enlargement visually inspected. Browser captures and QA logs kept outside the publishable site.",
+      "Python files parse; source and page diffs inspected against the pre-edit working copies; private-path checks and git diff --check passed.",
+      "Local site and Pagefind search build passed after replacement; changes remain uncommitted and unpublished."
+    ],
+    "public_model": {
+      "repository": "EIDORA/ResNet50_IN1k",
+      "revision": "79a2b4238d05b6a188cace2cdb895f553b97adf7",
+      "card_url": "https://huggingface.co/EIDORA/ResNet50_IN1k/blob/79a2b4238d05b6a188cace2cdb895f553b97adf7/README.md",
+      "download_size_bytes": 93962895,
+      "retrieved_on": "2026-12-08"
+    },
+    "fixture_files": {
+      "scripts/model_zoo_fixture.py": "10660536b191f1dc19002f1aae11b29ae20a9727c828d3b73f50af1c64f4213b",
+      "scripts/fixtures/model-zoo/catalog.json": "d9732d5a47e1b96a0a1c52161a583de7d9afb058e20b91004a457120da688cb5",
+      "scripts/fixtures/model-zoo/README.md": "8e73f1ee33bc9aa376abf976cc14edfa206b29bf2c9e2fccdae73f52ab1c8eb9",
+      "scripts/fixtures/model-zoo/config.yaml": "6ebe5ba5473bce4bf8313b15a8e9f4949f30ba9dedd220f926e54fc5382ad770"
+    },
+    "source_checks": [
+      "src/EmbeddingsArea/model_catalog.py | Actual collection parser used on cached API fields; the real package-size helper sums config.yaml, required graph artifacts and optional README/license/tokenizer files from pinned repository metadata.",
+      "src/EmbeddingsArea/controllers/model_zoo_dialog_controller.py | Exact README delivered through the real asynchronous card loader and rendered by QTextBrowser.setMarkdown; normal selected-model install state retained.",
+      "src/EmbeddingsArea/ui/model_zoo_dialog.ui | Real parent dialog and splitter resized to 920×580; unrelated groups collapsed through QTreeWidget while all collection headings and six image model names remain visible."
+    ],
+    "fixture_checks": [
+      "Five public collections and nineteen model entries cached from Hugging Face on 2026-12-08. ResNet50_IN1k selected and uninstalled; card at its initial scroll position with the real vertical scrollbar.",
+      "README.md and config.yaml are byte-for-byte copies at immutable model revision 79a2b4238d05b6a188cace2cdb895f553b97adf7. No card text was rewritten or summarized for the image.",
+      "Application size calculation returns 93962895 bytes, displayed as Download: 94 MB. Install model enabled; no installation attempted.",
+      "Exact 2x capture at 1840×1160 pixels; light theme, Fusion, Arial 16 logical px. Real splitter at 280/600 px; no font shrinking or widget hierarchy changes.",
+      "Three geometry-based overlay markers preserved; model-information marker moved left of the scrollbar. All visible catalogue labels and download controls fit; card has no horizontal scrolling."
+    ]
+  },
+  "publication_2026_12_08": {
+    "change": "Removed the guide-in-preparation notice from all 11 guide pages and removed the superseded screenshot proposal document. Publish the accumulated guide and capture changes on main.",
+    "verification_limits": "Publication preserves the source-review and unexecuted application workflow limits recorded above.",
+    "validation": [
+      "Site build and documentation checks passed: 11 guides, 84 sections, 673 local references, 26 source captures.",
+      "All 12 Playwright tests passed with installed Chrome, including desktop and narrow navigation and search.",
+      "Private-path scan and git diff whitespace check passed."
+    ]
   }
 }

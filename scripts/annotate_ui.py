@@ -8,6 +8,10 @@ OUT = ROOT / 'assets/images'
 manifest = json.loads((OUT / 'capture-manifest.json').read_text())
 images = {i['file'].removesuffix('.png'): i for i in manifest['images']}
 SPECS = {
+    'new-projection': ('new-projection', 'Create a projection', 'discovery.html#projections', [('projection_inputs', 'Vector data and optional Filter: choose the input Items'), ('combo_discovery_method', 'Method: choose how to arrange the vectors'), ('edit_run_name', 'Output name: name the projection'), ('tree_parameters', 'Parameters and readiness check: review settings, estimated memory and readiness'), ('button_run', 'Create Projection: start the calculation')]),
+    'model-execution': ('model-execution', 'Review an image embedding run', 'embeddings.html#run', [('combo_input_image', 'Media Source: choose the registered images to process'), ('edit_output_name', 'Output name: name the resulting vector set'), ('execution_device', 'Execution device: Auto is selected; choices depend on the model and computer'), ('tree_parameters', 'Preparation settings: review resizing, interpolation and cropping'), ('button_run', 'Run Model: start after reviewing the inputs and settings')]),
+    'discovery-met': ('discovery-met', 'Explore the MET collection', 'quick-start.html#explore', [('list_projections', 'Projections: switch between prepared calculated projections'), ('button_pan_tool', 'Pan mode: drag the map and scroll to zoom'), ('button_selection_tool', 'Item selection: click an Item to open its details')]),
+    'model-zoo': ('model-zoo', 'Choose a model for your collection', 'embeddings.html#models', [('tree_model_zoo', 'Model list: select a model that supports your media type'), ('browser_model_card', 'Model information: review the selected model card and download size below it'), ('button_install_model', 'Install model: start installing the selected model')]),
     'media-overview': ('media-overview', 'Find the Media panels', 'assets.html#panels', [('panel_media_sources_host', 'Media Sources: register and link originals'), ('panel_thumbnails_host', 'Preview Assets: inspect generated sets and jobs')]),
     'embeddings-overview': ('embeddings-overview', 'Find the Embeddings panels', 'embeddings.html#panels', [('panel_local_models', 'Models: install, inspect and run models'), ('tabs_run_details', 'Vector Data: expand Progress, Info and Clusters'), ('button_add_clustering', 'Add a clustering calculation to this vector set')]),
     'metadata-overview': ('metadata-overview', 'Find the Metadata panels', 'metadata.html#panels', [('tabs_metadata', 'Switch between Items and imported source tables'), ('table_metadata', 'Inspect the selected table'), ('tabs_metadata_groups', 'Browse Clusters, Manual and Nearest Neighbors groups')]),
@@ -16,6 +20,8 @@ SPECS = {
     'figures-overview': ('figures-overview', 'Find the Figures controls', 'figures.html#panels', [('panel_snapshots_host', 'Drag a source snapshot into a plot'), ('button_plot_settings_0_0', 'Open Presets for this plot'), ('panel_plot_presets', 'Override one plot component at a time'), ('panel_figure_settings_host', 'Set page-wide Layout, Text, Markers and Legend options')]),
     'animation-timeline': ('animation-timeline', 'Arrange and time animation frames', 'figures.html#animation', [('list_animation_sequence', 'Drag frames to change their order; select a frame to inspect it'), ('spin_speed_ms', 'Set the time between frames'), ('combo_repeat_style', 'Choose looping, ping pong or a single pass')]),
     'project-chooser': ('project-chooser', 'Choose a project', 'projects.html#open', [('button_new_project', 'Start a new project'), ('list_projects', 'Select a listed project'), ('button_open_project', 'Open the selection')]),
+    'project-chooser-empty': ('project-chooser-empty', 'Open the example collection', 'quick-start.html#example', [('button_download_example', 'Download MET Example prepares the example collection for this walkthrough'), ('button_new_project', 'New Project starts an empty collection for your own material')]),
+    'snapshots-panel': ('snapshots-panel', 'Save and restore your view', 'quick-start.html#save', [('button_add_snapshot', 'add new: name and save the current view'), ('saved_snapshot', 'Saved snapshot: select the entry to restore its view and settings'), ('button_update_snapshot_0', 'update: save changes to the selected snapshot, replacing its earlier view and settings. Changes are not saved automatically.')]),
     'metadata-link': ('metadata-link', 'Link metadata to existing Items', 'metadata.html#link', [('combo_source_column', 'Source identifier'), ('combo_target_column', 'Items identifier'), ('label_match_coverage', 'Review matched and unmatched records'), ('button_link', 'Create the link')]),
     'preview-settings': ('preview-settings', 'Create video previews', 'assets.html#previews', [('combo_preview_kind', 'Preview type'), ('edit_thumbnail_variant_name', 'Output name'), ('tree_parameters', 'Duration and position')]),
     'discovery-colors': ('discovery-colors', 'Map metadata to point colors', 'discovery.html#appearance', [('documentation_native_canvas', 'Canvas: inspect the colored Items'), ('combo_point_color_column', 'Appearance: choose the field and adjust its colors')]),
@@ -43,7 +49,7 @@ for name, (base, title, back, targets) in SPECS.items():
     for number, (target, label) in enumerate(targets, 1):
         x,y,rw,rh = info['targets'][target]
         y += top_pad
-        if not name.endswith('-overview') and name not in {'discovery-colors', 'group-export', 'item-details', 'pins-settings', 'animation-timeline'} and target != 'label_reduction_storage':
+        if not name.endswith('-overview') and name not in {'discovery-colors', 'group-export', 'item-details', 'pins-settings', 'animation-timeline', 'model-zoo', 'new-projection'} and target not in {'label_reduction_storage', 'list_projections'}:
             svg.append(f'<rect x="{x+1}" y="{y+1}" width="{rw-2}" height="{rh-2}" rx="3" fill="none" stroke="#28605a" stroke-width="2"/>')
         if toolbar:
             cx,cy,r,num = w+14,y+rh/2,10,label
@@ -51,6 +57,38 @@ for name, (base, title, back, targets) in SPECS.items():
         else:
             cx,cy,r,num = max(11,x-3),max(11,y-6),11,str(number)
             if target == "documentation_native_canvas": cx,cy = x+16,y+16
+            if name == 'new-projection':
+                cx,cy = x+rw-12,y-11
+                if target == 'projection_inputs':
+                    svg.append(f'<rect x="{x-2}" y="{y-2}" width="{rw+4}" height="{rh+4}" rx="3" fill="none" stroke="#28605a" stroke-width="1.5"/>')
+                if target == 'tree_parameters':
+                    ax,ay,aw,ah = info['targets']['panel_projection_assessment']
+                    edge = max(x+rw,ax+aw)+7
+                    cy = (y+rh+ay)/2
+                    cx = edge-10
+                    svg.append(f'<path d="M {edge-5} {y} H {edge} V {ay+ah} H {edge-5}" fill="none" stroke="#28605a" stroke-width="1.5"/>')
+            if name == 'model-execution':
+                cx,cy = x+rw-12,y-8
+                if target == 'tree_parameters': cx = x+rw-28
+            if name == 'discovery-met':
+                if target == 'list_projections':
+                    cx,cy = x+rw-42,y-21
+                else:
+                    cx,cy = x+rw+16,y+rh/2
+                    svg.append(f'<path d="M {x+rw} {cy} H {cx-11}" stroke="#28605a" stroke-width="2"/>')
+            if name == 'model-zoo':
+                cx,cy = (x-16,y+rh/2) if target == 'button_install_model' else (x+rw-14,y+14)
+                if target == 'browser_model_card': cx = x+rw-38
+            if name == 'project-chooser-empty' and target == 'button_download_example':
+                cx,cy = x-16,y+rh/2
+            if name == 'snapshots-panel':
+                if target == 'button_add_snapshot':
+                    cx,cy = x+rw+15,y+rh/2
+                elif target == 'button_update_snapshot_0':
+                    cx,cy = x-14,y+rh/2
+                else:
+                    cx,cy = x+rw/2,y+rh+13
+                    svg.append(f'<path d="M {cx} {y+rh} V {cy-11}" stroke="#28605a" stroke-width="2"/>')
             # Above these controls, labels occupy the left edge. Anchor badges
             # over the clear right edge so they never cover the label text.
             if target in {'combo_reduction_method', 'label_reduction_storage',
@@ -91,9 +129,10 @@ for name, (base, title, back, targets) in SPECS.items():
     notes = f'<p>The outline identifies {html.escape(title)}. Pan remains selected in this shared toolbar image.</p>' if toolbar else '<ol>' + ''.join('<li>'+html.escape(t[1])+'</li>' for t in targets) + '</ol>'
     width = canvas_w * 2
     base_offset = f';position:absolute;top:{top_pad*2}px' if top_pad else ''
+    image_alt = 'Model Zoo with ResNet50_IN1k selected and its published model card' if name == 'model-zoo' else title + ' using example data'
     page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | EIDORA</title>
 <style>body{{margin:24px;font:16px/1.6 system-ui,sans-serif;color:#293d36;background:#fff}}a{{color:#28605a}}h1{{font-size:24px}}.scroll{{max-width:100%;overflow:auto}}.image{{position:relative;width:{width}px;height:{canvas_h*2}px}}img{{display:block}}.base{{width:{w*2}px;height:{h*2}px{base_offset}}}.overlay{{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}}</style></head>
-<body><a href="../../{back}">← Back to the guide</a><h1>{title}</h1>{notes}<p>Full-resolution view. Scroll horizontally on small screens; browser zoom is available. <a href="{base}.png">Open the original image</a>.</p><div class="scroll"><div class="image"><img class="base" src="{base}.png" alt="{html.escape(title)} using example data"><img class="overlay" src="{name}-annotations.svg" alt="" aria-hidden="true"></div></div></body></html>'''
+<body><a href="../../{back}">← Back to the guide</a><h1>{title}</h1>{notes}<p>Full-resolution view. Scroll horizontally on small screens; browser zoom is available. <a href="{base}.png">Open the original image</a>.</p><div class="scroll"><div class="image"><img class="base" src="{base}.png" alt="{html.escape(image_alt)}"><img class="overlay" src="{name}-annotations.svg" alt="" aria-hidden="true"></div></div></body></html>'''
     (OUT / f'{name}-view.html').write_text(page+'\n')
 print(f'Generated {len(SPECS)} overlays and annotated enlargement pages.')

@@ -74,10 +74,13 @@ for info in manifest['images']:
     if hashlib.sha256(data).hexdigest() != info['image_sha256']: errors.append('Stale capture hash: '+info['file'])
     if tuple(info['pixel_size']) != struct.unpack('>II',data[16:24]): errors.append('Capture size: '+info['file'])
     if info['pixel_size'] != [2*n for n in info['logical_size']]: errors.append('Not 2x: '+info['file'])
-    if info['file'].startswith('discovery-'):
+    if info['file'].startswith('discovery-') or info['file'] == 'snapshots-panel.png':
         checks = info['fixture_sizing']
-        if (info.get('capture_platform') in ('offscreen','minimal') or not checks.get('backend','').startswith('qtquick_native_') or checks.get('uploaded_points') != 72 or checks.get('completed_frames',0) < 2 or checks.get('colored_framebuffer_pixels',0) < 400):
+        expected_points = 5400 if info['file'] == 'discovery-met.png' else 72
+        if (info.get('capture_platform') in ('offscreen','minimal') or not checks.get('backend','').startswith('qtquick_native_') or checks.get('uploaded_points') != expected_points or checks.get('completed_frames',0) < 2 or checks.get('colored_framebuffer_pixels',0) < 400):
             errors.append('Incomplete native capture checks: '+info['file'])
+        if info['file'] == 'discovery-met.png' and (checks.get('archive_sha256') != '0e3501ff63bd37be09c679e403fb9bd488f005e48a4f8860b2f009c340b350b5' or checks.get('expected_items') != expected_points or not checks.get('archive_entry_hashes')):
+            errors.append('Incomplete MET archive provenance')
         if info['file'] == 'discovery-lasso.png' and not checks.get('lasso_frame_changed'):
             errors.append('Unchanged lasso framebuffer')
     w,h = info['logical_size']

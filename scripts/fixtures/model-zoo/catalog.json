@@ -1,0 +1,225 @@
+{
+  "provenance": {
+    "retrieved_on": "2026-12-08",
+    "model_repository": "EIDORA/ResNet50_IN1k",
+    "model_revision": "79a2b4238d05b6a188cace2cdb895f553b97adf7",
+    "source_responses": [
+      {
+        "url": "https://huggingface.co/api/models/EIDORA/ResNet50_IN1k?blobs=true",
+        "sha256": "da03a690eae4008123b670d410d924c68645d76016344bb6abb7537d70eef036",
+        "file": "model.json"
+      },
+      {
+        "url": "https://huggingface.co/EIDORA/ResNet50_IN1k/resolve/79a2b4238d05b6a188cace2cdb895f553b97adf7/README.md",
+        "sha256": "8e73f1ee33bc9aa376abf976cc14edfa206b29bf2c9e2fccdae73f52ab1c8eb9",
+        "file": "README.md"
+      },
+      {
+        "url": "https://huggingface.co/EIDORA/ResNet50_IN1k/resolve/79a2b4238d05b6a188cace2cdb895f553b97adf7/config.yaml",
+        "sha256": "6ebe5ba5473bce4bf8313b15a8e9f4949f30ba9dedd220f926e54fc5382ad770",
+        "file": "config.yaml"
+      },
+      {
+        "url": "https://huggingface.co/api/collections?owner=EIDORA",
+        "sha256": "cb0d8b9cc27f925dc4dd013207fdd7a19b07d481763947af614e98a92e3068a1",
+        "file": "collections-list.json"
+      },
+      {
+        "url": "https://huggingface.co/api/collections/EIDORA/multimodal-models-6a50f7c8ed1d5015cd62be32",
+        "sha256": "f3ba0a30e92c77d1f413b9b9f6b339b61703b68c0d8a1ca1cf6b9d7535f41167",
+        "file": "collection-0.json"
+      },
+      {
+        "url": "https://huggingface.co/api/collections/EIDORA/audio-models-6a50f7b86c93ce05a7cfc36e",
+        "sha256": "cf10b30672f330c3b7974ad56e5dbc7ce7e9a4a4854d4076dbf2ca7c37645b88",
+        "file": "collection-1.json"
+      },
+      {
+        "url": "https://huggingface.co/api/collections/EIDORA/video-models-6a50f7af58a0caf8ad2496b5",
+        "sha256": "a9f08f15fc02a1fb76d94a21c53fa5a29f774a9ec195f2846874d02c678ad23d",
+        "file": "collection-2.json"
+      },
+      {
+        "url": "https://huggingface.co/api/collections/EIDORA/text-models-6a50f7a1b04b25a4ef6e7e8f",
+        "sha256": "6dc555873bee25b7de4f6ccfc9086266b5d6d6e42716388fbfe1a9389940b238",
+        "file": "collection-3.json"
+      },
+      {
+        "url": "https://huggingface.co/api/collections/EIDORA/image-models-6a50d43e8a3fe1f677f736b5",
+        "sha256": "d3cea64d6bf0b689254d14a6647e4115a0a5489ad3a616e997e5377b5bd2bf4f",
+        "file": "collection-4.json"
+      }
+    ],
+    "collection_scope": "All public collection groups in API order; only fields consumed by the application parser retained.",
+    "card_scope": "README.md and config.yaml are byte-for-byte copies at the recorded immutable revision; no weights downloaded."
+  },
+  "selected_model": "EIDORA/ResNet50_IN1k",
+  "repository_revision": "79a2b4238d05b6a188cace2cdb895f553b97adf7",
+  "files": [
+    {
+      "rfilename": ".gitattributes",
+      "size": 1576
+    },
+    {
+      "rfilename": "README.md",
+      "size": 5573
+    },
+    {
+      "rfilename": "config.yaml",
+      "size": 2915
+    },
+    {
+      "rfilename": "model.onnx",
+      "size": 93954407
+    }
+  ],
+  "collections": [
+    {
+      "slug": "EIDORA/multimodal-models-6a50f7c8ed1d5015cd62be32",
+      "title": "Multimodal Models",
+      "items": [
+        {
+          "id": "EIDORA/CLIP_ViTB32_Multimodal",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        }
+      ]
+    },
+    {
+      "slug": "EIDORA/audio-models-6a50f7b86c93ce05a7cfc36e",
+      "title": "Audio Models",
+      "items": [
+        {
+          "id": "EIDORA/Wav2Vec2_Base_Speech",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        },
+        {
+          "id": "EIDORA/AST_Audio_768",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        },
+        {
+          "id": "EIDORA/CLAP_HTSAT_Audio",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        }
+      ]
+    },
+    {
+      "slug": "EIDORA/video-models-6a50f7af58a0caf8ad2496b5",
+      "title": "Video Models",
+      "items": [
+        {
+          "id": "EIDORA/VideoMAE_Base_K400",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        },
+        {
+          "id": "EIDORA/TimeSformer_Base_K400",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        },
+        {
+          "id": "EIDORA/SigLIP_Base_Video",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        }
+      ]
+    },
+    {
+      "slug": "EIDORA/text-models-6a50f7a1b04b25a4ef6e7e8f",
+      "title": "Text Models",
+      "items": [
+        {
+          "id": "EIDORA/MiniLM_L6_v2_Text",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        },
+        {
+          "id": "EIDORA/Multilingual_E5_Base",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        },
+        {
+          "id": "EIDORA/BERT_Base_Uncased",
+          "type": "model",
+          "repoType": "model"
+        },
+        {
+          "id": "EIDORA/GloVe_6B_300D",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        },
+        {
+          "id": "EIDORA/Word2Vec_Wiki2021_300D",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        },
+        {
+          "id": "EIDORA/CLAP_HTSAT_Text",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        }
+      ]
+    },
+    {
+      "slug": "EIDORA/image-models-6a50d43e8a3fe1f677f736b5",
+      "title": "Image Models",
+      "items": [
+        {
+          "id": "EIDORA/DINO_ViTS16_IN1k",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        },
+        {
+          "id": "EIDORA/AlexNet_IN1k",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        },
+        {
+          "id": "EIDORA/ResNet50_IN1k",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        },
+        {
+          "id": "EIDORA/VGG16_IN1k",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        },
+        {
+          "id": "EIDORA/CLIP_ViTB32_Image",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        },
+        {
+          "id": "EIDORA/ViT_Base_Patch16_224",
+          "type": "model",
+          "repoType": "model",
+          "pipeline_tag": "feature-extraction"
+        }
+      ]
+    }
+  ],
+  "sha256": {
+    "README.md": "8e73f1ee33bc9aa376abf976cc14edfa206b29bf2c9e2fccdae73f52ab1c8eb9",
+    "config.yaml": "6ebe5ba5473bce4bf8313b15a8e9f4949f30ba9dedd220f926e54fc5382ad770"
+  }
+}

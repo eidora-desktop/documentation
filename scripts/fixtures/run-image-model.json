@@ -1,0 +1,72 @@
+{
+  "provenance": {
+    "repository": "ONNX_pipelines",
+    "revision": "63837e7a70d8ae3a42d2b9c6caee3e862f2f8b70",
+    "path": "models/image-resnet50-imagenet-light.yaml",
+    "sha256": "e438d62d5abc146bc40db53f1445f71aa28c6f4bef90374481ae691cc6a6311c",
+    "release_status": "draft",
+    "scope": "Identity, dimensions, execution providers and preparation copied from the tracked model specification. This fixture does not establish package availability or successful execution."
+  },
+  "id": "eidora/image-resnet50-imagenet-light",
+  "label": "ResNet50 Image Light",
+  "version": "0.1.0",
+  "output_dimensions": 2048,
+  "runtime_contract": {
+    "modality": "image",
+    "execution_providers": [
+      "CPUExecutionProvider"
+    ],
+    "preparation": {
+      "width": 224,
+      "height": 224,
+      "layout": "NCHW",
+      "resize": "short_edge_crop",
+      "interpolation": "bilinear",
+      "rescale": 0.00392156862745098,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "alpha_background": [
+        0,
+        0,
+        0
+      ],
+      "short_edge": 232,
+      "parameters": {
+        "resize": {
+          "default": "short_edge_crop",
+          "choices": [
+            "stretch",
+            "fill_crop",
+            "fit_pad",
+            "short_edge_crop"
+          ]
+        },
+        "interpolation": {
+          "default": "bilinear",
+          "choices": [
+            "nearest",
+            "bilinear",
+            "bicubic",
+            "lanczos"
+          ]
+        },
+        "crop_position": {
+          "default": "center"
+        },
+        "short_edge": {
+          "default": 232,
+          "minimum": 224,
+          "maximum": 2048
+        }
+      }
+    }
+  }
+}

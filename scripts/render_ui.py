@@ -23,8 +23,13 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-VIEWS = ('project-chooser', 'metadata-link', 'canvas-tools', 'preview-settings', 'figure-settings', 'discovery-colors', 'discovery-lasso', 'vector-reduction', 'group-export', 'filter-query', 'slicer-controls', 'item-details', 'vector-import')
-VIEWS += ('media-overview', 'embeddings-overview', 'metadata-overview', 'discovery-overview', 'pins-settings', 'figures-overview', 'animation-timeline')
+MET_VIEW = 'discovery-met'
+VIEWS = ('project-chooser', 'project-chooser-empty', 'metadata-link', 'canvas-tools', 'preview-settings', 'figure-settings', 'discovery-colors', 'discovery-lasso', 'vector-reduction', 'group-export', 'filter-query', 'slicer-controls', 'item-details', 'vector-import')
+VIEWS += ('media-overview', 'embeddings-overview', 'metadata-overview', 'discovery-overview', 'pins-settings', 'figures-overview', 'animation-timeline', 'snapshots-panel')
+VIEWS += (MET_VIEW,)
+VIEWS += ('model-execution',)
+VIEWS += ('new-projection',)
+VIEWS += ('model-zoo',)
 
 
 def main():
@@ -34,8 +39,11 @@ def main():
     parser.add_argument('--views', nargs='+', required=True, choices=VIEWS)
     parser.add_argument('--platform', choices=('offscreen', 'native'), default='offscreen')
     parser.add_argument('--revision', help='Render tracked source at this commit in temporary storage; reuse the native binary, recording its hash.')
+    parser.add_argument('--met-archive', type=Path, help='Pinned public MET ZIP; required only for discovery-met. Never installed as a project.')
     args = parser.parse_args()
-    if any(v.startswith('discovery-') for v in args.views) and args.platform != 'native':
+    if MET_VIEW in args.views and not args.met_archive:
+        parser.error('discovery-met requires --met-archive pointing to the pinned public MET ZIP.')
+    if any(v.startswith('discovery-') or v == 'snapshots-panel' for v in args.views) and args.platform != 'native':
         parser.error('Discovery captures require --platform native and a working graphics session.')
     source = args.source.resolve()
     output = args.output.resolve()
@@ -59,10 +67,10 @@ def main():
                     shutil.copytree(source/relative, frozen/relative, dirs_exist_ok=True)
             source = frozen
         sys.path.insert(0, str(source / 'src'))
-        render(args.views, source, output, scratch, revision)
+        render(args.views, source, output, scratch, revision, args.met_archive)
 
 
-def render(views, source, output, scratch, revision):
+def render(views, source, output, scratch, revision, met_archive=None):
     os.environ["MPLCONFIGDIR"] = str(scratch / "matplotlib")
     os.environ["XDG_CACHE_HOME"] = str(scratch / "cache")
     from PySide6 import QtCore, QtGui, QtWidgets
@@ -111,7 +119,14 @@ def render(views, source, output, scratch, revision):
                 values.append(child.toPlainText())
             if isinstance(child, QtWidgets.QComboBox):
                 values.extend(child.itemText(i) for i in range(child.count()))
-            if isinstance(child, QtWidgets.QAbstractItemView) and child.model():
+            if isinstance(child, QtWidgets.QTreeWidget):
+                iterator = QtWidgets.QTreeWidgetItemIterator(child)
+                while iterator.value() is not None:
+                    item = iterator.value()
+                    for column in range(child.columnCount()):
+                        values.extend((item.text(column), item.toolTip(column)))
+                    iterator += 1
+            elif isinstance(child, QtWidgets.QAbstractItemView) and child.model():
                 model = child.model()
                 columns = 1 if isinstance(model, QtCore.QAbstractListModel) else model.columnCount(QtCore.QModelIndex())
                 for row in range(min(model.rowCount(QtCore.QModelIndex()), 100)):
@@ -125,7 +140,7 @@ def render(views, source, output, scratch, revision):
             raise RuntimeError('Private local path found in fixture text')
         return values
 
-    def save(widget, view, targets, dependencies, state, sizing=None):
+    def save(widget, view, targets, dependencies, state, sizing=None, popups=()):
         widget.ensurePolished()
         theme.apply_to(widget)
         if widget.layout():
@@ -150,6 +165,18 @@ def render(views, source, output, scratch, revision):
             rectangles[name] = [pos.x(), pos.y(), rect.width(), rect.height()]
         filename = view + '.png'
         pixmap = widget.grab()
+        # QWidget.grab omits native tooltip windows. Grab only these owned
+        # fixture widgets at their real positions; never capture the desktop.
+        for popup in popups:
+            if not popup.isVisible() or popup.parentWidget() is not widget:
+                raise RuntimeError('Expected a visible fixture-owned popup')
+            text.extend(visible_text(popup))
+            pos = widget.mapFromGlobal(popup.pos())
+            if not bounds.contains(QtCore.QRect(pos, popup.size())):
+                raise RuntimeError('Fixture popup extends outside the capture')
+            painter = QtGui.QPainter(pixmap)
+            painter.drawPixmap(pos, popup.grab())
+            painter.end()
         if pixmap.width() != 2 * widget.width() or pixmap.height() != 2 * widget.height():
             raise RuntimeError('Expected an exact 2x capture')
         if not pixmap.save(str(output / filename), 'PNG'):
@@ -165,7 +192,7 @@ def render(views, source, output, scratch, revision):
             'image_sha256': hashlib.sha256((output/filename).read_bytes()).hexdigest(),
         })
 
-    def chooser():
+    def chooser(empty=False):
         from MainWindow.controllers.project_chooser_controller import ProjectChooserController
         from project.domain import Project
         from project.service import ProjectService
@@ -175,6 +202,8 @@ def render(views, source, output, scratch, revision):
             normalize_name = staticmethod(ProjectService.normalize_name)
 
             def list_known_projects(self, **_):
+                if empty:
+                    return []
                 return [Project('MET_Example', self.workspace_root/'MET_Example', 1),
                         Project('Botanical_collection', self.workspace_root/'Botanical_collection', 1)]
 
@@ -186,16 +215,32 @@ def render(views, source, output, scratch, revision):
         label = dialog.findChild(QtWidgets.QLabel, 'label_instruction')
         width = max(220, label.fontMetrics().horizontalAdvance(label.text()) + 48)
         branding.setFixedWidth(width)
-        dialog.resize(880, 420)
+        dialog.resize(640 if empty else 880, 420)
         dialog.show()
         settle()
         if label.fontMetrics().horizontalAdvance(label.text()) > label.contentsRect().width():
             raise RuntimeError('Project chooser instruction would wrap')
-        save(dialog, 'project-chooser', ['button_new_project', 'list_projects', 'button_open_project', 'button_import_project'],
+        targets = ['button_new_project', 'list_projects', 'button_open_project', 'button_import_project']
+        state = 'Two example projects; first project selected; only /example/projects paths.'
+        sizing = {'branding_width': width, 'reason': 'Keep the chooser instruction on one line; fixture-only geometry.'}
+        if empty:
+            projects = dialog.findChild(QtWidgets.QListWidget, 'list_projects')
+            panel = dialog.findChild(QtWidgets.QWidget, 'panel_no_projects')
+            download = dialog.findChild(QtWidgets.QPushButton, 'button_download_example')
+            open_button = dialog.findChild(QtWidgets.QPushButton, 'button_open_project')
+            new_button = dialog.findChild(QtWidgets.QPushButton, 'button_new_project')
+            if projects.count() or projects.isVisible() or not panel.isVisible() or not download.isEnabled() or open_button.isEnabled() or not new_button.isDefault():
+                raise RuntimeError('Expected empty chooser with Download MET Example enabled and Open disabled')
+            targets = ['button_download_example', 'button_new_project', 'label_instruction',
+                       'label_no_projects', 'button_open_project', 'button_import_project', 'button_more_options']
+            state = 'No known projects; Download MET Example available; New Project is the default action; Open disabled. No download or project creation invoked.'
+            sizing.update({'requested_size': [640, 420], 'empty_state_checked': True,
+                           'instruction_single_line_checked': True})
+        save(dialog, 'project-chooser-empty' if empty else 'project-chooser', targets,
              ['src/MainWindow/ui/project_chooser.ui',
-              'src/MainWindow/controllers/project_chooser_controller.py', 'src/MainWindow/controllers/project_chooser_row.py'],
-             'Two example projects; first project selected; only /example/projects paths.',
-             {'branding_width': width, 'reason': 'Keep the chooser instruction on one line; fixture-only geometry.'})
+              'src/MainWindow/controllers/project_chooser_controller.py', 'src/MainWindow/controllers/project_chooser_row.py',
+              'src/shared/qt/branding.py', 'src/shared/branding/eidora_logo_ui.png', 'src/shared/branding/eidora_wordmark.svg'],
+             state, sizing)
         dialog.hide()
         controller.dispose()
 
@@ -328,6 +373,9 @@ def render(views, source, output, scratch, revision):
         controller.shutdown();plot.shutdown();controller.widget.close();plot.widget.close()
 
     def discovery(view):
+        if view == MET_VIEW:
+            from met_discovery_fixture import capture_met_discovery
+            return capture_met_discovery(met_archive, source, scratch, app, settle, save)
         from discovery_fixture import capture_discovery
         capture_discovery(view, source, scratch, app, settle, save)
 
@@ -348,11 +396,30 @@ def render(views, source, output, scratch, revision):
         with patch('shared.paths.application_data_root', return_value=scratch/'application-data'):
             capture_panel(view, scratch, settle, save)
 
+    def model_execution():
+        from model_execution_fixture import capture_model_execution
+        capture_model_execution(scratch, settle, save)
+
+    def new_projection():
+        from projection_fixture import capture_projection
+        capture_projection(settle, save, theme)
+
+    def model_zoo():
+        from model_zoo_fixture import capture_model_zoo
+        capture_model_zoo(scratch, settle, save)
+        images[-1]['fixture_hashes'] = {
+            name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
+            for name in ('scripts/model_zoo_fixture.py', 'scripts/fixtures/model-zoo/catalog.json',
+                         'scripts/fixtures/model-zoo/README.md', 'scripts/fixtures/model-zoo/config.yaml')
+        }
+
     def deny_network(*_, **__):
         raise RuntimeError('Network access is disabled for documentation fixtures')
 
     with patch.object(socket.socket, 'connect', deny_network), patch.object(socket, 'create_connection', deny_network):
         renderers = {'project-chooser': chooser, 'metadata-link': metadata, 'canvas-tools': canvas, 'preview-settings': previews, 'figure-settings': figure_settings,
+                     'project-chooser-empty': lambda: chooser(empty=True),
+                     'model-zoo': model_zoo,
                      'discovery-colors': lambda: discovery('discovery-colors'),
                      'discovery-lasso': lambda: discovery('discovery-lasso'),
                      'vector-reduction': lambda: workspace('vector-reduction'),
@@ -362,6 +429,10 @@ def render(views, source, output, scratch, revision):
                      'item-details': lambda: workflow('item-details'),
                      'vector-import': lambda: workflow('vector-import')}
         renderers['discovery-overview'] = lambda: discovery('discovery-overview')
+        renderers[MET_VIEW] = lambda: discovery(MET_VIEW)
+        renderers['snapshots-panel'] = lambda: discovery('snapshots-panel')
+        renderers['model-execution'] = model_execution
+        renderers['new-projection'] = new_projection
         for view in ('media-overview', 'embeddings-overview', 'metadata-overview', 'pins-settings', 'figures-overview', 'animation-timeline'):
             renderers[view] = lambda view=view: overview(view)
         for view in dict.fromkeys(views):
@@ -382,6 +453,11 @@ def render(views, source, output, scratch, revision):
                            for name in ('linking-vectors.csv', 'linking-metadata.csv', 'discovery-example.csv', 'curtis-botanical-plate-8620.jpg')},
         'images': retained + images,
     }
+    for item in manifest['images']:
+        manifest['fixture_hashes'].update(item.get('fixture_hashes', {}))
+        if item['file'] == 'model-execution.png':
+            fixture = item['fixture_sizing']
+            manifest['fixture_hashes'][fixture['fixture_file']] = fixture['fixture_sha256']
     (output/'capture-manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False)+'\n')
     print(json.dumps({'rendered': [i['file'] for i in images], 'sizes': {i['file']: i['pixel_size'] for i in images},
                       'privacy_check': 'passed', 'fixture_state_checks': 'passed'}))

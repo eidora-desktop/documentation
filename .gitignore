@@ -9,3 +9,6 @@ __pycache__/
 /_site/
 /test-results/
 /playwright-report/
+
+# Finder metadata
+.DS_Store

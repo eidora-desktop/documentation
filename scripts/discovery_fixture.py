@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 
 def capture_discovery(view, source, scratch, app, settle, save):
+    overview = view in ('discovery-overview', 'snapshots-panel')
     import numpy as np
     from PySide6 import QtCore, QtGui, QtWidgets
     from shared.qt.ui_loader import load_ui
@@ -54,7 +55,7 @@ def capture_discovery(view, source, scratch, app, settle, save):
         appearance.apply_preset_payload({'point':{'size':8,'opacity':1}, 'point_colors':{'appearance_mode':'mapped','mode':'categorical','column':'object_type','mapping':mapping},'border':{'width':0}})
         settle(lambda: not appearance._metadata_options._pending and appearance._metadata_options._active is None)
         appearance.set_point_color_view_counts('object_type',counts,len(ids),total_counts=counts,total=len(ids))
-        if view == 'discovery-overview':
+        if overview:
             from DiscoveryArea.controllers.discovery_panel_controller import DiscoveryPanelController
             from DiscoveryArea.controllers.transform_panel_controller import TransformPanelController
             from DiscoveryArea.controllers.filters_panel_controller import FiltersPanelController
@@ -92,7 +93,7 @@ def capture_discovery(view, source, scratch, app, settle, save):
                 host.findChild(QtWidgets.QWidget, name).hide()
             host.resize(820, 420)
             host.findChild(QtWidgets.QSplitter,'splitter_3').setSizes([506,305])
-        elif view == 'discovery-overview':
+        elif overview:
             host.resize(1200,640)
             host.findChild(QtWidgets.QSplitter,'splitter_3').setSizes([880,310])
             host.findChild(QtWidgets.QSplitter,'splitter_left_middle').setSizes([310,560])
@@ -123,7 +124,7 @@ def capture_discovery(view, source, scratch, app, settle, save):
         runtime = detect_native_renderer_runtime()
         sizing = {'reason':'Actual Discovery parent and splitters; unrelated panels collapsed for this detail. No control relayout or renderer patch.', 'backend':canvas._render_backend_name.split(':',1)[0], 'native_binary_sha256':hashlib.sha256(runtime.library_path.read_bytes()).hexdigest(), 'uploaded_points':len(ids),'completed_frames':len(frames),'colored_framebuffer_pixels':int(colored.sum()),'fixture':'assets/examples/discovery-example.csv','logical_font_pixels':16}
         try:
-            if view == 'discovery-overview':
+            if overview:
                 from DiscoveryArea.presets_repository import PresetEntry
                 from shared.qt.thumbnail import square_thumbnail
                 preview = QtGui.QPixmap.fromImage(framebuffer)
@@ -133,8 +134,27 @@ def capture_discovery(view, source, scratch, app, settle, save):
                     dependencies += ['src/DiscoveryArea/ui/'+p+'.ui' for p in ('projections_panel','transform_panel','transform_grid_element','transform_overlap_element','filters_panel','slicer_panel','snapshots_panel')]
                     dependencies += ['src/DiscoveryArea/controllers/'+p+'.py' for p in ('discovery_panel_controller','transform_panel_controller','transform_element_controllers','filters_panel_controller','slicer_panel_controller','snapshots_panel_controller')]
                     sizing.update(reason='Complete real Discovery layout; all panels mounted, splitters sized for orientation. Saved-view thumbnail is the completed native fixture framebuffer. No project opened.',requested_size=[1200,640])
-                    save(host,view,['splitter_discovery_left','panel_canvas_center','panel_slicer_host','splitter_discovery_sidebar'],dependencies,
-                         '72 synthetic vector-backed Items on the native canvas with all workspace panels, one example imported projection and one in-memory snapshot entry. All Items included; no filter, transform, group or snapshot persisted.',sizing)
+                    if view == 'snapshots-panel':
+                        panel = snapshots.widget
+                        entries = panel.findChild(QtWidgets.QListWidget, 'list_snapshots')
+                        if entries.count() != 1:
+                            raise RuntimeError('Expected exactly one example snapshot')
+                        row = entries.visualItemRect(entries.item(0))
+                        if not entries.viewport().rect().contains(row):
+                            raise RuntimeError('The saved snapshot row is clipped')
+                        row.moveTopLeft(entries.viewport().mapTo(panel, row.topLeft()))
+                        sizing.update(reason='Detail of the Snapshots widget in the complete real Discovery parent layout; no panel resizing or control relayout. Thumbnail reuses the completed native fixture framebuffer.',
+                                      parent_logical_size=[host.width(), host.height()],
+                                      snapshot_count=entries.count())
+                        dependencies += ['src/shared/qt/thumbnail.py', 'src/shared/qt/item_views.py',
+                                         'src/DiscoveryArea/presets_repository.py', 'src/shared/qt/name_dialog.py',
+                                         'src/shared/icons/material/snapshot.svg', 'src/shared/icons/material/snapshot_size.svg']
+                        save(panel,view,{'button_add_snapshot':None, 'saved_snapshot':row,
+                                        'button_snapshots_options':None, 'button_update_snapshot_0':None},dependencies,
+                             'One in-memory snapshot named All Items, with a thumbnail from the completed native 72-Item example canvas. add new enabled; update disabled because the view is unchanged. No project opened or snapshot persisted.',sizing)
+                    else:
+                        save(host,view,['splitter_discovery_left','panel_canvas_center','panel_slicer_host','splitter_discovery_sidebar'],dependencies,
+                             '72 synthetic vector-backed Items on the native canvas with all workspace panels, one example imported projection and one in-memory snapshot entry. All Items included; no filter, transform, group or snapshot persisted.',sizing)
             elif view == 'discovery-colors':
                 panes = [host.findChild(QtWidgets.QWidget,n) for n in ('panel_canvas_center','panel_appearance_host')]
                 edges = [(p.mapTo(host,QtCore.QPoint()).y(),p.height()) for p in panes]

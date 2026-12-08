@@ -45,7 +45,6 @@
 <h1>Introduction</h1>
 <p class="lead">Explore multimodal collections in Discovery's interactive map, connect embeddings with metadata, and turn findings into figures.</p>
 <p class="page-meta" data-pagefind-ignore>EIDORA 0.3</p>
-<p class="review-note" data-pagefind-ignore><strong>Guide in preparation</strong> | This documentation is still being reviewed. Some instructions may be incomplete or inaccurate.</p>
 <details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections"><a href="#start">Start with an example</a>
 <a href="#items">When does something become an Item?</a>
 <a href="#your-data">Bring your own collection</a>
@@ -54,8 +53,7 @@
 <section id="start" data-pagefind-title="Start with an example">
 <h2>Start with an example</h2>
 <p>EIDORA is a desktop application for exploring multimodal collections of images, video, audio, and text. It can calculate embeddings, let you explore items interactively in Discovery, and help you compare patterns with information about your collection.</p>
-<p>For example, use a collection of historical photographs to explore visual similarities, then compare the results with their dates or places of origin. An <strong>embedding</strong> represents features of an image, recording, or text as a vector. A <strong>projection</strong> places vectors on a two-dimensional map. Inspect the original material before interpreting a pattern.</p>
-<p>If this is your first visit, <a href="installation.html">install EIDORA</a>, then follow the <a href="quick-start.html">Quickstart</a>. The prepared MET example includes everything you need to explore a collection.</p>
+<p><span>If this is your first visit, </span><a href="installation.html">install EIDORA</a><span>, then follow the </span><a href="quick-start.html">Quickstart</a><span>. The prepared MET example includes everything you need to explore a collection.</span></p>
 </section>
 <section id="items" data-pagefind-title="When does something become an Item?">
 <h2>When does something become an Item?</h2>
@@ -64,9 +62,9 @@
 </section>
 <section id="your-data" data-pagefind-title="Bring your own collection">
 <h2>Bring your own collection</h2>
-<p>A <strong>project</strong> keeps the collection’s data and saved work together. Decide what you want each Item to represent before importing data: for example, one photograph, one document or one video file. If you want separate observations for different excerpts of a recording, prepare those excerpts as separate files. Use the same identifiers when you add descriptive records about those observations.</p>
+<p>A <strong>project</strong>&nbsp;brings together collection data, analytical results, and saved work. An <b>Item</b> is the fundamental unit of analysis in EIDORA. It can represent an individual media file, a part of it (such as a detected face in a photograph or a segment of a video), or a combination of multiple media files (such as an image and its accompanying text). Items can also represent abstract entities described solely by metadata or vector representations, without any associated media files.</p><p>Before importing data, decide what each Item should represent and at what level of granularity you want to analyze your collection. Use consistent identifiers across media, metadata, and vector data to ensure that they can be linked to the corresponding Items.</p>
 <ol><li><a href="projects.html#create">Create a project</a>.</li><li><a href="assets.html#add">Add media</a>, then <a href="embeddings.html#run">run a compatible model</a>. If you already have embeddings, <a href="embeddings.html#import">import those vectors</a> instead. These workflows create or match the Items used by the rest of the app.</li><li><a href="metadata.html#import">Import metadata</a> and link it to Items using a shared identifier. Link additional media sources when needed.</li><li><a href="discovery.html#projections">Create a projection</a>, explore it, and save useful views as snapshots.</li><li><a href="figures.html#create">Arrange snapshots into figures</a> or animations and export them.</li></ol>
-<p>You can import media and metadata in either order. Adding media files or importing a metadata table alone does not populate <strong>Items</strong>; create or import embeddings before linking those sources to Items.</p>
+<p>You can import media and metadata in either order. Adding media files or importing a metadata table alone does not populate Items; create or import embeddings before linking those sources to Items.</p>
 </section>
 <section id="workspaces" data-pagefind-title="Find your way around">
 <h2>Find your way around</h2>

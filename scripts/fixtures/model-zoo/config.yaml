@@ -1,0 +1,115 @@
+schema_version: 3
+id: eidora/image-resnet50-imagenet-light
+name: ResNet50_IN1k
+version: 0.2.0
+modality: image
+license: other
+bibtex: "@inproceedings{he2016deep,\n  title={Deep Residual Learning for Image Recognition},\n\
+  \  author={He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},\n  booktitle={CVPR},\n\
+  \  year={2016}\n}"
+compatibility:
+  min_eidora_version: 0.1.0
+artifacts:
+- path: model.onnx
+  sha256: 94b157f129f4ae2f2896ccc9a6e86ace3b19e9e9cde6d59210f1cee7de7daeb1
+  role: graph
+runtime:
+  graph: model.onnx
+  inputs:
+  - name: pixel_values
+    source: pixels
+    dtype: float32
+    shape:
+    - batch
+    - 3
+    - 224
+    - 224
+  output:
+    name: embedding
+    dtype: float32
+    shape:
+    - batch
+    - 2048
+  execution_providers:
+  - CUDAExecutionProvider
+  - CoreMLExecutionProvider
+  - CPUExecutionProvider
+preparation:
+  width: 224
+  height: 224
+  layout: NCHW
+  resize: short_edge_crop
+  resize_rounding: truncate
+  interpolation: bilinear
+  rescale: 0.00392156862745098
+  mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  std:
+  - 0.229
+  - 0.224
+  - 0.225
+  alpha_background: &id001
+  - 0
+  - 0
+  - 0
+  short_edge: 232
+  parameters:
+    resize:
+      default: short_edge_crop
+      choices:
+      - stretch
+      - fill_crop
+      - fit_pad
+      - short_edge_crop
+    interpolation:
+      default: bilinear
+      choices:
+      - nearest
+      - bilinear
+      - bicubic
+      - lanczos
+    crop_position:
+      default: center
+    short_edge:
+      default: 232
+      minimum: 224
+      maximum: 2048
+    alpha_background:
+      default: *id001
+embedding:
+  dimensions: 2048
+  normalized: true
+  similarity: cosine
+metadata:
+  summary: 'Light: established 2048-dimensional CNN embeddings for large-scale visual
+    exploration and historical-image baselines.'
+  trained_on: ImageNet-1K
+  feature_type: embedding
+  pooling: global_average_pool
+  group:
+    id: image
+    label: Image Models
+    order: 10
+  provenance:
+    base_model: torchvision/resnet50-imagenet1k-v2
+    source_repository: https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet50.html
+    original_name: ResNet-50
+    original_model_url: https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet50.html
+    paper_title: Deep Residual Learning for Image Recognition
+    paper_url: https://arxiv.org/abs/1512.03385
+    training_data: ImageNet-1K
+    upstream_license: TorchVision software is BSD-3-Clause. TorchVision states that
+      pretrained models may have their own terms derived from training data; weight
+      redistribution must be reviewed before public release.
+    authors:
+    - Kaiming He
+    - Xiangyu Zhang
+    - Shaoqing Ren
+    - Jian Sun
+    source_weights: IMAGENET1K_V2
+    source_weights_url: https://download.pytorch.org/models/resnet50-11ad3fa6.pth
+    exported_opset: 17
+    export_date: '2026-10-26'
+    exporter_version: eidora-onnx 1.0.0

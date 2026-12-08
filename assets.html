@@ -45,7 +45,6 @@
 <h1>Media</h1>
 <p class="lead">Add original files, connect them to items, and create lightweight previews for exploration.</p>
 <p class="page-meta" data-pagefind-ignore>EIDORA 0.3</p>
-<p class="review-note" data-pagefind-ignore><strong>Guide in preparation</strong> | This documentation is still being reviewed. Some instructions may be incomplete or inaccurate.</p>
 <details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections"><a href="#panels">Find the Media panels</a>
 <a href="#add">Add a media source</a>
 <a href="#link">Link media to existing items</a>
@@ -61,12 +60,11 @@
 <section id="add" data-pagefind-title="Add a media source">
 <h2>Add a media source</h2>
 <p>A <strong>media source</strong> registers a file or collection of files. It is separate from the Items you explore and from generated Preview Assets.</p>
-<p>Before importing a large collection, organize a small sample with stable filenames. For example, keep your photographs in an <code>images</code> folder and a separate <code>catalogue.csv</code> containing their identifiers and relative paths. Register the images in Media and import the catalogue in Metadata. You can link descriptive records once the corresponding Items exist.</p>
+<p>Before importing a large collection, organize a small sample with unique filenames. For example, keep your photographs in an <code>images</code> folder and a separate <code>catalogue.csv</code> containing their filenames or relative paths as indentifiers. Register the images in Media and import the catalogue in Metadata. You can link metadata records once the corresponding Items exist (after vector data was added).</p>
 <ol><li>Open <strong>Media</strong>.</li><li>In <strong>Media Sources</strong>, use <strong>Import File...</strong> for a file or ZIP archive, or <strong>Import Folder...</strong> for a directory.</li><li>If prompted, choose the media type to register: image, video, audio, or text.</li><li>Wait for indexing to finish, then check the source’s asset count and status.</li></ol>
 <p>For a mixed collection, register the location again for another media type. Adding or rescanning a source indexes its assets; it does not by itself create Items or metadata records. To begin with raw media, next <a href="embeddings.html#run">run a compatible model</a>. A single-modality run can use an unlinked source and create the Items and associations when it succeeds.</p>
 <p>Text media treats each file as a document. A CSV or JSONL file added here is one text document, not a table of records; use <strong>Metadata</strong> when you want to import its rows and columns. Text sources support UTF-8 and BOM-marked UTF-16/UTF-32, with a limit of two million characters per document. This workflow does not extract text from PDF or Word files.</p>
-<p>Convert PDF or Word documents to supported text files first if you intend to calculate text embeddings. For a video, the original recording, the generated preview clip and the portion sampled by the embedding model are separate things. Check the model’s input limits before assuming the vector represents the full recording.</p>
-<p>Keep source locations stable while jobs are running. EIDORA registers originals separately from its generated previews and vector data. The source row’s linked/total count helps distinguish “files are indexed” from “files are connected to Items.”</p>
+<p><span>Keep source locations stable while jobs are running. EIDORA registers originals separately from its generated previews and vector data. The source row’s linked/total count helps distinguish “files are indexed” from “files are connected to Items.”</span></p>
 <p>Hover over the linked-item indicator to see which Items fields supply the associations. A shortened source path has a tooltip showing the full path. Once a source has links, its main action changes to <strong>Create Previews…</strong>; matching remains available through <strong>Relink…</strong>.</p>
 </section>
 <section id="link" data-pagefind-title="Link media to existing items">

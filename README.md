@@ -106,7 +106,9 @@ existing embeddings, attaching media afterward, comparing vector sets, exploring
 a question, and composing comparison figures. The small synthetic CSVs under
 `assets/examples/` make the metadata-linking example reproducible.
 
-Twenty application-rendered captures support the guide. The panel review adds
+Application-rendered captures support the guide. Quickstart includes
+the empty project chooser with Download MET Example and New Project marked.
+The panel review adds
 Media, Embeddings, Metadata, Discovery, and Figures overviews, plus focused Pins
 settings and animation-timeline views. Existing details cover the project chooser,
 metadata linking, canvas modes, preview/figure settings, Discovery colors and lasso,
@@ -120,12 +122,16 @@ The remaining instructions stand on their own without screenshot placeholders.
 
 ```sh
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --views project-chooser metadata-link canvas-tools preview-settings figure-settings
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision 43252fc --views project-chooser-empty
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision 43252fc --platform native --views discovery-met --met-archive /path/to/MET_Example-stable-v1.zip
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --views vector-reduction group-export
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --views filter-query slicer-controls
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --views item-details vector-import
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision 43252fc --views model-execution
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --platform native --views discovery-colors discovery-lasso
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision 43252fc --views media-overview embeddings-overview metadata-overview pins-settings figures-overview animation-timeline
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision 43252fc --platform native --views discovery-overview
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision 43252fc --views new-projection
 python3 scripts/annotate_ui.py
 python3 scripts/check_docs.py
 ```
@@ -136,6 +142,25 @@ values; no links are published. Each capture records its dimensions, source hash
 target widget geometry, and fixture state in `assets/images/capture-manifest.json`.
 The annotation script uses that geometry and keeps overlays separate from UI pixels.
 If capture dimensions change, update the HTML image dimensions and displayed size.
+
+`scripts/model_execution_fixture.py` renders the Run Embedding Model dialog with
+72 example image inputs and five geometry-based markers. Its pinned model-specification
+excerpt is in `scripts/fixtures/run-image-model.json`; the manifest records both
+the excerpt hash and its upstream provenance. The source specification is a draft:
+this illustrates configuration controls, not package availability or a completed
+embedding calculation. No model is installed or run.
+
+`scripts/met_discovery_fixture.py` reads the public MET archive pinned by the
+selected revision's `starter-collection.json`, verifying its byte size and SHA-256
+before use. It reads the saved t-SNE coordinates, Item identities, cluster
+memberships, and one linked artwork thumbnail through isolated adapters and
+read-only database connections. All 5,400 Items must reach the native renderer.
+The focused view keeps the real left panels and Canvas; the right sidebar and
+Slicer are hidden through the parent layout. The real artwork tooltip is grabbed
+separately and composited at its actual window position because a widget grab
+omits native tooltip windows. No desktop capture is used. Archive-entry hashes,
+tooltip settings and geometry, source hashes and native frame checks are recorded
+in the capture manifest. No project is installed, registered, migrated or saved.
 
 Use `--revision` to render a tracked application revision from a temporary git
 archive, excluding unrelated worktree changes. The selected source revision is
