@@ -1932,5 +1932,15 @@
     ],
     "verification_limits": "Source and isolated fixture checks retain the limits recorded in the filter review entries; no end-to-end application workflow executed.",
     "deployment": "Push to main triggers the Build and deploy documentation workflow; deployment outcome is recorded in GitHub Actions."
+  },
+  "installation_032_examples_2026_12_08": {
+    "status": "prepared for publication | 0.3.2 example filenames and version-neutral release link",
+    "public_release_check": "GitHub public releases checked on 2026-12-08: v0.3.1 is still latest and no v0.3.2 release is published. The 0.3.2 filenames are examples, not verified assets.",
+    "placements": [
+      "installation.html#download",
+      "installation.html#linux"
+    ],
+    "historical_evidence": "Earlier 0.3.1 occurrences in this coverage record and capture manifest describe releases and runtime binaries actually checked. They remain unchanged to preserve provenance.",
+    "verification_limits": "No 0.3.2 Linux installer is available to verify or run; users must substitute the downloaded filename."
   }
 }
