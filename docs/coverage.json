@@ -1,20 +1,16 @@
 {
-  "application_version": "0.3.0",
-  "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
-  "release_build_revision": "11a4fa512aa19b6b65adb765b0b7071866fa5d95",
-  "review_date": "2026-12-04",
-  "release_source": "https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.0",
-  "content_stage": "Expanded user guide with annotated application renders | local reader review",
+  "application_version": "0.3.2",
+  "source_revision": "1b7049869d73e9291177d9efa382f016cfddd5a6",
+  "release_build_revision": "1b7049869d73e9291177d9efa382f016cfddd5a6",
+  "review_date": "2026-12-10",
+  "release_source": "https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.2",
+  "content_stage": "EIDORA 0.3.2 | Approved for publication | Batch 1 and selected Batch 2 changes",
   "evidence": [
-    "Public GitHub release API verified v0.3.0 installer names, requirements, and publication date.",
-    "git diff of src/ between the release build and reviewed source revision is empty.",
-    "Task instructions checked against forms, controllers, services, and workspace READMEs. Actual exposed controls take precedence when a README differs.",
-    "No app workflows or native installers were executed for this content pass.",
-    "Expanded canvas behaviors checked in canvas/widget.py; source record versus Item lifecycle checked in MetadataArea and MediaArea ownership contracts.",
-    "Isolated native Qt Quick fixture rendering executed for Discovery: 72 points uploaded, native frames completed, colored framebuffer pixels verified, lasso framebuffer changed, and all corners validated inside the canvas. No end-to-end project import, persistence or group save was performed.",
-    "Appearance controls reviewed against UI/controller and color services, including current preset management UI. Corrected the gradient deletion route to Settings → Presets → Custom gradients; no Across all projects navigation entry exists in the current controller.",
-    "Media, Embeddings, Metadata and Figures revisited against exposed controllers and forms. A README claim of an explicit animation thumbnail-refresh action was not confirmed in current UI wiring and was omitted; current controller behavior takes precedence.",
-    "Panel-by-panel inventory reviewed against source revision 43252fc. Seven additional views rendered from a temporary git archive of that revision; local development changes excluded. Functions remain source-reviewed unless the specific isolated fixture check is listed."
+    "EIDORA v0.3.2 release information and assets checked against the public release. Guide pages retain the release version after removal of the review notice.",
+    "Changed instructions checked against tagged forms, controllers and services. Earlier audit entries describe earlier passes. Unchanged tasks did not all receive a new workflow test.",
+    "MET_Example stable v1 was verified against the selected revision’s starter-collection.json. All worked examples use the same prepared collection.",
+    "The release repositories, import preview, export planner, filters and nearest-neighbor search were exercised in isolation. No installer, personal project or packaged application workflow was run.",
+    "The v0.3.2 services restored and exported a temporary MET_Example copy, then reopened the bundle and exported its vectors, Items, coordinates and example group memberships. No installed workspace, network service or personal project was used."
   ],
   "pages": [
     {
@@ -44,7 +40,8 @@
       ],
       "evidence": [
         "src/MainWindow/controllers/main_controller.py",
-        "src/MetadataArea/controllers/main_controller.py"
+        "src/MetadataArea/controllers/main_controller.py",
+        "src/project/resources/starter-collection.json"
       ],
       "workflow_execution": "not performed in this documentation task"
     },
@@ -78,7 +75,7 @@
         }
       ],
       "evidence": [
-        "Public v0.3.0 release metadata",
+        "Public v0.3.2 release metadata",
         "src/MainWindow/controllers/update_panel_controller.py"
       ],
       "workflow_execution": "not performed in this documentation task"
@@ -108,7 +105,9 @@
         "src/MainWindow/controllers/project_chooser_controller.py",
         "src/MainWindow/controllers/starter_collection_controller.py",
         "src/DiscoveryArea/controllers/snapshots_panel_controller.py",
-        "src/MainWindow/ui/project_chooser.ui"
+        "src/MainWindow/ui/project_chooser.ui",
+        "src/project/resources/starter-collection.json",
+        "src/DiscoveryArea/controllers/selection_actions_dialog_controller.py"
       ],
       "workflow_execution": "not performed in this documentation task"
     },
@@ -154,9 +153,16 @@
         "src/MainWindow/controllers/presets_panel_controller.py",
         "src/MainWindow/ui/settings_dialog.ui",
         "src/shared/qt/methods_citations_dialog.py",
-        "src/shared/qt/ui/methods_citations_dialog.ui"
+        "src/shared/qt/ui/methods_citations_dialog.ui",
+        "src/MainWindow/controllers/project_chooser_controller.py",
+        "src/project/resources/starter-collection.json",
+        "src/project/service.py",
+        "src/MainWindow/controllers/project_chooser_row.py",
+        "src/MainWindow/controllers/project_save_panel_controller.py",
+        "src/application_settings/service.py",
+        "src/application_storage/service.py"
       ],
-      "workflow_execution": "not performed in this documentation task"
+      "workflow_execution": "Reopened a local ZIP through the release service in temporary storage. Storage actions and save failure handling reviewed in source only. See batch_2_2026_12_10 for scope and limits."
     },
     {
       "page": "assets.html",
@@ -199,7 +205,10 @@
         "src/MediaArea/controllers/preview_parameters_panel_controller.py",
         "src/MediaArea/controllers/clip_inspector_controller.py",
         "src/MediaArea/controllers/text_inspector_controller.py",
-        "src/MediaArea/controllers/preview_asset_row_controller.py"
+        "src/MediaArea/controllers/preview_asset_row_controller.py",
+        "src/MediaArea/controllers/new_thumbnails_dialog_controller.py",
+        "src/MediaArea/item_reference_repository.py",
+        "src/EmbeddingsArea/media_sources.py"
       ],
       "workflow_execution": "not performed in this documentation task"
     },
@@ -256,9 +265,13 @@
         "src/EmbeddingsArea/controllers/embedding_import_dialog_controller.py",
         "src/EmbeddingsArea/exchange/service.py",
         "src/EmbeddingsArea/exchange/importer.py",
-        "src/EmbeddingsArea/controllers/vector_data_card_controller.py"
+        "src/EmbeddingsArea/controllers/vector_data_card_controller.py",
+        "src/MetadataArea/importing/readers.py",
+        "src/EmbeddingsArea/ui/embedding_export_dialog.ui",
+        "src/EmbeddingsArea/controllers/embedding_export_dialog_controller.py",
+        "src/EmbeddingsArea/repository.py"
       ],
-      "workflow_execution": "not performed in this documentation task"
+      "workflow_execution": "Exported and compared NPZ and NPY from the restored MET run. The export dialog was rendered separately with no writes. See batch_2_2026_12_10 for scope and limits. Earlier isolated checks are in batch_1_2026_12_10."
     },
     {
       "page": "metadata.html",
@@ -310,9 +323,17 @@
         "src/MetadataArea/controllers/metadata_groups_export_selection_panel_controller.py",
         "src/DiscoveryArea/README.md",
         "src/MetadataArea/controllers/metadata_groups_panel_controller.py",
-        "src/MediaArea/record_link_service.py"
+        "src/MediaArea/record_link_service.py",
+        "src/MetadataArea/controllers/link_tables_dialog_controller.py",
+        "src/MetadataArea/table_repository.py",
+        "src/MetadataArea/relationship_repository.py",
+        "src/MetadataArea/table_deletion_service.py",
+        "src/MetadataArea/service.py",
+        "src/MetadataArea/group_service.py",
+        "src/MediaArea/item_reference_repository.py",
+        "src/MetadataArea/ui/metadata_groups_export_dialog.ui"
       ],
-      "workflow_execution": "not performed in this documentation task"
+      "workflow_execution": "Exported Items and three membership layouts. Verified the internal ID, filename, object number and overlapping memberships. See batch_2_2026_12_10 for scope and limits. Earlier isolated checks are in batch_1_2026_12_10."
     },
     {
       "page": "discovery.html",
@@ -417,9 +438,16 @@
         "src/DiscoveryArea/ui/pins_settings.ui",
         "src/DiscoveryArea/ui/tooltip_settings.ui",
         "src/DiscoveryArea/ui/previews_settings.ui",
-        "src/DiscoveryArea/domain.py"
+        "src/DiscoveryArea/domain.py",
+        "src/DiscoveryArea/filters.py",
+        "src/DiscoveryArea/ui/projections_panel.ui",
+        "src/DiscoveryArea/service.py",
+        "src/DiscoveryArea/transform_service.py",
+        "src/DiscoveryArea/ui/canvas_tools.ui",
+        "src/DiscoveryArea/canvas/widget.py",
+        "src/DiscoveryArea/canvas/export.py"
       ],
-      "workflow_execution": "not performed in this documentation task",
+      "workflow_execution": "Exported the full untransformed t-SNE CSV through the release service. Applied arrangements and the canvas capture path reviewed in source only. See batch_2_2026_12_10 for scope and limits. Earlier isolated checks are in batch_1_2026_12_10.",
       "expanded_topics": [
         "Layers and preview availability",
         "Camera framing versus snapshot crop",
@@ -500,9 +528,10 @@
         "src/FiguresArea/page_layout.py",
         "src/FiguresArea/controllers/snapshot_sources_panel_controller.py",
         "src/FiguresArea/ui/plot_preset_panel.ui",
-        "src/FiguresArea/ui/animation_panel.ui"
+        "src/FiguresArea/ui/animation_panel.ui",
+        "src/FiguresArea/controllers/animation_export_dialog_controller.py"
       ],
-      "workflow_execution": "not performed in this documentation task"
+      "workflow_execution": "Reviewed still and GIF export settings in the tagged UI and controllers. No figure or GIF rendered through the packaged app. See batch_2_2026_12_10 for scope and limits."
     },
     {
       "page": "glossary.html",
@@ -569,9 +598,15 @@
       ],
       "evidence": [
         "Failure states and user messages in the source files listed for the workspace guides",
-        "src/MainWindow/controllers/diagnostics_dialog_controller.py"
+        "src/MainWindow/controllers/diagnostics_dialog_controller.py",
+        "src/DiscoveryArea/controllers/filters_panel_controller.py",
+        "src/MainWindow/controllers/project_save_panel_controller.py",
+        "src/DiscoveryArea/service.py",
+        "src/DiscoveryArea/canvas/export.py",
+        "src/MetadataArea/group_service.py",
+        "src/FiguresArea/ui/animation_export_dialog.ui"
       ],
-      "workflow_execution": "not performed in this documentation task"
+      "workflow_execution": "Verified the coordinate and membership counts using isolated exports. No forced save failure or playback test. See batch_2_2026_12_10 for scope and limits."
     }
   ],
   "screenshots": {
@@ -579,45 +614,44 @@
     "generated_in_this_pass": true,
     "embedded_in_guides": true,
     "approved_scope": [
-      "project-chooser",
-      "metadata-link",
       "canvas-tools",
       "preview-settings",
       "figure-settings",
-      "discovery-colors",
       "discovery-lasso",
+      "discovery-colors",
       "vector-reduction",
-      "group-export",
-      "filter-query",
-      "slicer-controls",
       "item-details",
-      "vector-import",
-      "media-overview",
-      "embeddings-overview",
-      "metadata-overview",
-      "discovery-overview",
       "pins-settings",
       "figures-overview",
       "animation-timeline",
+      "media-overview",
+      "embeddings-overview",
+      "discovery-overview",
       "project-chooser-empty",
+      "snapshots-panel",
+      "discovery-met",
+      "model-execution",
+      "new-projection",
       "model-zoo",
-      "discovery-met"
+      "project-chooser",
+      "vector-import",
+      "filter-simple",
+      "filter-query",
+      "slicer-controls",
+      "metadata-link",
+      "metadata-overview",
+      "group-export",
+      "storage-settings",
+      "vector-export"
     ],
     "rendered": [
-      "assets/images/project-chooser.png",
-      "assets/images/metadata-link.png",
       "assets/images/canvas-tools.png",
       "assets/images/preview-settings.png",
       "assets/images/figure-settings.png",
       "assets/images/discovery-lasso.png",
       "assets/images/discovery-colors.png",
       "assets/images/vector-reduction.png",
-      "assets/images/group-export.png",
-      "assets/images/filter-query.png",
-      "assets/images/slicer-controls.png",
-      "assets/images/vector-import.png",
       "assets/images/item-details.png",
-      "assets/images/metadata-overview.png",
       "assets/images/pins-settings.png",
       "assets/images/figures-overview.png",
       "assets/images/animation-timeline.png",
@@ -625,37 +659,57 @@
       "assets/images/embeddings-overview.png",
       "assets/images/discovery-overview.png",
       "assets/images/project-chooser-empty.png",
+      "assets/images/snapshots-panel.png",
+      "assets/images/discovery-met.png",
+      "assets/images/model-execution.png",
+      "assets/images/new-projection.png",
       "assets/images/model-zoo.png",
-      "assets/images/discovery-met.png"
+      "assets/images/project-chooser.png",
+      "assets/images/vector-import.png",
+      "assets/images/filter-simple.png",
+      "assets/images/filter-query.png",
+      "assets/images/slicer-controls.png",
+      "assets/images/metadata-link.png",
+      "assets/images/metadata-overview.png",
+      "assets/images/group-export.png",
+      "assets/images/storage-settings.png",
+      "assets/images/vector-export.png"
     ],
     "remaining_descriptions": [],
     "manifest": "assets/images/capture-manifest.json",
-    "validation": "Actual forms/controllers with isolated example fixtures; not full app workflow execution. Toolbar geometry resolved by the real Discovery parent; only its four-mode group is captured. Numbered overlays use recorded widget rectangles and remain separate from PNGs.",
+    "validation": "Real forms and controllers rendered at 2x in isolation. Geometry-based markers remain separate in the articles and enlarged views. The capture manifest records source and binary hashes, fixture geometry and render limits.",
     "image_decisions": [
-      "Reuse one canonical canvas-mode PNG with four icon-specific outlines and numbered markers.",
-      "Add focused video-preview and figure-layout settings images; keep routine model input choices in text.",
-      "Prefer stills; record motion only when it explains an interaction better than instructions and a marked detail.",
-      "Native Cocoa/QQuickWidget capture resolves the deliberate offscreen-platform block without modifying application source or bypassing the platform guard.",
-      "Add two focused views: mapped colors with the actual Appearance panel, and a selected lasso with every handle visible. Collapse unrelated panels through the real splitters.",
-      "Use 72 deterministic synthetic vector-backed fixture records and example coordinates; these images demonstrate controls and are not an analytical result. No personal project is opened.",
-      "Canvas and Appearance detail revised to 820×420 logical pixels, with a 305 px Appearance pane. Unrelated panes and layer bar omitted through widget visibility; panel edges align, fonts and controls retain native sizes. Only two orientation badges, no large outlines.",
-      "Add reduction setup to connect method, dimensionality and storage; add group-export preview to show overlapping memberships. At that audit, Media and Figures additions stayed in text; the later panel review adds their orientation views. Use real dialog sizing: 600×466 and 800×720, with visible-row and help-text bounds checks; no UI relayout.",
-      "Add a 476×303 Advanced Filters panel to explain query construction and excluded-point opacity; add a 796×48 Slicer toolbar detail to identify icon-only range controls. Both use the actual Discovery parent layout with unrelated panes hidden. Slicer annotations have a separate 28 px gutter above UI pixels. Keep query syntax and other behaviors in text, without additional mode screenshots.",
-      "Keep Item details to connect media and metadata to a point and vector-import preview to explain identifiers and proposed Items. Remove the completed comparison image after reader review; the comparison task remains in text. Markers come from real widget geometry.",
-      "Panel review adds five workspace overviews plus Pins settings and animation timeline detail. Overviews use a few region badges; focused controls keep geometry-based markers outside labels. Timeline timing/repeat markers occupy a bottom gutter, while the frame-list marker uses a top gutter. Existing toolbar and detail images are reused.",
-      "Add the empty project chooser to Quickstart to locate Download MET Example before any projects exist. Mark Download MET Example as 1 and New Project as 2. Keep the populated chooser in Projects; the two images explain different states.",
-      "Add the Model Zoo dialog under Choose a model for your collection with published ResNet50_IN1k selected, its exact model card and application-calculated download size. Pin public catalogue metadata, README and configuration for offline rendering. Keep the three geometry-based badges clear of labels and the card scrollbar.",
-      "Use the actual pinned MET example for Quickstart exploration: prepared t-SNE coordinates, all 5,400 Items, saved k-means colors and a compact real artwork tooltip. Mark Projections, Pan mode and Item selection; keep the synthetic full-workspace overview in Discovery for orientation."
+      "Reuse one canonical vertical canvas toolbar with four separate outlines and numbered markers. Keep the instructions usable without images.",
+      "Show an empty chooser for the download action and one populated chooser for opening MET_Example. Keep New Project for personal collections.",
+      "Use the same 5,400 prepared coordinates for Quickstart, workspace overview, colors, lasso and snapshots. The Quickstart tooltip uses a real thumbnail and saved cluster colors. The overview maps medium and shows the three prepared projections.",
+      "Show the image preview options with MET_artworks. Keep video choices in text. Retain the real model card, run configuration and projection controls to explain optional calculations.",
+      "Show the existing filename relationship, its 25-row preview and the disabled Already linked button. The vector dialog shows why importing the same artwork IDs would add duplicates. Both run against isolated copies of the pinned indexes.",
+      "Use the same catalogue for the Simple and Advanced rules, year range, Item details and pin controls. Show the full collection in the group export planner with two illustrative selections.",
+      "Show panel locations with small badges, retain focused labels on detailed controls and use a separate annotation gutter for Slicer and timeline controls. Keep the two-view comparison instructions in text.",
+      "Source UI observations | The preview filter clipped its dynamic total at 152 px. The fixture allows 184 px. The vector excerpt automatically took 861 px and hid the Item column. Its resizable column is set to 346 px. The export fixture reserves room for Internal metadata ID. The earlier Pins adjustment is retained. Application source is unchanged.",
+      "Storage | Which cleanup action removes projects? The three markers point to the actual actions on the Storage tab. Isolated example paths and the pinned collection size are shown. No cleanup or move ran.",
+      "Export Embeddings | Where do I keep filenames and check the file count? The real NPZ preview is scrolled to the source identifiers. Its illustrative coefficients are explained in the caption. The saved vectors were verified in a separate service check."
     ],
-    "policy": "Publication of the latest documentation, including search, authorized on 2026-12-04.",
+    "policy": "Capture method and reviewed guide approved for publication on 2026-12-10.",
     "native_validation": {
+      "discovery-lasso.png": {
+        "reason": "Actual Discovery parent and splitters; unrelated panels collapsed for this detail. No control relayout or renderer patch.",
+        "backend": "qtquick_native_v6_item_native_thumbnails",
+        "native_binary_sha256": "eb97f9e662bfeef14c8e360fc0d5da4cece6fe5597b5b9489c1373ca95612baa",
+        "uploaded_points": 5400,
+        "completed_frames": 3,
+        "colored_framebuffer_pixels": 132143,
+        "fixture": "assets/examples/discovery-example.csv",
+        "logical_font_pixels": 16,
+        "lasso_frame_changed": true
+      },
       "discovery-colors.png": {
         "reason": "Actual parent layout with unrelated panes hidden for this focused detail; native splitter and all control sizing preserved.",
         "backend": "qtquick_native_v6_item_native_thumbnails",
         "native_binary_sha256": "eb97f9e662bfeef14c8e360fc0d5da4cece6fe5597b5b9489c1373ca95612baa",
-        "uploaded_points": 72,
+        "uploaded_points": 5400,
         "completed_frames": 3,
-        "colored_framebuffer_pixels": 14742,
+        "colored_framebuffer_pixels": 120025,
         "fixture": "assets/examples/discovery-example.csv",
         "logical_font_pixels": 16,
         "requested_size": [
@@ -671,62 +725,131 @@
           305
         ]
       },
-      "discovery-lasso.png": {
-        "reason": "Actual Discovery parent and splitters; unrelated panels collapsed for this detail. No control relayout or renderer patch.",
-        "backend": "qtquick_native_v6_item_native_thumbnails",
-        "native_binary_sha256": "eb97f9e662bfeef14c8e360fc0d5da4cece6fe5597b5b9489c1373ca95612baa",
-        "uploaded_points": 72,
-        "completed_frames": 3,
-        "colored_framebuffer_pixels": 15080,
-        "fixture": "assets/examples/discovery-example.csv",
-        "logical_font_pixels": 16,
-        "lasso_frame_changed": true
-      },
       "discovery-overview.png": {
         "reason": "Complete real Discovery layout; all panels mounted, splitters sized for orientation. Saved-view thumbnail is the completed native fixture framebuffer. No project opened.",
         "backend": "qtquick_native_v6_item_native_thumbnails",
         "native_binary_sha256": "eb97f9e662bfeef14c8e360fc0d5da4cece6fe5597b5b9489c1373ca95612baa",
-        "uploaded_points": 72,
+        "uploaded_points": 5400,
         "completed_frames": 3,
-        "colored_framebuffer_pixels": 14990,
+        "colored_framebuffer_pixels": 134107,
         "fixture": "assets/examples/discovery-example.csv",
         "logical_font_pixels": 16,
         "requested_size": [
           1200,
           640
         ]
+      },
+      "snapshots-panel.png": {
+        "reason": "Detail of the Snapshots widget in the complete real Discovery parent layout; no panel resizing or control relayout. Thumbnail reuses the completed native fixture framebuffer.",
+        "backend": "qtquick_native_v6_item_native_thumbnails",
+        "native_binary_sha256": "eb97f9e662bfeef14c8e360fc0d5da4cece6fe5597b5b9489c1373ca95612baa",
+        "uploaded_points": 5400,
+        "completed_frames": 3,
+        "colored_framebuffer_pixels": 134107,
+        "fixture": "assets/examples/discovery-example.csv",
+        "logical_font_pixels": 16,
+        "requested_size": [
+          1200,
+          640
+        ],
+        "parent_logical_size": [
+          1200,
+          671
+        ],
+        "snapshot_count": 1
+      },
+      "discovery-met.png": {
+        "reason": "Actual Discovery parent and splitters; right sidebar and Slicer hidden to focus on Projections and canvas tools. No control relayout.",
+        "requested_size": [
+          1040,
+          620
+        ],
+        "backend": "qtquick_native_v6_item_native_thumbnails",
+        "native_binary_sha256": "eb97f9e662bfeef14c8e360fc0d5da4cece6fe5597b5b9489c1373ca95612baa",
+        "expected_items": 5400,
+        "uploaded_points": 5400,
+        "completed_frames": 2,
+        "colored_framebuffer_pixels": 394194,
+        "archive": "MET_Example-stable-v1.zip",
+        "archive_url": "https://github.com/eidora-desktop/EIDORA/releases/download/starter-met-stable-v1/MET_Example-stable-v1.zip",
+        "archive_sha256": "0e3501ff63bd37be09c679e403fb9bd488f005e48a4f8860b2f009c340b350b5",
+        "archive_entry_hashes": {
+          "presets/snapshots/overview.json": "2384d1efbeef8a50420051fbe2d9a63794a2ab0c9f4d4d5f06bf1325d731c95a",
+          "presets/discovery/dino_vits16_in1k_pca_91d7f954f6c14afeb513049d266ed9b3.json": "baedc99aeb65db4eddfdf2983fe62eb2feacdb477ae4e0c3767d521399bd19dc",
+          "presets/discovery/dino_vits16_in1k_t_sne_5474362f4c244049ae936cf589e39010.json": "2401fca954255e5cc5d51b88ef24d8655fa4a4f88473dfac6eda1e32af2e76d0",
+          "presets/discovery/dino_vits16_in1k_umap_096d58d552814e0d8b1d1471a0c57d03.json": "2ba74e13c21f93213e0dd5b8ec5d15af596f25bad6b433cbc2902482c73421a9",
+          "discovery/dino_vits16_in1k_t_sne_5474362f4c244049ae936cf589e39010.sqlite": "dff51209df6cfaf310b346c4240a545c4f985cb8f7c5543df2e4252d15608930",
+          "metadata/metadata.db": "a40a44e642226356754611faa0076ffa3711ab2577c1d5d5124b008d17bf8fc9",
+          "metadata/groups.db": "f38cda5bb1eab8bcaf03b374b903da0962c19b6e92ba7daa35e4e921d4f76b0e",
+          "thumbnails/variants.db": "4d17f3160a61c3f17b3c0f6767b80f711bf5a38b0785cb2d0307bd096a62e6f1",
+          "thumbnails/variants/bf8409f307a44af39f0e48bc56ae3eda/256/147/1427.webp": "f595d5f3c589cacc9f7b57bab70faf7e50940befa53053351fca45077ff34882"
+        },
+        "projection": "DINO_ViTS16_IN1k t-SNE",
+        "selected_item": 1427,
+        "artwork_object_id": "39799",
+        "artwork_source": "https://www.metmuseum.org/art/collection/search/39799",
+        "coordinate_identity_check": "All 5,400 project Items occur once in the saved t-SNE coordinates.",
+        "cluster_counts": {
+          "Cluster 1": 843,
+          "Cluster 2": 744,
+          "Cluster 3": 894,
+          "Cluster 4": 447,
+          "Cluster 5": 523,
+          "Cluster 6": 638,
+          "Cluster 7": 674,
+          "Cluster 8": 637
+        },
+        "tooltip": {
+          "thumbnail_size": 180,
+          "alignment": "left",
+          "fields": [
+            "Artist",
+            "Date",
+            "Medium"
+          ],
+          "geometry": [
+            608,
+            340,
+            384,
+            123
+          ],
+          "capture": "Own native tooltip widget grabbed and composited at its real position; no desktop capture."
+        }
       }
     }
   },
   "validation": {
-    "local_links_and_anchors": "Passed: 11 guides, 84 sections, 23 enlargement pages, 584 local references.",
-    "page_structure": "passed",
-    "public_html_and_manifest_privacy": "passed",
-    "desktop_mobile_keyboard": "11 browser checks passed; all 11 guides checked at 1440, 768, 390 and 320 CSS px for overflow and current navigation. New enlargement links and overlays checked.",
-    "images": "Twenty application renders at exact 2x; image hashes and geometry checked. Seven new captures use the selected tracked source revision; source hashes match that revision. Native overview frame and point checks passed.",
-    "visual_review": "Seven new images inspected at full resolution and desktop/narrow displayed size. Markers adjusted to avoid labels and timeline content. Local reviewer screenshots remain outside the publishable site.",
-    "annotated_enlargement": "Twenty-three enlargement pages preserve separate overlays and link to original PNGs; local references passed.",
-    "maintenance": "Python scripts parse; all recorded source paths and panel task anchors exist; 110 source hashes for the seven new captures match the selected revision; git diff --check and navigation idempotence pass."
+    "local_links_and_anchors": "Passed | 11 guides | 84 sections | 32 enlargement pages | 735 local references",
+    "page_structure": "Passed | one current link and h1 per guide, unique anchors and matching contents links",
+    "public_html_and_manifest_privacy": "Passed | no personal paths or unfinished placeholders",
+    "desktop_mobile_keyboard": "12 Chrome browser checks passed for search, keyboard and focus, current navigation, subpaths, no JavaScript and responsive layouts at 1440, 768, 390 and 320 CSS px.",
+    "images": "29 application captures at 2x | 390 source hash entries matched the tagged source. Five native views from batch 1 retain their frame, color, lasso, binary and 5,400 Item checks. Storage and vector export use isolated Qt widgets.",
+    "visual_review": "Batch 2 decisions applied | 05, 06, 09 and 14 retained. The other ten changes were rejected. Refreshed the accepted comparisons at desktop and phone widths. All 84 previews in the local review loaded. Confirmed the submitted decisions and checked edits, notes, reload and copying to a test clipboard.",
+    "annotated_enlargement": "32 enlargement pages retain separate overlays and original image links.",
+    "maintenance": "Pagefind indexed all 11 guides after review. Restored section lists match Batch 1. Navigation regeneration, privacy checks and git diff --check passed."
   },
   "remaining_validation": [
-    "Native installation and update checks on supported operating systems.",
-    "Execute full collection import, model, analysis, exploration, and export workflows with example data; source inspection and isolated UI rendering do not establish end-to-end coverage."
+    "Install, launch and update packaged builds on supported operating systems.",
+    "Run complete MET_Example download, reopen, selection, saved-group, snapshot, figure and animation export workflows in the packaged application.",
+    "Execute end-to-end personal-data import, conflict resolution, model installation and calculation, recovery and export workflows with isolated test collections. No application test suite was run for these documentation edits.",
+    "Exercise failed saves and storage relocation, cleanup and deletion with disposable data. Verify transformed coordinates and quick canvas output, figure files and GIF playback on a packaged build."
   ],
-  "source_worktree_note": "Application checkout has unrelated changes in CHANGELOG.md, DiscoveryArea/canvas/widget.py, DiscoveryArea/controllers/main_controller.py and FiguresArea/animation_export_service.py. Left untouched. The seven panel-review captures load a temporary archive of the selected tracked revision and record the reused native binary hash. Earlier captures retain their recorded source hashes. No animation export workflow executed.",
+  "source_worktree_note": "Used a temporary archive of tracked v0.3.2 source. Local application edits to the change log, Windows packaging and Filters form were excluded. The installed native renderer binary is identified separately by hash in each native capture.",
   "examples": {
+    "project": "MET_Example",
+    "source": "https://github.com/eidora-desktop/EIDORA/releases/download/starter-met-stable-v1/MET_Example-stable-v1.zip",
+    "archive_sha256": "0e3501ff63bd37be09c679e403fb9bd488f005e48a4f8860b2f009c340b350b5",
+    "provenance": "scripts/fixtures/met-example.json",
     "files": [
       "assets/examples/linking-vectors.csv",
       "assets/examples/linking-metadata.csv",
-      "assets/examples/curtis-botanical-plate-8620.jpg"
+      "assets/examples/discovery-example.csv",
+      "assets/examples/10465.webp"
     ],
-    "validation": "Application vector reader accepted 4 finite vectors in 3 dimensions and 4 unique catalogue identifiers; CSV matching verified 4 matches and unmatched BOT-005. Full publication workflow not executed.",
-    "botanical_plate": {
-      "file": "assets/examples/curtis-botanical-plate-8620.jpg",
-      "downloaded_from": "https://mymodernmet.com/wp/wp-content/uploads/2017/11/nature-illustrations-biodiversity-heritage-library-3.jpg",
-      "original_record": "https://www.flickr.com/photos/biodivlibrary/35667350570/",
-      "credit": "Curtis's Botanical Magazine, 1915 | Biodiversity Heritage Library",
-      "rights": "Original BHL Flickr record identifies the plate as public domain. The local JPEG is the exact user-supplied My Modern Met image."
-    }
+    "scope": "All examples use the same 5,400 works. The optional four-vector excerpt is for preview and cancellation only. The catalogue CSV includes selected fields with title whitespace normalized. The projection CSV preserves the stored coordinates and Item IDs.",
+    "image": "William Merritt Chase | Carmencita | The Metropolitan Museum of Art | Open Access | unmodified archive WebP",
+    "credit": "https://www.metmuseum.org/art/collection/search/10465",
+    "validation": "All 5,400 linked catalogue filenames agreed with the media index and embedding inputs. All 1,536 excerpt values round-tripped to the original float32 DINO coefficients."
   },
   "workspace_audit": {
     "status": "completed: source review, focused captures, prose revisions and local browser QA",
@@ -781,7 +904,8 @@
       "Slicer navigation repeats only while holding an arrow; play/pause button enables or pauses the filter.",
       "Slicer uses numeric intervals only when all distinct values are integers; other values use ordered positions/counts.",
       "Advanced query changes require apply; invalid edits leave the prior query active; Simple and Advanced modes alternate rather than combine."
-    ]
+    ],
+    "subsequent_review": "batch_1_2026_12_10"
   },
   "workflow_review": {
     "status": "complete: workflow prose, two application-rendered captures and responsive browser QA; comparison image removed after reader review",
@@ -798,7 +922,8 @@
       "Vector-import probe, complete preparation and matching preview executed against four CSV vectors and an empty Items adapter; all four proposed as new, three dimensions each.",
       "Item details rendered through the real dialog and thumbnail callback using the public-domain 1915 Curtis botanical plate, with adapted metadata, virtual example original path, isolated preferences, and no original file opened.",
       "No import commit, saved project/snapshot, neighbor-group publication, or application export workflow executed."
-    ]
+    ],
+    "subsequent_review": "batch_1_2026_12_10"
   },
   "documentation_search": {
     "status": "implemented and locally reviewed; publication authorized on 2026-12-04",
@@ -1454,7 +1579,8 @@
     "release_link": "https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.1",
     "release_link_check": "GitHub's public release API confirmed v0.3.1 on 2026-12-07; published 2026-12-07T14:02:14Z.",
     "verification_limits": "The v0.3.1 link was verified, but the guide's application behavior remains source-reviewed against the earlier recorded revision. Native installation and end-to-end workflows remain unexecuted.",
-    "status": "Removed from all guide pages on 2026-12-08 at user request."
+    "status": "Removed from all guide pages on 2026-12-08 at user request.",
+    "subsequent_review": "batch_1_2026_12_10"
   },
   "reader_revision_2026_12_08": {
     "base_documentation_commit": "c1473504a47223dd7a92485c8252322000320fce",
@@ -1864,7 +1990,8 @@
       "Site build and documentation checks passed: 11 guides, 84 sections, 673 local references, 26 source captures.",
       "All 12 Playwright tests passed with installed Chrome, including desktop and narrow navigation and search.",
       "Private-path scan and git diff whitespace check passed."
-    ]
+    ],
+    "subsequent_review": "batch_1_2026_12_10"
   },
   "filter_apply_pause_review_2026_12_08": {
     "status": "complete | refreshed Filter panel, apply/pause marker and query-entry explanation",
@@ -1941,6 +2068,405 @@
       "installation.html#linux"
     ],
     "historical_evidence": "Earlier 0.3.1 occurrences in this coverage record and capture manifest describe releases and runtime binaries actually checked. They remain unchanged to preserve provenance.",
-    "verification_limits": "No 0.3.2 Linux installer is available to verify or run; users must substitute the downloaded filename."
+    "verification_limits": "No 0.3.2 Linux installer is available to verify or run; users must substitute the downloaded filename.",
+    "subsequent_review": "batch_1_2026_12_10"
+  },
+  "prior_source_review_2026_12_04": {
+    "application_version": "0.3.0",
+    "source_revision": "43252fcee82bf5f000a8235ce5c098021e4c69ef",
+    "release_build_revision": "11a4fa512aa19b6b65adb765b0b7071866fa5d95",
+    "review_date": "2026-12-04",
+    "release_source": "https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.0",
+    "content_stage": "Expanded user guide with annotated application renders | local reader review",
+    "evidence": [
+      "Public GitHub release API verified v0.3.0 installer names, requirements, and publication date.",
+      "git diff of src/ between the release build and reviewed source revision is empty.",
+      "Task instructions checked against forms, controllers, services, and workspace READMEs. Actual exposed controls take precedence when a README differs.",
+      "No app workflows or native installers were executed for this content pass.",
+      "Expanded canvas behaviors checked in canvas/widget.py; source record versus Item lifecycle checked in MetadataArea and MediaArea ownership contracts.",
+      "Isolated native Qt Quick fixture rendering executed for Discovery: 72 points uploaded, native frames completed, colored framebuffer pixels verified, lasso framebuffer changed, and all corners validated inside the canvas. No end-to-end project import, persistence or group save was performed.",
+      "Appearance controls reviewed against UI/controller and color services, including current preset management UI. Corrected the gradient deletion route to Settings → Presets → Custom gradients; no Across all projects navigation entry exists in the current controller.",
+      "Media, Embeddings, Metadata and Figures revisited against exposed controllers and forms. A README claim of an explicit animation thumbnail-refresh action was not confirmed in current UI wiring and was omitted; current controller behavior takes precedence.",
+      "Panel-by-panel inventory reviewed against source revision 43252fc. Seven additional views rendered from a temporary git archive of that revision; local development changes excluded. Functions remain source-reviewed unless the specific isolated fixture check is listed."
+    ],
+    "validation": {
+      "local_links_and_anchors": "Passed: 11 guides, 84 sections, 23 enlargement pages, 584 local references.",
+      "page_structure": "passed",
+      "public_html_and_manifest_privacy": "passed",
+      "desktop_mobile_keyboard": "11 browser checks passed; all 11 guides checked at 1440, 768, 390 and 320 CSS px for overflow and current navigation. New enlargement links and overlays checked.",
+      "images": "Twenty application renders at exact 2x; image hashes and geometry checked. Seven new captures use the selected tracked source revision; source hashes match that revision. Native overview frame and point checks passed.",
+      "visual_review": "Seven new images inspected at full resolution and desktop/narrow displayed size. Markers adjusted to avoid labels and timeline content. Local reviewer screenshots remain outside the publishable site.",
+      "annotated_enlargement": "Twenty-three enlargement pages preserve separate overlays and link to original PNGs; local references passed.",
+      "maintenance": "Python scripts parse; all recorded source paths and panel task anchors exist; 110 source hashes for the seven new captures match the selected revision; git diff --check and navigation idempotence pass."
+    },
+    "source_worktree_note": "Application checkout has unrelated changes in CHANGELOG.md, DiscoveryArea/canvas/widget.py, DiscoveryArea/controllers/main_controller.py and FiguresArea/animation_export_service.py. Left untouched. The seven panel-review captures load a temporary archive of the selected tracked revision and record the reused native binary hash. Earlier captures retain their recorded source hashes. No animation export workflow executed.",
+    "examples": {
+      "files": [
+        "assets/examples/linking-vectors.csv",
+        "assets/examples/linking-metadata.csv",
+        "assets/examples/curtis-botanical-plate-8620.jpg"
+      ],
+      "validation": "Application vector reader accepted 4 finite vectors in 3 dimensions and 4 unique catalogue identifiers; CSV matching verified 4 matches and unmatched BOT-005. Full publication workflow not executed.",
+      "botanical_plate": {
+        "file": "assets/examples/curtis-botanical-plate-8620.jpg",
+        "downloaded_from": "https://mymodernmet.com/wp/wp-content/uploads/2017/11/nature-illustrations-biodiversity-heritage-library-3.jpg",
+        "original_record": "https://www.flickr.com/photos/biodivlibrary/35667350570/",
+        "credit": "Curtis's Botanical Magazine, 1915 | Biodiversity Heritage Library",
+        "rights": "Original BHL Flickr record identifies the plate as public domain. The local JPEG is the exact user-supplied My Modern Met image."
+      }
+    },
+    "status": "Historical record only | superseded by batch_1_2026_12_10"
+  },
+  "batch_1_2026_12_10": {
+    "base_documentation_commit": "6d13cc1d301296e69c8af628023db8f3fc7239ff",
+    "status": "All 24 changes approved by the user on 2026-12-10 | local changes only",
+    "changes": [
+      {
+        "number": 1,
+        "title": "Link records by hand",
+        "pages": [
+          "metadata.html"
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Remove a cluster or a whole result",
+        "pages": [
+          "metadata.html",
+          "embeddings.html"
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Correct a bad match without deleting Items",
+        "pages": [
+          "metadata.html"
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Choose a supported vector file",
+        "pages": [
+          "embeddings.html"
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Apply an edited query",
+        "pages": [
+          "troubleshooting.html",
+          "discovery.html"
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Save nearest neighbors as a group",
+        "pages": [
+          "discovery.html"
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Set the exported figure width",
+        "pages": [
+          "figures.html"
+        ]
+      },
+      {
+        "number": 8,
+        "title": "Explain when Items appear",
+        "pages": [
+          "index.html",
+          "assets.html",
+          "embeddings.html"
+        ]
+      },
+      {
+        "number": 9,
+        "title": "Make Discovery guidance easier to find",
+        "pages": [
+          "discovery.html"
+        ]
+      },
+      {
+        "number": 10,
+        "title": "Identify the release under review",
+        "pages": [
+          "index.html",
+          "installation.html"
+        ]
+      },
+      {
+        "number": 11,
+        "title": "Give the MET Quickstart a question",
+        "pages": [
+          "quick-start.html"
+        ]
+      },
+      {
+        "number": 12,
+        "title": "Use MET_Example throughout",
+        "pages": [
+          "projects.html",
+          "quick-start.html"
+        ]
+      },
+      {
+        "number": 13,
+        "title": "Catch a duplicate vector import",
+        "pages": [
+          "embeddings.html"
+        ]
+      },
+      {
+        "number": 14,
+        "title": "Trace Carmencita through the catalogue",
+        "pages": [
+          "metadata.html"
+        ]
+      },
+      {
+        "number": 15,
+        "title": "Read overlapping memberships in a full export",
+        "pages": [
+          "metadata.html"
+        ]
+      },
+      {
+        "number": 16,
+        "title": "Check the image attached to Carmencita",
+        "pages": [
+          "assets.html"
+        ]
+      },
+      {
+        "number": 17,
+        "title": "Create image previews from MET artworks",
+        "pages": [
+          "assets.html"
+        ]
+      },
+      {
+        "number": 18,
+        "title": "Use the MET vector set in Embeddings",
+        "pages": [
+          "embeddings.html"
+        ]
+      },
+      {
+        "number": 19,
+        "title": "Show the real MET map and controls",
+        "pages": [
+          "discovery.html"
+        ]
+      },
+      {
+        "number": 20,
+        "title": "Inspect Carmencita and configure a pin",
+        "pages": [
+          "discovery.html"
+        ]
+      },
+      {
+        "number": 21,
+        "title": "Find 101 paintings from 1900 onward",
+        "pages": [
+          "discovery.html"
+        ]
+      },
+      {
+        "number": 22,
+        "title": "Find the closest match to Carmencita",
+        "pages": [
+          "discovery.html"
+        ]
+      },
+      {
+        "number": 23,
+        "title": "Compare prints and paintings on the full map",
+        "pages": [
+          "discovery.html"
+        ]
+      },
+      {
+        "number": 24,
+        "title": "Build a comparison in Figures",
+        "pages": [
+          "figures.html"
+        ]
+      }
+    ],
+    "isolated_release_checks": [
+      "Manual linking in a temporary table | selecting two rows and two Items produced all four associations. Replacing one selection left three links. Unlinking preserved both tables and their records.",
+      "MET_metadata.json | image_filename matched Filename (MET_artworks) for all 5,400 existing links. The release search service found Carmencita in the source and found 10465.webp on Item 80.",
+      "Vector import | The physical Items table in MET_Example has only id. The four linked catalogue object IDs in the vector excerpt proposed 0 linked and 4 new. No import committed.",
+      "Export Groups | The release export planner produced 5,400 Item rows, including empty lists, from illustrative Manual groups. Item 4 is In the Laboratory. Internal metadata ID is the available identifier in the prepared project.",
+      "Filters | Both Simple match all and Advanced selected 101 paintings from 1900 onward. Match any selected 3,986. Slicer included 265 works from 1900 through 1920. Checked apply, pause and reapply in isolated controllers.",
+      "Nearest neighbors | The object_id query isolated 10465. Cosine search on the original 5,400 DINO vectors returned 437046, María Teresa (1638–1683), Infanta of Spain, first at 0.6114224. No group saved.",
+      "The prepared map has 3,780 paintings, 1,080 color prints and 540 drawings or watercolors. All Items and Color print are names the reader gives new snapshots. Manual groups and the figure layout illustrate user actions."
+    ],
+    "test_evidence": "Local test files were used for context only. The v0.3.2 tag did not include those tests.",
+    "tests_inspected": [
+      "tests/unit/test_metadata_area_controller.py",
+      "tests/gui/test_advanced_filter_apply_button.py",
+      "tests/unit/test_discovery_nearest_neighbors.py",
+      "tests/unit/test_metadata_groups.py"
+    ],
+    "limits": "Installer behavior, actual model jobs, destructive actions, persistent saves, media generation and output files were not tested end to end. Earlier reports remain as historical evidence. The current draft and user instructions supersede past publication approvals."
+  },
+  "batch_2_2026_12_10": {
+    "status": "Saving and sharing | 4 approved and retained | 10 rejected and restored to Batch 1 | approved for publication",
+    "changes": [
+      {
+        "number": 1,
+        "title": "Find the project folder before you rename or delete it",
+        "pages": [
+          "projects.html"
+        ],
+        "decision": "rejected"
+      },
+      {
+        "number": 2,
+        "title": "Recover from a failed save",
+        "pages": [
+          "projects.html",
+          "troubleshooting.html"
+        ],
+        "decision": "rejected"
+      },
+      {
+        "number": 3,
+        "title": "Export a bundle and check the restored copy",
+        "pages": [
+          "projects.html"
+        ],
+        "decision": "rejected"
+      },
+      {
+        "number": 4,
+        "title": "Move the projects or models folder",
+        "pages": [
+          "projects.html"
+        ],
+        "decision": "rejected"
+      },
+      {
+        "number": 5,
+        "title": "Distinguish clearing cache from deleting projects",
+        "pages": [
+          "projects.html"
+        ],
+        "decision": "approved"
+      },
+      {
+        "number": 6,
+        "title": "Keep identifiers with exported vectors",
+        "pages": [
+          "embeddings.html"
+        ],
+        "decision": "approved"
+      },
+      {
+        "number": 7,
+        "title": "Match artworks across files and share groups",
+        "pages": [
+          "metadata.html"
+        ],
+        "decision": "rejected"
+      },
+      {
+        "number": 8,
+        "title": "Export original or arranged coordinates",
+        "pages": [
+          "discovery.html"
+        ],
+        "decision": "rejected"
+      },
+      {
+        "number": 9,
+        "title": "Capture the current canvas and crop",
+        "pages": [
+          "discovery.html"
+        ],
+        "decision": "approved"
+      },
+      {
+        "number": 10,
+        "title": "Choose what to export",
+        "pages": [
+          "figures.html"
+        ],
+        "decision": "rejected"
+      },
+      {
+        "number": 11,
+        "title": "Check a still figure at reading size",
+        "pages": [
+          "figures.html"
+        ],
+        "decision": "rejected"
+      },
+      {
+        "number": 12,
+        "title": "Build a three-frame MET timeline and export a GIF",
+        "pages": [
+          "figures.html"
+        ],
+        "decision": "rejected"
+      },
+      {
+        "number": 13,
+        "title": "Explain extra rows in a filtered export",
+        "pages": [
+          "troubleshooting.html"
+        ],
+        "decision": "rejected"
+      },
+      {
+        "number": 14,
+        "title": "Diagnose a GIF that does not move",
+        "pages": [
+          "troubleshooting.html"
+        ],
+        "decision": "approved"
+      }
+    ],
+    "isolated_release_checks": [
+      "Verified the pinned MET_Example archive and blocked network connections. Imported it into temporary storage, exported a ZIP outside that project and reopened it alongside the original. The restored Overview snapshot and 10465.webp were byte-identical to the originals.",
+      "Exported compressed NPZ and plain NPY for DINO_ViTS16_IN1k Embeddings. Both held the same 5,400 by 384 float32 matrix. NPZ supplied identifiers and provenance. All filenames matched the Items CSV.",
+      "Matched all 5,400 Item IDs across the Items and t-SNE CSV exports. Carmencita has id 80, object_id 10465 and image_filename 10465.webp. All original coordinate pairs matched discovery-example.csv. Filtering the joined rows yielded 1,080 color prints and 3,780 paintings.",
+      "Added the two illustrative overlapping groups to an isolated test repository using the restored Items. CSV lists and true/false columns each retained 5,400 Items, including both memberships on Item 4. Group-oriented output had two rows, one per group."
+    ],
+    "test_evidence": "The release archive omits unit tests. Inspected related development tests for context only. The tagged implementation and isolated release checks govern these instructions.",
+    "tests_inspected": [
+      "tests/unit/test_application_settings.py",
+      "tests/unit/test_application_storage.py",
+      "tests/unit/test_project_save_failures.py",
+      "tests/unit/test_project_and_metadata_services.py",
+      "tests/unit/test_embedding_exchange.py",
+      "tests/unit/test_metadata_groups.py",
+      "tests/unit/test_discovery_service_methods.py",
+      "tests/unit/test_animation_export_dialog.py"
+    ],
+    "limits": "No packaged desktop end-to-end test. Save failures, storage moves, deletion, cleanup, external media reconnection, transformed layouts, canvas captures, still output and animated GIF playback were not exercised. The rendered dialogs were not submitted. No application test suite, commit or publication.",
+    "review_checks": {
+      "local_links_and_anchors": "Passed | 11 guides | 84 sections | 32 enlargement pages | 735 local references",
+      "page_structure": "Passed | one current link and h1 per guide, unique anchors and matching contents links",
+      "public_html_and_manifest_privacy": "Passed | no personal paths or unfinished placeholders",
+      "desktop_mobile_keyboard": "12 Chrome browser checks passed for search, keyboard and focus, current navigation, subpaths, no JavaScript and responsive layouts at 1440, 768, 390 and 320 CSS px.",
+      "images": "29 application captures at 2x | 390 source hash entries matched the tagged source. Five native views from batch 1 retain their frame, color, lasso, binary and 5,400 Item checks. Storage and vector export use isolated Qt widgets.",
+      "visual_review": "Batch 2 decisions applied | 05, 06, 09 and 14 retained. The other ten changes were rejected. Refreshed the accepted comparisons at desktop and phone widths. All 84 previews in the local review loaded. Confirmed the submitted decisions and checked edits, notes, reload and copying to a test clipboard.",
+      "annotated_enlargement": "32 enlargement pages retain separate overlays and original image links.",
+      "maintenance": "Pagefind indexed all 11 guides after review. Restored section lists match Batch 1. Navigation regeneration, privacy checks and git diff --check passed."
+    },
+    "integration": [
+      "The approved Storage cleanup section follows the restored Settings and Presets text. Both annotated captures remain in the guide.",
+      "Links in the retained material now target the existing Metadata filename workflow, Discovery projections, still figure export and animation instructions. Rejected sections were removed from the guide and its contents lists.",
+      "The earlier release checks below describe verification of the batch proposals. They do not imply that rejected guides were retained."
+    ]
+  },
+  "publication_2026_12_10": {
+    "scope": "All 24 Batch 1 changes and Batch 2 changes 05, 06, 09 and 14. Removed the review notice on all 11 guides.",
+    "authorization": "Commit, push and GitHub Pages publication requested after review. Earlier holds are superseded."
   }
 }

@@ -6,7 +6,7 @@ projects. Explicit --views makes each capture batch reproducible.
 from __future__ import annotations
 
 import argparse
-import csv
+from zipfile import ZipFile
 import hashlib
 import io
 import json
@@ -30,7 +30,7 @@ VIEWS += (MET_VIEW,)
 VIEWS += ('model-execution',)
 VIEWS += ('new-projection',)
 VIEWS += ('model-zoo',)
-VIEWS += ('filter-simple',)
+VIEWS += ('filter-simple', 'storage-settings', 'vector-export')
 
 
 def main():
@@ -40,10 +40,10 @@ def main():
     parser.add_argument('--views', nargs='+', required=True, choices=VIEWS)
     parser.add_argument('--platform', choices=('offscreen', 'native'), default='offscreen')
     parser.add_argument('--revision', help='Render tracked source at this commit in temporary storage; reuse the native binary, recording its hash.')
-    parser.add_argument('--met-archive', type=Path, help='Pinned public MET ZIP; required only for discovery-met. Never installed as a project.')
+    parser.add_argument('--met-archive', type=Path, help='Pinned public MET ZIP for discovery-met, metadata-link, vector-import and vector-export. Never installed as a project.')
     args = parser.parse_args()
-    if MET_VIEW in args.views and not args.met_archive:
-        parser.error('discovery-met requires --met-archive pointing to the pinned public MET ZIP.')
+    if {MET_VIEW, 'metadata-link', 'vector-import', 'vector-export'}.intersection(args.views) and not args.met_archive:
+        parser.error('Pass --met-archive with the pinned public MET ZIP for this view.')
     if any(v.startswith('discovery-') or v == 'snapshots-panel' for v in args.views) and args.platform != 'native':
         parser.error('Discovery captures require --platform native and a working graphics session.')
     source = args.source.resolve()
@@ -205,8 +205,7 @@ def render(views, source, output, scratch, revision, met_archive=None):
             def list_known_projects(self, **_):
                 if empty:
                     return []
-                return [Project('MET_Example', self.workspace_root/'MET_Example', 1),
-                        Project('Botanical_collection', self.workspace_root/'Botanical_collection', 1)]
+                return [Project('MET_Example', self.workspace_root/'MET_Example', 1)]
 
         with patch('MainWindow.controllers.project_chooser_controller.report_repository',
                    return_value=SimpleNamespace(has_unreviewed_problem=lambda: False)):
@@ -222,7 +221,7 @@ def render(views, source, output, scratch, revision, met_archive=None):
         if label.fontMetrics().horizontalAdvance(label.text()) > label.contentsRect().width():
             raise RuntimeError('Project chooser instruction would wrap')
         targets = ['button_new_project', 'list_projects', 'button_open_project', 'button_import_project']
-        state = 'Two example projects; first project selected; only /example/projects paths.'
+        state = 'Only MET_Example is listed and selected in /example/projects.'
         sizing = {'branding_width': width, 'reason': 'Keep the chooser instruction on one line; fixture-only geometry.'}
         if empty:
             projects = dialog.findChild(QtWidgets.QListWidget, 'list_projects')
@@ -245,71 +244,61 @@ def render(views, source, output, scratch, revision, met_archive=None):
         dialog.hide()
         controller.dispose()
 
+    # Read the two public databases in isolation. No project is registered or
+    # opened. Release repositories may initialize SQLite state on these copies.
+    if {'metadata-link', 'vector-import', 'vector-export'}.intersection(views):
+        pin = json.loads((source / 'src/project/resources/starter-collection.json').read_text())
+        with met_archive.open('rb') as stream:
+            if (met_archive.stat().st_size != pin['archive_bytes'] or
+                    hashlib.file_digest(stream, 'sha256').hexdigest() != pin['sha256']):
+                raise ValueError('Unexpected MET Example archive')
+        with ZipFile(met_archive) as archive:
+            inputs = ['metadata/metadata.db', 'media/media_index.db']
+            if 'vector-export' in views:
+                inputs.append('embeddings/embeddings.db')
+                artifacts = [name for name in archive.namelist()
+                             if name.startswith('MET_Example/embeddings/run_') and name.endswith('.npz')]
+                if len(artifacts) != 1 or len(Path(artifacts[0]).parts) != 3:
+                    raise ValueError('Expected one MET vector artifact')
+                inputs.append(artifacts[0].removeprefix('MET_Example/'))
+            for filename in inputs:
+                target = scratch / 'met-data' / filename
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(archive.read('MET_Example/' + filename))
+
     def metadata():
         from MetadataArea.controllers.link_tables_dialog_controller import LinkTablesDialogController
-        from MetadataArea.domain import MetadataColumn, MetadataTable, TableLinkRequest, TableLinkPreview
+        from MetadataArea.table_repository import list_tables
 
-        # Same fixture files offered in the worked user-guide example.
-        with (ROOT/'assets/examples/linking-vectors.csv').open() as f:
-            items = list(csv.DictReader(f))
-        with (ROOT/'assets/examples/linking-metadata.csv').open() as f:
-            records = list(csv.DictReader(f))
-        key = 'catalogue_number'
-        lookup = {row[key]: i for i, row in enumerate(items, 1)}
-        tables = [MetadataTable('metadata', 'Items'), MetadataTable('catalogue', 'Botanical catalogue')]
-
-        class ExampleRelationships:
-            repository = None
-
-            def __init__(self):
-                self.repository = self
-
-            def can_link(self):
-                return True
-
-            def list_columns(self, table_id):
-                names = ('id', key) if table_id == 'metadata' else ('id', *records[0].keys())
-                return [MetadataColumn(name) for name in names]
-
-            def best_match(self, _table_id, cancelled):
-                return TableLinkRequest('catalogue', key, 'metadata', key, 'Catalogue to Items')
-
-            def preview(self, request, row_filter):
-                rows = [(i, row[key], lookup.get(row[key]), 'Matched' if row[key] in lookup else 'Missing')
-                        for i, row in enumerate(records, 1)]
-                matched = sum(row[3] == 'Matched' for row in rows)
-                shown = [r for r in rows if row_filter == 'all' or (row_filter == 'unmatched' and r[3] == 'Missing')]
-                return TableLinkPreview(request, 1, matched, len(rows)-matched, 0, 0, matched,
-                                        tuple(shown), tuple(r[1] if r[3] == 'Matched' else '' for r in shown),
-                                        tuple(1 if r[3] == 'Matched' else 0 for r in shown))
-
-            def link(self, _preview):
-                raise RuntimeError('Documentation fixture is read-only')
-
-        with patch('MetadataArea.controllers.link_tables_dialog_controller.MetadataRelationshipService',
-                   return_value=ExampleRelationships()), \
-             patch('MetadataArea.controllers.link_tables_dialog_controller.list_tables', return_value=tables):
-            controller = LinkTablesDialogController(None, 'catalogue')
+        database = scratch / 'met-data/metadata/metadata.db'
+        catalogue = next(t for t in list_tables(database) if t.name == 'MET_metadata.json')
+        controller = LinkTablesDialogController(database, catalogue.id)
         try:
             controller.dialog.resize(760, 720)
             controller.dialog.show()
             controller._suggest()
-            settle(lambda: controller.preview is not None and controller.link_button.isEnabled())
-            assert controller.preview.matched_count == 4 and controller.preview.missing_count == 1
-            preview = controller.preview_table
-            minimum = preview.horizontalHeader().height() + sum(preview.rowHeight(i) for i in range(preview.rowCount())) + 12
-            preview.setMinimumHeight(minimum)
-            controller.dialog.layout().activate()
+            settle(lambda: controller.preview is not None)
+            combo = controller.preview_filter
+            initial_width = combo.width()
+            combo.setMinimumWidth(max(combo.fontMetrics().horizontalAdvance(combo.itemText(i))
+                                      for i in range(combo.count())) + 40)
             settle()
-            if preview.visualItemRect(preview.item(4, 1)).bottom() >= preview.viewport().height():
-                raise RuntimeError('The unmatched example row is clipped')
+            preview = controller.preview
+            assert (preview.matched_count, preview.existing_count, preview.missing_count,
+                    preview.ambiguous_count, preview.linkable_count) == (5400, 5400, 0, 0, 0)
+            assert controller.source_column.currentText() == 'image_filename'
+            assert controller.target_column.currentText() == 'Filename (MET_artworks)'
+            assert controller.link_button.text() == 'Already linked' and not controller.link_button.isEnabled()
             save(controller.dialog, 'metadata-link', ['combo_source_column', 'combo_target_column',
                  'label_match_coverage', 'table_match_preview', 'label_preview_count', 'button_link'],
                  ['src/MetadataArea/ui/link_tables_dialog.ui',
-                  'src/MetadataArea/controllers/link_tables_dialog_controller.py', 'src/shared/qt/table_preview.py'],
-                 'Botanical catalogue → Items by catalogue_number. Four matches; BOT-005 has no Item; linking not applied.',
-                 {'requested_dialog': [760, 720], 'preview_minimum_height': minimum,
-                  'reason': 'Keep every example row and its count visible; no hidden rows or reduced fonts.'})
+                  'src/MetadataArea/controllers/link_tables_dialog_controller.py', 'src/shared/qt/table_preview.py',
+                  'src/MetadataArea/relationship_repository.py', 'src/MetadataArea/relationship_service.py',
+                  'src/MediaArea/item_reference_repository.py'],
+                 'MET_metadata.json image_filename to Filename (MET_artworks). Release best match and preview found all 5,400 records already linked. No link applied.',
+                 {'requested_dialog': [760, 720], 'filter_width_before': initial_width,
+                  'filter_width_after': combo.width(),
+                  'reason': 'The default width clips the count. Allow the full preview filter labels including totals, with the normal scrollable table.'})
         finally:
             controller.dispose()
 
@@ -342,22 +331,19 @@ def render(views, source, output, scratch, revision, met_archive=None):
     def previews():
         from MediaArea.controllers.new_thumbnails_dialog_controller import NewThumbnailsDialogController
         from MediaArea.domain import ProcessInputKind, ProcessInputReference
-        item = ProcessInputReference(ProcessInputKind.MEDIA_SOURCE, 'example-video', 'Botanical videos', 'video', 24)
+        item = ProcessInputReference(ProcessInputKind.MEDIA_SOURCE, 'met-images', 'MET_artworks', 'image', 5400)
         controller = NewThumbnailsDialogController([item], set(), preselected_input=item, fixed_input=True)
-        combo = controller._kind
-        for i in range(combo.count()):
-            if 'Video clips' in combo.itemText(i): combo.setCurrentIndex(i); break
-        controller.dialog.findChild(QtWidgets.QLineEdit, 'edit_thumbnail_variant_name').setText('Clips 5s')
+        controller.dialog.findChild(QtWidgets.QLineEdit, 'edit_thumbnail_variant_name').setText('MET thumbnails')
         tree = controller.dialog.findChild(QtWidgets.QTreeWidget, 'tree_parameters')
         for i in range(tree.topLevelItemCount()):
-            if tree.topLevelItem(i).text(0) == 'Advanced': tree.topLevelItem(i).setExpanded(False)
-        controller.dialog.resize(600, 440)
+            if tree.topLevelItem(i).text(0) == 'Advanced': tree.topLevelItem(i).setExpanded(True)
+        controller.dialog.resize(600, 378)
         controller.dialog.show()
         controller.dialog.clearFocus()
         settle()
         save(controller.dialog, 'preview-settings', ['combo_preview_kind', 'edit_thumbnail_variant_name', 'tree_parameters', 'button_run_thumbnail_processing'],
              ['src/MediaArea/ui/new_thumbnails_dialog.ui','src/MediaArea/controllers/new_thumbnails_dialog_controller.py','src/MediaArea/controllers/preview_parameters_panel_controller.py'],
-             '24 linked example videos; video-clip preview settings. No processing job submitted.', {'requested_dialog': [600, 440], 'reason': 'Keep output name and codec summary readable; advanced settings collapsed using the real tree control.'})
+             '5,400 MET artwork images, with thumbnail settings. No processing job submitted.', {'requested_dialog': [600, 378], 'reason': 'Keep output name and image options readable; advanced image quality expanded using the real tree control.'})
         controller._disconnect()
         controller.dialog.close()
 
@@ -397,6 +383,13 @@ def render(views, source, output, scratch, revision, met_archive=None):
         with patch('shared.paths.application_data_root', return_value=scratch/'application-data'):
             capture_panel(view, scratch, settle, save)
 
+    def transfer(view):
+        from transfer_fixtures import capture_transfer
+        with patch('shared.paths.application_data_root', return_value=scratch/'application-data'):
+            capture_transfer(view, source, scratch, settle, save)
+        script = 'scripts/transfer_fixtures.py'
+        images[-1]['fixture_hashes'] = {script: hashlib.sha256((ROOT/script).read_bytes()).hexdigest()}
+
     def model_execution():
         from model_execution_fixture import capture_model_execution
         capture_model_execution(scratch, settle, save)
@@ -435,6 +428,8 @@ def render(views, source, output, scratch, revision, met_archive=None):
         renderers['snapshots-panel'] = lambda: discovery('snapshots-panel')
         renderers['model-execution'] = model_execution
         renderers['new-projection'] = new_projection
+        for view in ('storage-settings', 'vector-export'):
+            renderers[view] = lambda view=view: transfer(view)
         for view in ('media-overview', 'embeddings-overview', 'metadata-overview', 'pins-settings', 'figures-overview', 'animation-timeline'):
             renderers[view] = lambda view=view: overview(view)
         for view in dict.fromkeys(views):
@@ -449,12 +444,15 @@ def render(views, source, output, scratch, revision, met_archive=None):
         'application_version': __version__, 'source_revision': revision, 'qt_version': QtCore.qVersion(),
         'renderer': 'Qt real widgets / Fusion / Arial 16 logical px / light / 2x; capture platform recorded per image',
         'review_stage': 'Documentation capture method approved; local review',
-        'isolation': 'Read-only in-memory fixtures, isolated QSettings, no personal projects/preferences; Python socket connections blocked.',
+        'isolation': 'Isolated fixtures and temporary MET database copies, isolated QSettings, no personal projects/preferences; Python socket connections blocked.',
         'capture_scope': 'Real form/controller renders, not native-platform appearance or end-to-end app validation.',
         'fixture_hashes': {f'assets/examples/{name}': hashlib.sha256((ROOT/'assets/examples'/name).read_bytes()).hexdigest()
-                           for name in ('linking-vectors.csv', 'linking-metadata.csv', 'discovery-example.csv', 'curtis-botanical-plate-8620.jpg')},
+                           for name in ('linking-vectors.csv', 'linking-metadata.csv', 'discovery-example.csv', '10465.webp')},
         'images': retained + images,
     }
+    provenance = 'scripts/fixtures/met-example.json'
+    manifest['fixture_hashes'][provenance] = hashlib.sha256((ROOT / provenance).read_bytes()).hexdigest()
+    manifest['met_example'] = json.loads((ROOT / provenance).read_text())
     for item in manifest['images']:
         manifest['fixture_hashes'].update(item.get('fixture_hashes', {}))
         if item['file'] == 'model-execution.png':

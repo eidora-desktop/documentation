@@ -29,12 +29,12 @@ def capture_model_execution(scratch, settle, save):
         input_requirements=(EmbeddingModelInputRequirement('image', MediaContentType.IMAGE, 'Images'),),
         preprocess_parameters=model_parameters(contract), runtime_contract=contract,
     )
-    media = MediaSource('botanical-images', 'Botanical images',
-                        Path('/example/projects/Botanical_collection/images'),
+    media = MediaSource('met-images', 'MET_artworks',
+                        Path('/example/projects/MET_Example/media/media_sources/met_images'),
                         MediaSourceKind.DIRECTORY, MediaContentType.IMAGE)
-    summary = MediaSourceSummary(media, asset_count=72, linked_count=0,
-                                 unlinked_count=72, missing_count=0, error_count=0)
-    run = EmbeddingRun('example-image-run', 'Botanical image embeddings',
+    summary = MediaSourceSummary(media, asset_count=5400, linked_count=0,
+                                 unlinked_count=5400, missing_count=0, error_count=0)
+    run = EmbeddingRun('example-image-run', 'MET ResNet50 embeddings',
                        EmbeddingRunState.DRAFT, selected_model_id=model.id)
     configuration = EmbeddingRunConfiguration(run)
     # Supplying an existing in-memory draft avoids project creation and service writes.
@@ -44,7 +44,7 @@ def capture_model_execution(scratch, settle, save):
                    list_embedding_input_sources=lambda: [summary]),
         model_catalog=NS(get_model=lambda _: model), runs=NS(list_runs=lambda: [run]),
     )
-    project = NS(paths=NS(root=Path('/example/projects/Botanical_collection')))
+    project = NS(paths=NS(root=Path('/example/projects/MET_Example')))
     with patch('shared.paths.application_data_root', return_value=scratch/'application-data'), \
          patch('EmbeddingsArea.controllers.model_execution_dialog_controller.ThumbnailVariantRepository',
                return_value=NS(list_variants=lambda: [])), \
@@ -92,7 +92,7 @@ def capture_model_execution(scratch, settle, save):
                 'src/shared/qt/widgets.py', 'src/shared/naming.py',
             ],
                 'Actual model execution controller with the pinned ResNet50 Image Light model specification, '
-                '72 unlinked example image inputs and an in-memory draft. Preparation defaults, Auto device, '
+                '5,400 MET Example images as fresh unlinked inputs and an in-memory draft. Preparation defaults, Auto device, '
                 'Auto batch performance and default preview checkbox retained. No model package installed, '
                 'no media read, no project created and no embedding run submitted.',
                 {'requested_size': [640, 550],

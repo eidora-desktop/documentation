@@ -8,6 +8,8 @@ OUT = ROOT / 'assets/images'
 manifest = json.loads((OUT / 'capture-manifest.json').read_text())
 images = {i['file'].removesuffix('.png'): i for i in manifest['images']}
 SPECS = {
+    'storage-settings': ('storage-settings', 'Check what each storage action removes', 'projects.html#free-space', [('button_remove_projects', 'Delete all projects… applies to the projects in the displayed folder'), ('button_remove_models', 'Remove downloads… keeps manually installed models and projects'), ('button_clear_cache', 'Clear cache removes rebuildable files')]),
+    'vector-export': ('vector-export', 'Export vectors with their identifiers', 'embeddings.html#export-vectors', [('combo_export_format', 'NumPy archive stores the matrix and identifiers together'), ('combo_metadata', 'Source identifier uses the image filenames in MET_Example'), ('spin_export_shard_size', 'Single file keeps the vector set together'), ('label_export_output_plan', 'Check the number of files and raw data size before exporting')]),
     'filter-simple': ('filter-simple', 'Build Simple filters', 'discovery.html#filters', [('button_add_filter_rule', 'Use add filter to choose a rule type, then set its field and condition'), ('rule_apply_button', 'Click a rule’s play button to enable it; pause suspends that rule without deleting it'), ('combo_matching', 'Choose match all for every active condition, or match any for at least one')]),
     'new-projection': ('new-projection', 'Create a projection', 'discovery.html#projections', [('projection_inputs', 'Vector data and optional Filter: choose the input Items'), ('combo_discovery_method', 'Method: choose how to arrange the vectors'), ('edit_run_name', 'Output name: name the projection'), ('tree_parameters', 'Parameters and readiness check: review settings, estimated memory and readiness'), ('button_run', 'Create Projection: start the calculation')]),
     'model-execution': ('model-execution', 'Review an image embedding run', 'embeddings.html#run', [('combo_input_image', 'Media Source: choose the registered images to process'), ('edit_output_name', 'Output name: name the resulting vector set'), ('execution_device', 'Execution device: Auto is selected; choices depend on the model and computer'), ('tree_parameters', 'Preparation settings: review resizing, interpolation and cropping'), ('button_run', 'Run Model: start after reviewing the inputs and settings')]),
@@ -23,16 +25,16 @@ SPECS = {
     'project-chooser': ('project-chooser', 'Choose a project', 'projects.html#open', [('button_new_project', 'Start a new project'), ('list_projects', 'Select a listed project'), ('button_open_project', 'Open the selection')]),
     'project-chooser-empty': ('project-chooser-empty', 'Open the example collection', 'quick-start.html#example', [('button_download_example', 'Download MET Example prepares the example collection for this walkthrough'), ('button_new_project', 'New Project starts an empty collection for your own material')]),
     'snapshots-panel': ('snapshots-panel', 'Save and restore your view', 'quick-start.html#save', [('button_add_snapshot', 'add new: name and save the current view'), ('saved_snapshot', 'Saved snapshot: select the entry to restore its view and settings'), ('button_update_snapshot_0', 'update: save changes to the selected snapshot, replacing its earlier view and settings. Changes are not saved automatically.')]),
-    'metadata-link': ('metadata-link', 'Link metadata to existing Items', 'metadata.html#link', [('combo_source_column', 'Source identifier'), ('combo_target_column', 'Items identifier'), ('label_match_coverage', 'Review matched and unmatched records'), ('button_link', 'Create the link')]),
-    'preview-settings': ('preview-settings', 'Create video previews', 'assets.html#previews', [('combo_preview_kind', 'Preview type'), ('edit_thumbnail_variant_name', 'Output name'), ('tree_parameters', 'Duration and position')]),
+    'metadata-link': ('metadata-link', 'Link metadata to existing Items', 'metadata.html#link', [('combo_source_column', 'Source identifier'), ('combo_target_column', 'Items identifier'), ('label_match_coverage', 'Review matched and unmatched records'), ('button_link', 'Already linked confirms the existing relationship')]),
+    'preview-settings': ('preview-settings', 'Create image previews', 'assets.html#previews', [('combo_preview_kind', 'Preview type'), ('edit_thumbnail_variant_name', 'Output name'), ('tree_parameters', 'Image sizing and image quality')]),
     'discovery-colors': ('discovery-colors', 'Map metadata to point colors', 'discovery.html#appearance', [('documentation_native_canvas', 'Canvas: inspect the colored Items'), ('combo_point_color_column', 'Appearance: choose the field and adjust its colors')]),
     'discovery-lasso': ('discovery-lasso', 'Refine a saved lasso area', 'discovery.html#groups', [('button_lasso_tool', 'Use Lasso mode to show saved areas'), ('lasso_corner_handle', 'Drag a corner to refine the outline')]),
     'figure-settings': ('figure-settings', 'Set the figure layout', 'figures.html#layout', [('panel_page_buttons', 'Settings pages'), ('tree_figure_parameters', 'Figure and subplot dimensions')]),
     'vector-reduction': ('vector-reduction', 'Reduce vector dimensions', 'embeddings.html#reduce', [('combo_reduction_method', 'Choose the reduction method'), ('spin_reduction_dimensions', 'Set the output dimensions'), ('label_reduction_storage', 'Compare vector-size estimates')]),
     'group-export': ('group-export', 'Export overlapping groups', 'metadata.html#export', [('tabs_export_groups', 'Select groups to include'), ('combo_export_memberships', 'Choose the membership representation'), ('table_export_group_preview', 'Check identifiers and overlapping memberships')]),
-    'filter-query': ('filter-query', 'Build an Advanced filter', 'discovery.html#filters', [('combo_query_field', 'Choose a field, value or operator, then use insert field, insert value or insert operator'), ('edit_advanced_query', 'Type or edit the query directly in this box; you can also use the insert buttons'), ('button_apply_advanced_query', 'Click apply to activate filtering and check the matching count; click pause to suspend it. Apply/pause is new in EIDORA 0.3.2.'), ('spin_filtered_point_opacity_2', 'Keep excluded points faintly visible, or hide them at zero')]),
+    'filter-query': ('filter-query', 'Build an Advanced filter', 'discovery.html#advanced-query', [('combo_query_field', 'Choose a field, value or operator, then use insert field, insert value or insert operator'), ('edit_advanced_query', 'Type or edit the query directly in this box; you can also use the insert buttons'), ('button_apply_advanced_query', 'Click apply to activate filtering and check the matching count; click pause to suspend it. Apply/pause is new in EIDORA 0.3.2.'), ('spin_filtered_point_opacity_2', 'Keep excluded points faintly visible, or hide them at zero')]),
     'slicer-controls': ('slicer-controls', 'Set the Slicer range and step', 'discovery.html#slicer', [('panel_slicer_start', 'Starting value: 1900'), ('panel_slicer_spread', 'Interval width: 20, including both endpoints'), ('panel_slicer_steps', 'Advance per step: 10')]),
-    'vector-import': ('vector-import', 'Check vector identities before importing', 'embeddings.html#import', [('combo_vector_source', 'Select the numeric vector columns'), ('combo_identifier_source', 'Keep the catalogue identifier'), ('table_import_embedding_preview', 'Review the proposed Items')]),
+    'vector-import': ('vector-import', 'Check vector identities before importing', 'embeddings.html#import', [('combo_vector_source', 'Select the 384 numeric vector columns'), ('combo_identifier_source', 'Choose object_id as the identifier'), ('table_import_embedding_preview', 'Review the proposed Items')]),
     'item-details': ('item-details', 'Inspect an Item and keep a pin', 'discovery.html#inspect', [('label_metadata_thumbnail', 'Inspect the linked example media'), ('tree_metadata_excerpt', 'Check the Item identity and metadata'), ('button_pin_menu', 'Keep an annotation using the pin control')]),
 }
 for n, mode in enumerate(('pan', 'selection', 'zoom', 'lasso'), 1):
@@ -50,13 +52,19 @@ for name, (base, title, back, targets) in SPECS.items():
     for number, (target, label) in enumerate(targets, 1):
         x,y,rw,rh = info['targets'][target]
         y += top_pad
-        if not name.endswith('-overview') and name not in {'discovery-colors', 'group-export', 'item-details', 'pins-settings', 'animation-timeline', 'model-zoo', 'new-projection'} and target not in {'label_reduction_storage', 'list_projections'}:
+        if not name.endswith('-overview') and name not in {'discovery-colors', 'group-export', 'item-details', 'pins-settings', 'animation-timeline', 'model-zoo', 'new-projection', 'storage-settings', 'vector-export'} and target not in {'label_reduction_storage', 'list_projections','label_match_coverage'}:
             svg.append(f'<rect x="{x+1}" y="{y+1}" width="{rw-2}" height="{rh-2}" rx="3" fill="none" stroke="#28605a" stroke-width="2"/>')
         if toolbar:
             cx,cy,r,num = w+14,y+rh/2,10,label
             svg.append(f'<path d="M {x+rw} {cy} H {cx-10}" stroke="#28605a" stroke-width="2"/>')
         else:
             cx,cy,r,num = max(11,x-3),max(11,y-6),11,str(number)
+            if name == 'storage-settings':
+                cx,cy = x-18,y+rh/2
+            if name == 'vector-export':
+                cx,cy = x+rw-12,y-15
+                if target == 'label_export_output_plan': cx,cy = x+rw-12,y+rh/2
+            if target == 'label_match_coverage': cx,cy=x+220,y+rh/2
             if target == "documentation_native_canvas": cx,cy = x+16,y+16
             if name == 'new-projection':
                 cx,cy = x+rw-12,y-11
@@ -68,6 +76,9 @@ for name, (base, title, back, targets) in SPECS.items():
                     cy = (y+rh+ay)/2
                     cx = edge-10
                     svg.append(f'<path d="M {edge-5} {y} H {edge} V {ay+ah} H {edge-5}" fill="none" stroke="#28605a" stroke-width="1.5"/>')
+            if name == 'preview-settings':
+                cx,cy = x+rw-12,y-9
+                if target == 'tree_parameters': cx = x+rw-32
             if name == 'model-execution':
                 cx,cy = x+rw-12,y-8
                 if target == 'tree_parameters': cx = x+rw-28
@@ -116,7 +127,7 @@ for name, (base, title, back, targets) in SPECS.items():
                 cx,cy = x+rw-15,y+rh-15
                 if target == 'panel_slicer_host': cx,cy=x+10,y-2
                 if target == 'tabs_metadata': cx,cy=x+rw-15,y+16
-                if target == 'table_metadata': cx,cy=x+16,y+rh-16
+                if target == 'table_metadata': cx,cy=x+rw-64,y+11
                 if target == 'button_add_clustering': cx,cy=x-15,y+rh/2
                 if target == 'button_plot_settings_0_0': cx,cy=x-15,y+rh/2
                 if target == 'panel_plot_presets': cx,cy=x+rw-14,y+14

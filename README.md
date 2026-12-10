@@ -95,16 +95,20 @@ recorded in GitHub Actions.
 ## Content review and evidence
 
 `docs/coverage.json` records covered tasks, source evidence, application revisions,
-and outstanding validation. The prose was checked against EIDORA 0.3.0 forms,
-controllers, services, and release information. Source review is not an end-to-end
+and outstanding validation. The current review targets EIDORA 0.3.2. The coverage record distinguishes
+source checks for this batch from earlier reviews. Source review is not an end-to-end
 application test. Native installation and the documented collection workflows
 still need execution-based verification.
 
 The guides explain the vector-backed Item lifecycle and distinguish Items from
 unembedded metadata source records. Worked workflows cover linking metadata to
 existing embeddings, attaching media afterward, comparing vector sets, exploring
-a question, and composing comparison figures. The small synthetic CSVs under
-`assets/examples/` make the metadata-linking example reproducible.
+a question, and composing comparison figures. All examples use `MET_Example`. The CSVs in
+`assets/examples/` contain its 5,400 catalogue records (selected fields with
+title whitespace normalized), the full prepared t-SNE coordinates and a four-row
+excerpt of the original DINO vectors. The excerpt demonstrates how to recognize
+a duplicate import and cancel the preview. The downloadable `10465.webp` is
+the archive reproduction of William Merritt Chase’s *Carmencita*.
 
 Application-rendered captures support the guide. Quickstart includes
 the empty project chooser with Download MET Example and New Project marked.
@@ -121,30 +125,35 @@ The remaining instructions stand on their own without screenshot placeholders.
 ## Produce UI views and markers
 
 ```sh
-/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --views project-chooser metadata-link canvas-tools preview-settings figure-settings
-/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision 43252fc --views project-chooser-empty
-/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision 43252fc --platform native --views discovery-met --met-archive /path/to/MET_Example-stable-v1.zip
-/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --views vector-reduction group-export
-/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --views filter-query slicer-controls
-/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --views item-details vector-import
-/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision 43252fc --views model-execution
-/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --platform native --views discovery-colors discovery-lasso
-/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision 43252fc --views media-overview embeddings-overview metadata-overview pins-settings figures-overview animation-timeline
-/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision 43252fc --platform native --views discovery-overview
-/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision 43252fc --views new-projection
+/path/to/EIDORA/.venv/bin/python scripts/prepare_met_examples.py --source /path/to/EIDORA --met-archive /path/to/MET_Example-stable-v1.zip
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --met-archive /path/to/MET_Example-stable-v1.zip --views project-chooser project-chooser-empty storage-settings vector-export metadata-link canvas-tools preview-settings figure-settings
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --met-archive /path/to/MET_Example-stable-v1.zip --views vector-reduction group-export filter-simple filter-query slicer-controls item-details vector-import model-execution new-projection model-zoo
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --views media-overview embeddings-overview metadata-overview pins-settings figures-overview animation-timeline
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --platform native --views discovery-colors discovery-lasso discovery-overview snapshots-panel
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --platform native --views discovery-met --met-archive /path/to/MET_Example-stable-v1.zip
 python3 scripts/annotate_ui.py
 python3 scripts/check_docs.py
 ```
 
-The renderer loads actual forms/controllers with read-only in-memory fixtures,
-isolated settings, and a network guard. Matching uses the supplied example CSV
-values; no links are published. Each capture records its dimensions, source hashes,
+The sample generator checks the archive size and hash before reading it. It
+joins catalogue records to project Items by their stored links, then uses the
+embedding input ordinals and checks every filename. The archive hash, selected
+entry hashes and artwork credit are in `scripts/fixtures/met-example.json`.
+The metadata match and vector previews use temporary copies of the MET indexes.
+The vector export dialog validates the source filenames against the saved run
+in the embeddings database. Its preview illustrates the layout with sample
+coefficients. Storage uses the pinned collection’s extracted size and isolated
+example paths. Rendering never registers a project, saves an export, changes
+storage or applies links.
+
+The renderer loads actual forms/controllers with isolated settings, temporary
+fixture storage and a network guard. No links are published. Each capture records its dimensions, source hashes,
 target widget geometry, and fixture state in `assets/images/capture-manifest.json`.
 The annotation script uses that geometry and keeps overlays separate from UI pixels.
 If capture dimensions change, update the HTML image dimensions and displayed size.
 
 `scripts/model_execution_fixture.py` renders the Run Embedding Model dialog with
-72 example image inputs and five geometry-based markers. Its pinned model-specification
+5,400 MET image inputs and five geometry-based markers. Its pinned model-specification
 excerpt is in `scripts/fixtures/run-image-model.json`; the manifest records both
 the excerpt hash and its upstream provenance. The source specification is a draft:
 this illustrates configuration controls, not package availability or a completed
@@ -164,8 +173,7 @@ in the capture manifest. No project is installed, registered, migrated or saved.
 
 Use `--revision` to render a tracked application revision from a temporary git
 archive, excluding unrelated worktree changes. The selected source revision is
-`43252fcee82bf5f000a8235ce5c098021e4c69ef`; its tracked `src/` matches the reviewed
-0.3.0 release build. Native captures reuse the checkout's available binary and
+`1b7049869d73e9291177d9efa382f016cfddd5a6` (v0.3.2). Native captures reuse the checkout's available binary and
 record its hash separately. Omitting `--revision` uses the working source, so
 review its recorded hashes before treating a new capture as release evidence.
 
@@ -184,25 +192,26 @@ not cross frame thumbnails. The Pins detail displays at its 361 px logical width
 workspace overviews display at up to 880 px and have marked enlargement pages.
 
 `scripts/workspace_fixtures.py` renders the real reduction and group-export dialogs
-with synthetic vector counts and overlapping botanical groups. Neither calculation
+with the MET vector count and illustrative overlapping selections from the same map. Neither calculation
 nor export is submitted. The 600×466 reduction view shows every parameter row;
 the 800×720 export view respects the dialog's minimum width and shows both groups,
-the explanation, and all four example rows. Capture checks reject clipped content.
+the explanation and the overlap for Item 4. The real export planner previews 25
+of the 5,400 rows. Capture checks reject clipped controls.
 
 `scripts/exploration_controls_fixture.py` uses the real Discovery parent layouts
-and Filters/Slicer controllers with four synthetic Items. It evaluates the guide's
+and Filters/Slicer controllers with all 5,400 linked MET Items. It evaluates the guide's
 Advanced query examples with EIDORA's evaluator and checks the active Slicer range.
-The focused controls are 476×303 and 796×48 logical pixels. Slicer markers occupy
+The focused controls are 476×306 and 796×48 logical pixels. Slicer markers occupy
 a separate 28 px gutter above the image, scaled with it in the guide and enlargement;
 UI pixels remain unchanged. No canvas is included in these control details, so they
 use offscreen Qt. Discovery canvas captures still require the native renderer.
 
 `scripts/workflow_fixtures.py` supplies two workflow images. Vector import
-uses the real probe, validation/staging, and matching services with an empty Items
-adapter and temporary storage; it never commits the import. Item details uses the
-real dialog and thumbnail callback with a public-domain 1915 botanical plate from
-Curtis's Botanical Magazine and an example original path. The image was supplied
-through My Modern Met and traced to the Biodiversity Heritage Library. Preferences
+uses the real probe, validation/staging, and matching services against the prepared
+Items in temporary storage. It never commits the import. Item details uses the
+real dialog and thumbnail callback with the MET Example image for object 10465.
+The vector preview narrows its resizable sample column to keep the Item status
+visible. The manifest records both widths. Preferences
 are redirected to temporary storage. Annotation targets come from widget geometry.
 
 The related workflows connect import to metadata/media linking, Item inspection
@@ -220,7 +229,7 @@ Discovery captures require `--platform native` and a working graphics session.
 On macOS this uses Cocoa with the real QQuickWidget/native renderer, not a desktop
 capture. The offscreen platform intentionally disables that renderer. Do not patch
 its platform guard or accept a painted fallback. The capture checks native upload
-of all 72 fixture points, completed renders, and colored framebuffer pixels. It
+of all 5,400 MET points, completed renders, and colored framebuffer pixels. It
 also verifies that the lasso frame changes and every corner remains inside the
 canvas. Failure stops capture instead of producing a loading or empty view.
 

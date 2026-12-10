@@ -44,7 +44,7 @@
 <p class="breadcrumb" data-pagefind-ignore>Getting started</p>
 <h1>Quickstart</h1>
 <p class="lead">Open the prepared MET collection, explore its items, and save a view you can return to.</p>
-<p class="page-meta" data-pagefind-ignore>EIDORA 0.3</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
 <details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections"><a href="#example">Open the example collection</a>
 <a href="#explore">Explore the collection</a>
 <a href="#save">Save and restore your view</a>
@@ -54,8 +54,8 @@
 <p>Start from the project chooser shown when EIDORA opens. If a project is already open, click its name and choose <strong>Switch Projects…</strong>.</p>
 <figure class="screenshot workflow-dialog-image"><a class="image-link" href="assets/images/project-chooser-empty-view.html" aria-label="Enlarge: Empty project chooser with Download MET Example and New Project marked."><img src="assets/images/project-chooser-empty.png" width="1280" height="840" alt="Empty project chooser showing No projects yet, Download MET Example in the center, New Project on the left, and a disabled Open button." loading="lazy"><img class="annotations" src="assets/images/project-chooser-empty-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>The chooser before any projects have been added. Select the image to enlarge.</figcaption></figure>
 <ol class="image-key" id="example-chooser-controls"><li><strong>Download MET Example</strong> prepares the example collection for this walkthrough.</li><li><strong>New Project</strong> starts an empty collection for your own material. See <a href="projects.html#create">Create a project</a> when you are ready.</li></ol>
-<p>For this walkthrough, choose <strong>Download MET Example</strong>. If projects are already listed, use <strong>More Options...</strong> → <strong>Create MET Example…</strong></p>
-<ol><li>Wait for the collection to download and prepare (internet connection needed).</li><li>When the prepared project is selected in the chooser, click <strong>Open</strong>.</li></ol>
+<p>If <strong>MET_Example</strong> is listed, select it and click <strong>Open</strong>. Otherwise, choose <strong>Download MET Example</strong>. If other projects are already listed, use <strong>More Options...</strong> → <strong>Create MET Example…</strong></p>
+<ol><li>If you started a download, stay connected while EIDORA prepares the collection.</li><li>When the prepared project is selected in the chooser, click <strong>Open</strong>.</li></ol>
 <p>The example includes media, metadata, vectors, projections, and snapshots, representing 5,400 artworks from the <a href="https://www.metmuseum.org/hubs/open-access" target="_blank" rel="noopener noreferrer">public domain collection of the Metropolitan Museum</a>. You do not need to install a model or calculate new embeddings. If the introductory tour appears, follow it or close it; you can reopen it from the main window’s <b>EIDORA menu</b> → <strong>Take a Tour</strong>.</p>
 </section>
 <section id="explore" data-pagefind-title="Explore the collection">
@@ -64,7 +64,10 @@
 <figure class="screenshot overview-image"><a class="image-link" href="assets/images/discovery-met-view.html" aria-label="Enlarge: MET collection with Projections, Pan mode and Item selection marked."><img src="assets/images/discovery-met.png" width="2080" height="1342" alt="MET collection in the prepared DINO_ViTS16_IN1k t-SNE projection, with all 5,400 Items included and a Hokusai artwork selected with its preview tooltip. The projection list and vertical canvas toolbar are visible." loading="lazy"><img class="annotations" src="assets/images/discovery-met-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>The prepared t-SNE projection, colored by its k-means groups, with an artwork tooltip. This focused view shows the left panels and canvas. Select the image to enlarge.</figcaption></figure>
 <ol class="image-key" id="example-discovery-controls"><li><strong>Projections:</strong> select and switch between prepared projections&nbsp;to explore similarities.</li><li><strong>Pan mode:</strong> drag the map. Scroll over an area to zoom toward the pointer; use <strong>Fit canvas to items</strong> to return to the whole view.</li><li><strong>Item selection:</strong> hover over a point to see its tooltip, or click an item in this mode to open its details.</li></ol>
 <p>A point represents an Item. Nearby points in a calculated projection are clues to similarity in the chosen embedding, but a two-dimensional view cannot preserve every relationship. Use the <a href="discovery.html#panels">Discovery workspace overview</a> to locate the remaining controls.</p>
-<p>For more detail, see <a href="discovery.html#inspect">Inspect items and keep pins</a>.</p>
+<h3>Do nearby works share a medium?</h3>
+<ol><li>Click an artwork and read its <code>title</code> and <code>medium</code>. Pick a nearby point and compare the two works.</li>
+<li>Return to the first artwork, open <a href="discovery.html#neighbors"><strong>Nearest Neighbors</strong></a> and choose <strong>Cosine Similarity</strong>. Is the nearby work also one of the closest matches in the image vectors?</li>
+<li>Open a work that surprised you and choose <a href="discovery.html#inspect"><strong>Create pin</strong></a>. Save the view below so you can find it again.</li></ol>
 </section>
 <section id="save" data-pagefind-title="Save and restore your view">
 <h2>Save and restore your view</h2>
@@ -76,7 +79,8 @@
 <section id="continue" data-pagefind-title="Continue with your own question">
 <h2>Continue with your own question</h2>
 <p>Use <a href="discovery.html#filters">filters</a> to narrow the collection or <a href="discovery.html#appearance">color items by a metadata field</a>. To share what you see, <a href="figures.html#create">create a figure from your snapshot</a>.</p>
-<p>When you are ready to use your own data, start with <a href="projects.html#create">a new project</a>. The MET example remains a separate project you can return to.</p>
+<p>Stay in <strong>MET_Example</strong> to <a href="metadata.html#embeddings-workflow">trace an artwork from its catalogue record to its image</a> or <a href="discovery.html#workflow">compare color prints with paintings</a>.</p>
+<p>When you are ready to use your own data, start with <a href="projects.html#create">a new project</a>. You can return to <strong>MET_Example</strong> from the project chooser.</p>
 </section>
 
 <nav class="related" aria-label="Guide navigation" data-pagefind-ignore>

@@ -33,29 +33,31 @@ def media(view, scratch, settle, save):
     controller = MediaAreaController()
     host = controller.widget
     sources = controller._media_sources_panel
-    sources._project = NS(paths=NS(metadata_database=Path('/example/projects/Botanical_collection/metadata/metadata.db')))
+    sources._project = NS(paths=NS(metadata_database=Path('/example/projects/MET_Example/metadata/metadata.db')))
     sources._can_create_thumbnails = lambda _: True
-    sources._column_labels = {'image_path':'Image path'}
-    source = MediaSource('images','Plates',Path('/example/media/plates'),MediaSourceKind.DIRECTORY,MediaContentType.IMAGE)
-    summary = MediaSourceSummary(source=source,asset_count=72,linked_count=72,unlinked_count=0,missing_count=0,error_count=0,metadata_columns=('image_path',))
+    sources._column_labels = {'image_filename':'image_filename'}
+    source = MediaSource('images','MET_artworks',Path('/example/media/MET_artworks'),MediaSourceKind.DIRECTORY,MediaContentType.IMAGE)
+    summary = MediaSourceSummary(source=source,asset_count=5400,linked_count=5400,unlinked_count=0,missing_count=0,error_count=0,metadata_columns=('image_filename',))
     with patch('project.item_repository.ItemRepository.has_items', return_value=True):
         sources._render_summaries([summary])
     previews = controller._thumbnails_panel
     previews._tree.clear()
-    item = ProcessInputReference(ProcessInputKind.MEDIA_SOURCE,'images','Plates','image',72)
-    record = ProcessRecord('example-previews','thumbnails','Create previews',item,'plates','Plate thumbnails',
+    item = ProcessInputReference(ProcessInputKind.MEDIA_SOURCE,'images','MET_artworks','image',5400)
+    record = ProcessRecord('example-previews','thumbnails','Create previews',item,'met','MET thumbnails',
                            {'sizes':[32,64,128,256],'resize_mode':'original_aspect','image_quality':85},
-                           ProcessState.COMPLETED,100,created_at='2026-01-15T10:00:00',generated_files=72)
+                           ProcessState.COMPLETED,100,created_at='2026-01-15T10:00:00',generated_files=21600)
     row = PreviewAssetRowController(previews._tree,record)
     row.update(record,cancellable=False)
-    host.resize(1040,320);host.show();settle()
+    host.resize(1110,340)
+    host.findChild(QtWidgets.QSplitter,'splitter_hz').setSizes([645,455])
+    host.show();settle()
     row.item.setExpanded(True);row.sync_expansion();settle()
     try:
         save(host,view,['panel_media_sources_host','panel_thumbnails_host'],
              ['src/MediaArea/ui/'+p+'.ui' for p in ('media_area','media_sources_panel','media_source_row','thumbnails_panel','preview_asset_row')] +
              ['src/MediaArea/controllers/'+p+'.py' for p in ('main_controller','media_sources_panel_controller','media_source_row_controller','thumbnails_panel_controller','preview_asset_row_controller')],
-             'One virtual source with 72 linked image files and one completed 72-Item preview set. Real source and preview row binders; no files indexed or previews generated.',
-             {'requested_size':[1040,320],'reason':'Real Media parent with equal source/preview columns; expanded card keeps its normal scrollable detail height.'})
+             'One virtual source with 5,400 linked MET artwork files and one completed 5,400-Item preview set. Real source and preview row binders; no files indexed or previews generated.',
+             {'requested_size':[1110,340],'reason':'Real Media parent with 645/455 source/preview split for the complete source name and linked count; expanded card keeps its normal scrollable detail height.'})
     finally: controller.shutdown();host.close()
 
 
@@ -80,20 +82,20 @@ def embeddings(view, scratch, settle, save):
     with patch('EmbeddingsArea.controllers.models_panel_controller.EmbeddingCatalogServiceFallback',return_value=catalog):
         models=LocalModelsPanelController(install_coordinator=coordinator)
     model=ModelRowController(models._local_models,'example-model','installed')
-    model.set_summary('Example image model','image · 80 MB','Synthetic installed-model entry for orientation; no model package loaded.')
+    model.set_summary('DINO_ViTS16_IN1k','image','Example model row for orientation. No model package loaded.')
     model.set_installing(None)
     vectors=VectorDataPanelController(coordinator=coordinator)
     vectors._tree.clear()
-    card=vectors._create_card('botanical-vectors')
-    run=EmbeddingRun('botanical-vectors','Botanical vectors',EmbeddingRunState.COMPLETED,prepared_input_count=72,processed_items=72)
-    dataset=EmbeddingDataset(run_id=run.id,name=run.label,dimensions=64,item_count=72)
-    records=[{'id':'example-clusters','label':'Botanical groups','state':'completed','method':'kmeans','cluster_count':3,'item_count':72,'parameters':{'n_clusters':3}}]
-    card.update(run,dataset,records,'Example image model',lambda:[('Items',72),('Dimensions',64),('Precision','float32'),('Origin','Example image model')])
+    card=vectors._create_card('met-vectors')
+    run=EmbeddingRun('met-vectors','DINO_ViTS16_IN1k Embeddings',EmbeddingRunState.COMPLETED,prepared_input_count=5400,processed_items=5400)
+    dataset=EmbeddingDataset(run_id=run.id,name=run.label,dimensions=384,item_count=5400)
+    records=[{'id':'example-clusters','label':'k-means_DINO_ViTS16_IN1k-Embeddings','state':'completed','method':'kmeans','cluster_count':8,'item_count':5400,'parameters':{'n_clusters':8}}]
+    card.update(run,dataset,records,'DINO_ViTS16_IN1k',lambda:[('Items',5400),('Dimensions',384),('Precision','float32'),('Origin','DINO_ViTS16_IN1k')])
     vectors._import.setEnabled(True)
     host=load_ui('EmbeddingsArea','ui/embeddings_area.ui')
     mount(host,'panel_local_models',models.widget);mount(host,'panel_vector_data_host',vectors.widget)
-    host.resize(1000,430)
-    host.findChild(QtWidgets.QSplitter,'splitter_embeddings_main').setSizes([410,590])
+    host.resize(1100,430)
+    host.findChild(QtWidgets.QSplitter,'splitter_embeddings_main').setSizes([346,744])
     host.show();card.toggle.setChecked(True);card.tabs.setCurrentWidget(card.clusters_tab);settle()
     vectors._resize_card(run.id);settle()
     try:
@@ -101,8 +103,8 @@ def embeddings(view, scratch, settle, save):
         save(host,view,['panel_local_models','tabs_run_details','button_add_clustering'],
              ['src/EmbeddingsArea/ui/'+p+'.ui' for p in ('embeddings_area','local_models_panel','model_row','vector_data_panel','embedding_run_row')] +
              ['src/EmbeddingsArea/controllers/'+p+'.py' for p in ('models_panel_controller','model_row_controller','vector_data_panel_controller','vector_data_card_controller')],
-             'Synthetic installed image model, completed 72×64 vector set and three-group clustering result. Real row and card controllers, no model installation or calculation.',
-             {'requested_size':[1000,430],'reason':'Real Embeddings splitter with sufficient width for expanded Vector Data tabs and the clustering action.'})
+             'Illustrative installed-model row, MET Example 5,400×384 vector set and eight-group k-means result. Real row and card controllers, no model installation or calculation.',
+             {'requested_size':[1100,430],'reason':'Real Embeddings splitter with 346/744 panel sizes to keep the MET cluster name and result visible.'})
     finally: vectors.shutdown();models.shutdown();host.close()
 
 
@@ -110,27 +112,30 @@ def metadata(view, scratch, settle, save):
     from PySide6 import QtWidgets
     from MetadataArea.controllers.main_controller import MetadataAreaController
     from MetadataArea.domain import MetadataColumn,MetadataRow,MetadataTable,MetadataGroupSet,MetadataGroupSetMode,MetadataGroup,MetadataGroupSetView
-    data=list(csv.DictReader((ROOT/'assets/examples/linking-metadata.csv').open()))[:4]
-    columns=[MetadataColumn('id','int',display_name='Item ID'),MetadataColumn('catalogue_number',display_name='Catalogue number'),MetadataColumn('title',display_name='Title'),MetadataColumn('year','int',display_name='Year')]
-    rows=[MetadataRow(i,dict(row,id=i)) for i,row in enumerate(data,1)]
-    service=NS(fetch_rows=lambda **_:rows,list_columns=lambda:columns,count_rows=lambda:4)
-    group=MetadataGroupSet('example','Botanical overview',MetadataGroupSetMode.OVERLAPPING)
-    groups=[MetadataGroupSetView(group,(MetadataGroup('leaf','example','Leaf studies',3),MetadataGroup('flower','example','Flower studies',2)),4,False)]
+    with (ROOT/'assets/examples/linking-metadata.csv').open(encoding='utf-8') as stream:
+        data = list(csv.DictReader(stream))
+    with (ROOT/'assets/examples/discovery-example.csv').open() as stream:
+        item_ids = {r['object_id']:int(r['item_id']) for r in csv.DictReader(stream)}
+    columns=[MetadataColumn('id','int',display_name='Item ID'),MetadataColumn('object_id',display_name='object_id'),MetadataColumn('title',display_name='Title'),MetadataColumn('year','int',display_name='Year')]
+    rows=[MetadataRow(item_ids[r['object_id']],dict(r,id=item_ids[r['object_id']])) for r in data]
+    service=NS(fetch_rows=lambda offset,limit,**_:rows[offset:offset+limit],list_columns=lambda:columns,count_rows=lambda:len(rows))
+    group=MetadataGroupSet('example','DINO_ViTS16_IN1k t-SNE',MetadataGroupSetMode.OVERLAPPING)
+    groups=[MetadataGroupSetView(group,(MetadataGroup('shortlist','example','Shortlist',3),MetadataGroup('figure','example','Figure 1',2)),4,False)]
     gs=NS(list_panel_group_sets=lambda _:groups,list_nearest_neighbor_groups=lambda:[],list_groups=lambda:[1])
     owner=MetadataAreaController()
-    project=NS(paths=NS(metadata_database=Path('/example/projects/Botanical_collection/metadata/metadata.db')))
+    project=NS(paths=NS(metadata_database=Path('/example/projects/MET_Example/metadata/metadata.db')))
     owner._project=project
     owner._metadata_service=lambda:service
-    owner._columns=columns;owner._row_count=4
+    owner._columns=columns;owner._row_count=len(rows)
     gp=owner._metadata_groups_panel
     gp._service=lambda:gs
     gp.set_project(project);gp._tabs.setCurrentIndex(1);gp._tree.expandAll()
     store=NS(linked_table_ids=lambda:{'catalogue'})
     relationships=NS(can_link=lambda:True)
-    with patch('MetadataArea.controllers.tables_panel_controller.list_tables',return_value=[MetadataTable('metadata','Items'),MetadataTable('catalogue','Botanical catalogue')]), \
+    with patch('MetadataArea.controllers.tables_panel_controller.list_tables',return_value=[MetadataTable('metadata','Items'),MetadataTable('catalogue','MET_metadata.json')]), \
          patch('MetadataArea.controllers.tables_panel_controller.MetadataTableRepository',return_value=store), \
          patch('MetadataArea.controllers.tables_panel_controller.MetadataRelationshipService',return_value=relationships), \
-         patch('MetadataArea.source_repository.MetadataSourceRepository',return_value=NS(sources=lambda:{'catalogue':('/example/data/catalogue.csv','')})):
+         patch('MetadataArea.source_repository.MetadataSourceRepository',return_value=NS(sources=lambda:{'catalogue':('/example/data/MET_metadata.json','')})):
         owner._tables_panel.refresh()
         owner._render_table()
     host=owner.widget;host.resize(1040,350)
@@ -138,12 +143,12 @@ def metadata(view, scratch, settle, save):
     host.show();settle(lambda:len(owner._table_model._cache)>0)
     owner._table.resizeColumnsToContents();settle()
     try:
-        assert owner._table_model.rowCount()==4 and owner._tables_panel.tabs.count()==2
+        assert owner._table_model.rowCount()==5400 and owner._tables_panel.tabs.count()==2
         save(host,view,['tabs_metadata','table_metadata','tabs_metadata_groups'],
              ['src/MetadataArea/ui/'+p+'.ui' for p in ('metadata_area','metadata_table','metadata_groups_panel')] +
              ['src/MetadataArea/controllers/'+p+'.py' for p in ('main_controller','tables_panel_controller','metadata_groups_panel_controller')] +['src/MetadataArea/table_model.py'],
-             'Four existing example Items and a linked Botanical catalogue source tab; two overlapping Manual groups. Real paged table model and panel binders with in-memory services; no database read or write.',
-             {'requested_size':[1040,350],'reason':'Actual Metadata splitter; source tabs, four Item rows and all three group tabs remain visible.'})
+             '5,400 MET_Example Items with their actual IDs and linked MET_metadata.json tab. Two illustrative Manual groups. Real paged table model and panel binders with in-memory services; no database read or write.',
+             {'requested_size':[1040,350],'reason':'Actual Metadata splitter; source tabs, the first Item rows and all three group tabs remain visible.'})
     finally:owner.shutdown();host.close()
 
 
@@ -153,8 +158,8 @@ def pins(view, scratch, settle, save):
     from DiscoveryArea.controllers.layers_setting_panel_controller import LayersSettingPanelController
     from DiscoveryArea.controllers.canvas_layers_panel_controller import CanvasLayersPanelController
     settings=LayersSettingPanelController();layers=CanvasLayersPanelController()
-    settings._active_thumbnail_variants=[('plates','Plate thumbnails')]
-    settings.set_metadata_fields(['catalogue_number','title','year'],labels={'catalogue_number':'Catalogue number','title':'Title','year':'Year'},pin_checked=['title','year'],tooltip_checked=['title'])
+    settings._active_thumbnail_variants=[('met','MET thumbnails')]
+    settings.set_metadata_fields(['object_id','title','year'],labels={'object_id':'object_id','title':'Title','year':'Year'},pin_checked=['title','year'],tooltip_checked=['title'])
     host=load_ui('DiscoveryArea','ui/discovery_area.ui')
     mount(host,'panel_canvas_layers_host',layers.widget)
     # Use the same settings container as the application's layer popover.
@@ -171,7 +176,7 @@ def pins(view, scratch, settle, save):
     try:
         save(frame,view,['list_pin_selected_metadata_fields','panel_pin_box_controls','panel_pin_connector_controls'],
              ['src/DiscoveryArea/ui/pins_settings.ui','src/DiscoveryArea/ui/canvas_layers.ui','src/DiscoveryArea/controllers/layers_setting_panel_controller.py','src/DiscoveryArea/controllers/canvas_layers_panel_controller.py','src/DiscoveryArea/domain.py'],
-             'Pin settings for synthetic title/year fields and Plate thumbnails. Real layer settings popover; no project or pin saved.',
+             'Pin settings for MET title/year fields and MET thumbnails. Real layer settings popover; no project or pin saved.',
              {'reason':'Capture the actual popover body, excluding transparent shadow margins. The connector-width spin box clips its value at the form width with the shared font; enforce its sizeHint minimum and let the parent layout resolve the popup size. Source defect recorded separately.', 'connector_width_before':original_width, 'connector_width_after':spin.width()})
     finally:settings.shutdown();layers.shutdown();host.close()
 

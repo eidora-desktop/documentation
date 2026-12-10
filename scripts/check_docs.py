@@ -1,5 +1,8 @@
 """Check local guide structure, links, screenshots, provenance, and privacy."""
 from pathlib import Path
+from collections import Counter
+import csv
+import math
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import hashlib
@@ -69,6 +72,35 @@ if re.search(r'/Users/|\\Users\\', json.dumps(manifest)): errors.append('Private
 for relative, expected in manifest['fixture_hashes'].items():
     if hashlib.sha256((ROOT/relative).read_bytes()).hexdigest() != expected:
         errors.append('Stale fixture hash: '+relative)
+
+# Every guide example uses the same MET_Example project.
+met = json.loads((ROOT/'scripts/fixtures/met-example.json').read_text())
+if manifest.get('met_example') != met:
+    errors.append('MET example provenance differs from the capture manifest')
+def example_rows(name):
+    with (ROOT/'assets/examples'/name).open(encoding='utf-8', newline='') as stream:
+        return list(csv.DictReader(stream))
+
+vectors = example_rows('linking-vectors.csv')
+catalogue = example_rows('linking-metadata.csv')
+points = example_rows('discovery-example.csv')
+vector_ids = [r['object_id'] for r in vectors]
+if (vector_ids != met['vector_object_ids'] or len(set(vector_ids)) != 4 or
+        len(catalogue) != met['catalogue_records'] or len(catalogue) != 5400 or
+        [r['object_id'] for r in catalogue] != [r['object_id'] for r in points] or
+        not set(vector_ids).issubset(r['object_id'] for r in catalogue)):
+    errors.append('MET identifiers differ between the vector excerpt, catalogue and prepared map')
+if any(list(row) != ['object_id', *(f'v{i}' for i in range(384))] or
+       not all(math.isfinite(float(row[f'v{i}'])) for i in range(384)) for row in vectors):
+    errors.append('The MET vector preview requires complete 384-dimensional vectors')
+if (sum(r['medium'] == 'Painting' and int(r['year']) >= 1900 for r in catalogue) != 101 or
+        sum(r['medium'] == 'Painting' or int(r['year']) >= 1900 for r in catalogue) != 3986 or
+        sum(1900 <= int(r['year']) <= 1920 for r in catalogue) != 265):
+    errors.append('Unexpected MET filter or Slicer counts')
+if (len({r['item_id'] for r in points}) != 5400 or len({r['object_id'] for r in points}) != 5400
+        or Counter(r['medium'] for r in points) != met['medium_counts']
+        or not all(math.isfinite(float(r[k])) for r in points for k in ('x','y'))):
+    errors.append('Expected the complete MET projection and medium counts')
 for info in manifest['images']:
     data = (ROOT/'assets/images'/info['file']).read_bytes()
     if hashlib.sha256(data).hexdigest() != info['image_sha256']: errors.append('Stale capture hash: '+info['file'])
@@ -76,11 +108,13 @@ for info in manifest['images']:
     if info['pixel_size'] != [2*n for n in info['logical_size']]: errors.append('Not 2x: '+info['file'])
     if info['file'].startswith('discovery-') or info['file'] == 'snapshots-panel.png':
         checks = info['fixture_sizing']
-        expected_points = 5400 if info['file'] == 'discovery-met.png' else 72
+        expected_points = 5400
         if (info.get('capture_platform') in ('offscreen','minimal') or not checks.get('backend','').startswith('qtquick_native_') or checks.get('uploaded_points') != expected_points or checks.get('completed_frames',0) < 2 or checks.get('colored_framebuffer_pixels',0) < 400):
             errors.append('Incomplete native capture checks: '+info['file'])
         if info['file'] == 'discovery-met.png' and (checks.get('archive_sha256') != '0e3501ff63bd37be09c679e403fb9bd488f005e48a4f8860b2f009c340b350b5' or checks.get('expected_items') != expected_points or not checks.get('archive_entry_hashes')):
             errors.append('Incomplete MET archive provenance')
+        if not re.fullmatch('[a-f0-9]{64}', checks.get('native_binary_sha256','')):
+            errors.append('Missing native binary hash: '+info['file'])
         if info['file'] == 'discovery-lasso.png' and not checks.get('lasso_frame_changed'):
             errors.append('Unchanged lasso framebuffer')
     w,h = info['logical_size']

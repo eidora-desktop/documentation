@@ -11,13 +11,13 @@ def capture_projection(settle, save, theme):
 
     # Plain selection metadata replaces database/vector access. The assessment
     # itself is real; fix available memory without inspecting the user's machine.
-    count, dimensions = 2400, 768
+    count, dimensions = 5400, 384
     vector_bytes = count * dimensions * 4
     inputs = ProjectionInputInfo(count, count, dimensions, vector_bytes, vector_bytes * 2)
-    project = SimpleNamespace(name='Botanical collection')
+    project = SimpleNamespace(name='MET_Example')
 
     def inspect_selection(selected_project, source, filter_key):
-        if selected_project is not project or source != 'run:example-botanical' or filter_key:
+        if selected_project is not project or source != 'run:example-met' or filter_key:
             raise RuntimeError('Unexpected projection fixture selection')
         return inputs
 
@@ -33,7 +33,7 @@ def capture_projection(settle, save, theme):
         controller = DiscoveryPanelController()
         controller.set_project(project)
         controller.set_discovery_methods(methods)
-        controller.set_discovery_sources_provider(lambda: [('Botanical vectors', 'run:example-botanical')])
+        controller.set_discovery_sources_provider(lambda: [('DINO_ViTS16_IN1k Embeddings', 'run:example-met')])
         controller.set_filter_presets_provider(lambda: [])
         controller.set_create_discovery_callback(deny_submit)
         try:
@@ -42,7 +42,7 @@ def capture_projection(settle, save, theme):
             method = dialog.findChild(QtWidgets.QComboBox, 'combo_discovery_method')
             method.setCurrentIndex(method.findData('umap'))
             name = dialog.findChild(QtWidgets.QLineEdit, 'edit_run_name')
-            name.setText('Botanical map')
+            name.setText('MET UMAP')
             tree = dialog.findChild(QtWidgets.QTreeWidget, 'tree_parameters')
             for i in range(tree.topLevelItemCount()):
                 group = tree.topLevelItem(i)
@@ -63,7 +63,7 @@ def capture_projection(settle, save, theme):
             selection = dialog.findChild(QtWidgets.QComboBox, 'combo_filter_preset')
             if selection.currentData() or selection.currentText() != 'None':
                 raise RuntimeError('Expected no input filter')
-            if dialog.findChild(QtWidgets.QLabel, 'label_assessment_memory').text() != '~31 MB':
+            if dialog.findChild(QtWidgets.QLabel, 'label_assessment_memory').text() != '~37 MB':
                 raise RuntimeError('Unexpected deterministic memory estimate')
             if dialog.findChild(QtWidgets.QLabel, 'label_assessment_budget').text() != '6.4 GB':
                 raise RuntimeError('Unexpected deterministic memory budget')
@@ -105,9 +105,9 @@ def capture_projection(settle, save, theme):
                   'src/shared/qt/parameter_layout.py', 'src/shared/qt/widgets.py',
                   'src/shared/icons/material/refresh.svg'] +
                  [f'src/DiscoveryArea/discovery_methods/methods/{m.method_id}/config.yaml' for m in methods],
-                 'Example selection metadata for 2,400 Items with 768-dimensional float32 vectors; '
-                 'UMAP 0.6 defaults, Filter None, Botanical map. Real assessment reports Ready, '
-                 '~31 MB estimated memory and a 6.4 GB budget from fixed 8 GB available memory. '
+                 'Example selection metadata for 5,400 MET Items with 384-dimensional float32 vectors; '
+                 'UMAP 0.6 defaults, Filter None, MET UMAP. Real assessment reports Ready, '
+                 '~37 MB estimated memory and a 6.4 GB budget from fixed 8 GB available memory. '
                  'No vectors loaded, project read or calculation submitted.',
                  {'requested_dialog': [640, 560], 'advanced_expanded': False,
                   'source_count': count, 'selected_count': count, 'dimensions': dimensions,

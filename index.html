@@ -44,7 +44,7 @@
 <p class="breadcrumb" data-pagefind-ignore>Getting started</p>
 <h1>Introduction</h1>
 <p class="lead">Explore multimodal collections in Discovery's interactive map, connect embeddings with metadata, and turn findings into figures.</p>
-<p class="page-meta" data-pagefind-ignore>EIDORA 0.3</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
 <details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections"><a href="#start">Start with an example</a>
 <a href="#items">When does something become an Item?</a>
 <a href="#your-data">Bring your own collection</a>
@@ -62,9 +62,10 @@
 </section>
 <section id="your-data" data-pagefind-title="Bring your own collection">
 <h2>Bring your own collection</h2>
-<p>A <strong>project</strong>&nbsp;brings together collection data, analytical results, and saved work. An <b>Item</b> is the fundamental unit of analysis in EIDORA. It can represent an individual media file, a part of it (such as a detected face in a photograph or a segment of a video), or a combination of multiple media files (such as an image and its accompanying text). Items can also represent abstract entities described solely by metadata or vector representations, without any associated media files.</p><p>Before importing data, decide what each Item should represent and at what level of granularity you want to analyze your collection. Use consistent identifiers across media, metadata, and vector data to ensure that they can be linked to the corresponding Items.</p>
+<p>Decide what one <strong>Item</strong> represents in your project. It might be a photograph, a face within it, or an image paired with a description. An Item can also have an imported vector without any media file.</p>
+<p>Use the same identifier for each work across your files, metadata and vectors. In <strong>MET_Example</strong>, <code>object_id</code> identifies the artwork and <code>image_filename</code> connects its catalogue entry to the image.</p>
 <ol><li><a href="projects.html#create">Create a project</a>.</li><li><a href="assets.html#add">Add media</a>, then <a href="embeddings.html#run">run a compatible model</a>. If you already have embeddings, <a href="embeddings.html#import">import those vectors</a> instead. These workflows create or match the Items used by the rest of the app.</li><li><a href="metadata.html#import">Import metadata</a> and link it to Items using a shared identifier. Link additional media sources when needed.</li><li><a href="discovery.html#projections">Create a projection</a>, explore it, and save useful views as snapshots.</li><li><a href="figures.html#create">Arrange snapshots into figures</a> or animations and export them.</li></ol>
-<p>You can import media and metadata in either order. Adding media files or importing a metadata table alone does not populate Items; create or import embeddings before linking those sources to Items.</p>
+<p>You can add media and metadata in either order. Imported records are available in their source tabs immediately. Only importing vectors or successfully calculating embeddings creates Items.</p>
 </section>
 <section id="workspaces" data-pagefind-title="Find your way around">
 <h2>Find your way around</h2>
@@ -72,8 +73,8 @@
 </section>
 <section id="about-guide" data-pagefind-title="About this guide">
 <h2>About this guide</h2>
-<p>This guide covers EIDORA 0.3. Some illustrations were captured with earlier versions, so individual controls may differ. Mac, Windows, and Linux share the same workspace instructions; installation and any platform-specific choices are explained where they differ.</p>
-<p>The illustrated examples use demonstration collections and example paths. Your available fields, previews, and saved results depend on the data in your project.</p>
+<p>This guide covers EIDORA 0.3.2. The workspace instructions apply to Mac, Windows and Linux. Installation steps and system dialogs can differ.</p>
+<p>The examples use one project, <a href="quick-start.html#example">MET_Example</a>. Its 5,400 artworks already have images, catalogue records, vectors and maps. You can follow the examples without importing anything.</p>
 </section>
 
 <nav class="related" aria-label="Guide navigation" data-pagefind-ignore>

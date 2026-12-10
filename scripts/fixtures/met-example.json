@@ -1,0 +1,35 @@
+{
+  "collection": "MET_Example",
+  "archive": "MET_Example-stable-v1.zip",
+  "url": "https://github.com/eidora-desktop/EIDORA/releases/download/starter-met-stable-v1/MET_Example-stable-v1.zip",
+  "archive_sha256": "0e3501ff63bd37be09c679e403fb9bd488f005e48a4f8860b2f009c340b350b5",
+  "archive_entry_hashes": {
+    "metadata/metadata.db": "a40a44e642226356754611faa0076ffa3711ab2577c1d5d5124b008d17bf8fc9",
+    "media/media_index.db": "27c31ee65c76a013e5ac89e403f7048d746b47186827884a84eff6eceb482fad",
+    "embeddings/embeddings.db": "568d6e26fce3e80a41aba99ddafd7fe81a2b6726fe1beb131d316e7794c6f976",
+    "embeddings/run_aa0c755e0d6142a481c93b573849b0ea.npz": "0d716fb1065ec7f39a4ba67f39c32482a11483f8a0c5a5e0e65e2cf4903c4053",
+    "presets/snapshots/overview.json": "2384d1efbeef8a50420051fbe2d9a63794a2ab0c9f4d4d5f06bf1325d731c95a",
+    "presets/discovery/dino_vits16_in1k_t_sne_5474362f4c244049ae936cf589e39010.json": "2401fca954255e5cc5d51b88ef24d8655fa4a4f88473dfac6eda1e32af2e76d0",
+    "discovery/dino_vits16_in1k_t_sne_5474362f4c244049ae936cf589e39010.sqlite": "dff51209df6cfaf310b346c4240a545c4f985cb8f7c5543df2e4252d15608930",
+    "media/media_sources/met_images/10465.webp": "eb8e9eef1a489131c2c4701e860d80f7051475833066990f846be92f98077dc0"
+  },
+  "model": "DINO_ViTS16_IN1k",
+  "vector_object_ids": [
+    "10465",
+    "55642",
+    "485551",
+    "11470"
+  ],
+  "catalogue_records": 5400,
+  "projection": "tsne",
+  "medium_counts": {
+    "Painting": 3780,
+    "Drawing / watercolor": 540,
+    "Color print": 1080
+  },
+  "item_detail": {
+    "object_id": "10465",
+    "item_id": 80,
+    "credit": "https://www.metmuseum.org/art/collection/search/10465"
+  }
+}

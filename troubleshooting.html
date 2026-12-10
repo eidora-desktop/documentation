@@ -44,7 +44,7 @@
 <p class="breadcrumb" data-pagefind-ignore>Help</p>
 <h1>Troubleshooting</h1>
 <p class="lead">Start with the symptom you see, then check the relevant data or setting.</p>
-<p class="page-meta" data-pagefind-ignore>EIDORA 0.3</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
 <details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections"><a href="#installation">EIDORA will not install or open</a>
 <a href="#project">A project is missing or will not open</a>
 <a href="#example">The MET example does not finish downloading</a>
@@ -93,7 +93,10 @@
 <section id="canvas" data-pagefind-title="The map is blank or looks unexpected">
 <h2>The map is blank or looks unexpected</h2>
 <p>Select the intended projection and use <strong>Fit canvas to items</strong>. Check the Filters count, excluded-item opacity, active Slicer range, and layer visibility. An enabled filter or narrow slice can leave no included items.</p>
-<p>If an edited Advanced query seems to do nothing, choose <strong>apply query</strong> and inspect its validation tooltip. An invalid edit leaves the previous query active. If the Slicer appears to pause but resumes when touched, that is expected: its controls reactivate the slice. See <a href="discovery.html#slicer">Slicer controls</a> for range and stepping behavior.</p>
+<h3>My edited query has no effect</h3>
+<p>When the button shows <strong>pause</strong>, the last applied query is still active. Click <strong>pause</strong> to keep your draft and stop the filter. If <strong>apply</strong> is disabled, hover over the editor to find the error. Correct the <a href="discovery.html#advanced-query">Advanced query</a>, click <strong>apply</strong> and check the matching count.</p>
+<h3>Check the Slicer, projection and previews</h3>
+<p>Touching a paused Slicer control reactivates the slice. See <a href="discovery.html#slicer">Slicer controls</a> for range and stepping behavior.</p>
 <p>If positions look unrelated, confirm that you are not viewing <strong>Random</strong>. If distances or arrangement changed, check Transform and return to the original view. Restoring a snapshot also restores its saved filters and display settings, including disabled components.</p>
 <p>If images or other previews are missing, confirm the source is linked, preview generation completed, and the appropriate set is selected in Tooltip, Pins, or Previews settings. The Previews layer accepts images; tooltips and pins can also use clips and text.</p>
 <p>If a field is unavailable for categorical coloring, check its number of distinct values. Ordinary categorical metadata is limited to 60; unique IDs are usually unsuitable color categories.</p>
@@ -105,7 +108,9 @@
 <p>Save a snapshot in Discovery to enable Figures. A projection alone is not a figure source. Drag a saved snapshot into a plot cell to populate it.</p>
 <p>If the figure shows an earlier state, remember that it uses a captured view. Save the desired Discovery state and drop the appropriate snapshot into the plot again. Apply pending figure settings before export.</p>
 <p>For clipped captions or legends, check the preview’s page-edge warning and adjust dimensions, margins, or placement. The whole composition must fit inside the page. Check output dimensions and text sizes in the exported file, not just a scaled preview.</p>
-<p>A still export uses static poster frames for clips. An animated GIF is produced from an animation figure; its preview may use reduced quality while export prepares full-quality frames.</p>
+<h3 id="gif-playback">My GIF does not move</h3>
+<p>Open the GIF in a browser. A file from <strong>Quick canvas export</strong> has one frame. For motion, put at least two different views on a Figures timeline, preview the sequence and <a href="figures.html#animation">save it with <strong>Export GIF</strong></a>. If playback stops after one pass, check whether you selected <strong>play once</strong>.</p>
+<p>In a still figure, video clips appear as static poster frames.</p>
 </section>
 <section id="report" data-pagefind-title="Collect a useful problem report">
 <h2>Collect a useful problem report</h2>
