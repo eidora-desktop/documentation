@@ -4,7 +4,7 @@
   "release_build_revision": "1b7049869d73e9291177d9efa382f016cfddd5a6",
   "review_date": "2026-12-10",
   "release_source": "https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.2",
-  "content_stage": "EIDORA 0.3.2 | Approved for publication including the Discovery thumbnail walkthrough",
+  "content_stage": "EIDORA 0.3.2 | Approved for publication including the Discovery Layers illustration",
   "evidence": [
     "EIDORA v0.3.2 release information and assets checked against the public release. Guide pages retain the release version after removal of the review notice.",
     "Changed instructions checked against tagged forms, controllers and services. Earlier audit entries describe earlier passes. Unchanged tasks did not all receive a new workflow test.",
@@ -361,7 +361,7 @@
         },
         {
           "anchor": "layers",
-          "title": "Choose layers and frame a view"
+          "title": "Find the Layers bar and frame a view"
         },
         {
           "anchor": "tooltip-settings",
@@ -701,7 +701,8 @@
       "Source UI observations | The preview filter clipped its dynamic total at 152 px. The fixture allows 184 px. The vector excerpt automatically took 861 px and hid the Item column. Its resizable column is set to 346 px. The export fixture reserves room for Internal metadata ID. The earlier Pins adjustment is retained. Application source is unchanged.",
       "Storage | Which cleanup action removes projects? The three markers point to the actual actions on the Storage tab. Isolated example paths and the pinned collection size are shown. No cleanup or move ran.",
       "Export Embeddings | Where do I keep filenames and check the file count? The real NPZ preview is scrolled to the source identifiers. Its illustrative coefficients are explained in the caption. The saved vectors were verified in a separate service check.",
-      "Discovery | Which slider changes size, which controls density and how do I restore automatic adjustment? The real Previews popover shows the MET image set and chain button."
+      "Discovery | Which slider changes size, which controls density and how do I restore automatic adjustment? The real Previews popover shows the MET image set and chain button.",
+      "Where are the Layers controls? Reuse the native MET screenshot with a focused view above the map. The two markers distinguish the Previews checkbox from its settings arrow. The enlargement shows the uncropped screenshot."
     ],
     "policy": "Capture method and reviewed guide approved for publication on 2026-12-10.",
     "native_validation": {
@@ -832,13 +833,13 @@
     }
   },
   "validation": {
-    "local_links_and_anchors": "Passed | 11 guides | 84 sections | 33 enlargement pages | 746 local references",
+    "local_links_and_anchors": "Passed | 11 guides | 84 sections | 34 enlargement pages | 754 local references",
     "page_structure": "Passed | one current link and h1 per guide, unique anchors and matching contents links",
     "public_html_and_manifest_privacy": "Passed | no personal paths or unfinished placeholders",
     "desktop_mobile_keyboard": "12 Chrome browser checks passed for search, keyboard and focus, current navigation, subpaths, no JavaScript and responsive layouts at 1440, 768, 390 and 320 CSS px.",
     "images": "30 application captures at 2x | 403 source hashes matched v0.3.2.",
-    "visual_review": "Inspected the annotated Rendering panel at desktop and phone widths. Verified all eight comparison images and review decisions in Chrome.",
-    "annotated_enlargement": "33 enlargement pages retain separate overlays and original image links.",
+    "visual_review": "Layers bar and thumbnail cross-link inspected at desktop and phone widths. All eight comparison images and three review actions checked in temporary Chrome.",
+    "annotated_enlargement": "34 enlargement pages retain separate overlays and original image links.",
     "maintenance": "Pagefind indexed 11 guides. The existing preview-layer anchor and both contents lists are preserved."
   },
   "remaining_validation": [
@@ -2490,5 +2491,9 @@
       "tests/unit/test_discovery_layers_pins.py"
     ],
     "limits": "Development tests inspected for context. No application suite or packaged GPU canvas workflow run. The panel is a settings capture, not a canvas rendering."
+  },
+  "discovery_layers_2026_12_10": {
+    "status": "Approved for commit, push and publication on 2026-12-10",
+    "verification": "Rendered the v0.3.2 MET fixture again with five additional widget bounds. The PNG matched the published hash. The native renderer uploaded 5,400 points and completed two frames. The overlay uses the captured control geometry. No live project or packaged workflow was exercised."
   }
 }

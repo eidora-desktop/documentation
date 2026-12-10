@@ -134,6 +134,13 @@ figcaption { margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--
 .slicer-image { max-width: 796px; }
 .slicer-image .image-link { padding-top: 3.517588%; }
 .overview-image { max-width: 880px; }
+/* Keep the MET image and its markers together when focusing on the top of the map. */
+.layers-detail { aspect-ratio: 1040 / 172; }
+.layers-detail > span { display: block; position: relative; }
+@media (max-width: 640px) {
+  .layers-detail { aspect-ratio: 340 / 141; }
+  .layers-detail > span { width: calc(100% * 1040 / 340); left: calc(-100% * 288 / 340); }
+}
 .pins-image { max-width: 361px; }
 .snapshots-image { max-width: 306px; }
 .timeline-image { max-width: 787px; }

@@ -190,6 +190,9 @@ def capture_met_discovery(archive_path, source, scratch, app, settle, save):
             dependencies += ['src/DiscoveryArea/ui/' + n + '.ui' for n in ('discovery_area', 'canvas_tools', 'canvas_layers', 'projections_panel', 'transform_panel', 'transform_grid_element', 'transform_overlap_element', 'filters_panel', 'canvas_tooltip')]
             dependencies += ['src/DiscoveryArea/controllers/' + n + '.py' for n in ('canvas_tools_panel_controller', 'canvas_layers_panel_controller', 'discovery_panel_controller', 'transform_panel_controller', 'transform_element_controllers', 'filters_panel_controller')]
             save(host, 'discovery-met', {'list_projections': None, 'button_pan_tool': None, 'button_selection_tool': None,
+                                        'panel_canvas_layers_host': None, 'checkbox_show_tooltips': None,
+                                        'checkbox_show_pins': None, 'checkbox_show_thumbnails': None,
+                                        'button_previews_settings': None,
                                         'documentation_native_canvas': None, 'documentation_met_tooltip': local_popup}, dependencies,
                  'All 5,400 Items from the verified public MET bundle in its prepared DINO_ViTS16_IN1k t-SNE projection, colored by its eight k-means groups. Item selection active; MET artwork 39799 selected with its real thumbnail and linked metadata in the hover popup. No calculation, project registration, or persistence.',
                  sizing, popups=(popup,))

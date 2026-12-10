@@ -8,6 +8,9 @@ OUT = ROOT / 'assets/images'
 manifest = json.loads((OUT / 'capture-manifest.json').read_text())
 images = {i['file'].removesuffix('.png'): i for i in manifest['images']}
 SPECS = {
+    'discovery-layers': ('discovery-met', 'Find the Layers bar above the Discovery canvas', 'discovery.html#layers', [
+        ('checkbox_show_thumbnails', 'Check Previews to show thumbnails on the map.'),
+        ('button_previews_settings', 'Use the arrow beside Previews to choose an image set, size and density.')]),
     'canvas-previews': ('canvas-previews', 'Choose thumbnails for the Discovery canvas', 'discovery.html#preview-layer', [
         ('combo_render_options', 'Select an image set under Preview Assets.'),
         ('slider_preview_thumbnail_size', 'Use the upper slider to change thumbnail size.'),
@@ -57,13 +60,19 @@ for name, (base, title, back, targets) in SPECS.items():
     for number, (target, label) in enumerate(targets, 1):
         x,y,rw,rh = info['targets'][target]
         y += top_pad
-        if not name.endswith('-overview') and name not in {'discovery-colors', 'group-export', 'item-details', 'pins-settings', 'animation-timeline', 'model-zoo', 'new-projection', 'storage-settings', 'vector-export', 'canvas-previews'} and target not in {'label_reduction_storage', 'list_projections','label_match_coverage'}:
+        if not name.endswith('-overview') and name not in {'discovery-colors', 'group-export', 'item-details', 'pins-settings', 'animation-timeline', 'model-zoo', 'new-projection', 'storage-settings', 'vector-export', 'canvas-previews', 'discovery-layers'} and target not in {'label_reduction_storage', 'list_projections','label_match_coverage'}:
             svg.append(f'<rect x="{x+1}" y="{y+1}" width="{rw-2}" height="{rh-2}" rx="3" fill="none" stroke="#28605a" stroke-width="2"/>')
         if toolbar:
             cx,cy,r,num = w+14,y+rh/2,10,label
             svg.append(f'<path d="M {x+rw} {cy} H {cx-10}" stroke="#28605a" stroke-width="2"/>')
         else:
             cx,cy,r,num = max(11,x-3),max(11,y-6),11,str(number)
+            if name == 'discovery-layers':
+                # Point to the square indicator at the start of the checkbox or the adjacent arrow.
+                cx = x + (rh if target == 'checkbox_show_thumbnails' else rw) / 2
+                bar = info['targets']['panel_canvas_layers_host']
+                cy = bar[1] + bar[3] + 16
+                svg.append(f'<path d="M {cx} {y+rh+1} V {cy-10}" stroke="#28605a" stroke-width="2"/>')
             if name == 'canvas-previews':
                 cx, cy, r = 11, y + rh / 2, 9
                 if target == 'button_auto_density':
