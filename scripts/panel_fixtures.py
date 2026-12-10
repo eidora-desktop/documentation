@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def capture_panel(view, scratch, settle, save):
     handlers = {'media-overview': media, 'embeddings-overview': embeddings,
-                'metadata-overview': metadata, 'pins-settings': pins,
+                'metadata-overview': metadata, 'pins-settings': pins, 'canvas-previews': canvas_previews,
                 'figures-overview': figures, 'animation-timeline': figures}
     handlers[view](view, scratch, settle, save)
 
@@ -184,3 +184,48 @@ def pins(view, scratch, settle, save):
 def figures(view, scratch, settle, save):
     from figure_panel_fixtures import capture_figures
     capture_figures(view,scratch,settle,save)
+
+def canvas_previews(view, scratch, settle, save):
+    from PySide6 import QtWidgets
+    from shared.qt.ui_loader import load_ui
+    from DiscoveryArea.controllers.layers_setting_panel_controller import LayersSettingPanelController
+    from DiscoveryArea.controllers.canvas_layers_panel_controller import CanvasLayersPanelController
+    from DiscoveryArea.thumbnail_config import automatic_thumbnail_limit_for_size
+    from DiscoveryArea.thumbnails.repository import ThumbnailVariant
+
+    settings = LayersSettingPanelController()
+    layers = CanvasLayersPanelController()
+    host = load_ui('DiscoveryArea', 'ui/discovery_area.ui')
+    try:
+        mount(host, 'panel_canvas_layers_host', layers.widget)
+        layers.set_layer_settings_view_provider(settings.layer_settings_view)
+        toggle = layers.widget.findChild(QtWidgets.QCheckBox, 'checkbox_show_thumbnails')
+        toggle.toggled.connect(settings.set_previews_enabled)
+        # Values from the pinned MET_Example thumbnail index, with an isolated source path.
+        variant = ThumbnailVariant('met', 'MET_artworks (thumbs)', '/example/projects/MET_Example/media/media_sources/met_images',
+                                   'metadata_row_id', (32, 64, 128, 256), '2026-12-03T10:10:43', generated_files=5400)
+        settings.set_render_options([variant])
+        settings.set_thumbnail_size_px(64)
+        settings.set_thumbnail_limit(automatic_thumbnail_limit_for_size(64), automatic=True)
+        host.resize(1000, 740)
+        host.show()
+        settle()
+        toggle.click()
+        layers._open_layer_settings('previews')
+        settle()
+        assert toggle.isChecked() and settings._render_combo.currentText() == variant.label
+        assert settings._button_auto_density.isChecked()
+        frame = settings.layer_settings_view('previews').findChild(QtWidgets.QFrame, 'frame_layer_settings')
+        save(frame, view, ['combo_render_options', 'slider_preview_thumbnail_size',
+                           'slider_preview_thumbnail_density', 'button_auto_density'],
+             ['src/DiscoveryArea/ui/' + f for f in ('discovery_area.ui', 'canvas_layers.ui', 'previews_settings.ui')]
+             + ['src/DiscoveryArea/controllers/' + f for f in ('layers_setting_panel_controller.py',
+                'canvas_layers_panel_controller.py', 'main_controller.py')]
+             + ['src/DiscoveryArea/thumbnail_config.py', 'src/DiscoveryArea/thumbnails/repository.py',
+                'src/project/resources/starter-collection.json'],
+             'Previews checked with MET_artworks (thumbs), 64 px and automatic density. Settings only. No canvas captured.',
+             {'reason': 'Actual layer popup in the Discovery parent layout, excluding the shadow.', 'parent': [1000, 740]})
+    finally:
+        settings.shutdown()
+        layers.shutdown()
+        host.close()

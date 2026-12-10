@@ -4,7 +4,7 @@
   "release_build_revision": "1b7049869d73e9291177d9efa382f016cfddd5a6",
   "review_date": "2026-12-10",
   "release_source": "https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.2",
-  "content_stage": "EIDORA 0.3.2 | Approved for publication | Batch 1 and selected Batch 2 changes",
+  "content_stage": "EIDORA 0.3.2 | Approved for publication including the Discovery thumbnail walkthrough",
   "evidence": [
     "EIDORA v0.3.2 release information and assets checked against the public release. Guide pages retain the release version after removal of the review notice.",
     "Changed instructions checked against tagged forms, controllers and services. Earlier audit entries describe earlier passes. Unchanged tasks did not all receive a new workflow test.",
@@ -373,7 +373,7 @@
         },
         {
           "anchor": "preview-layer",
-          "title": "Control images on the canvas"
+          "title": "Show thumbnails instead of points"
         },
         {
           "anchor": "filters",
@@ -445,7 +445,17 @@
         "src/DiscoveryArea/transform_service.py",
         "src/DiscoveryArea/ui/canvas_tools.ui",
         "src/DiscoveryArea/canvas/widget.py",
-        "src/DiscoveryArea/canvas/export.py"
+        "src/DiscoveryArea/canvas/export.py",
+        "src/DiscoveryArea/thumbnail_config.py",
+        "src/DiscoveryArea/thumbnails/repository.py",
+        "src/DiscoveryArea/ui/canvas_layers.ui",
+        "src/DiscoveryArea/ui/discovery_area.ui",
+        "src/project/resources/starter-collection.json",
+        "src/shared/qt/icons.py",
+        "src/shared/qt/panel_controller.py",
+        "src/shared/qt/theme.py",
+        "src/shared/qt/ui_loader.py",
+        "src/DiscoveryArea/ui/appearance_panel.ui"
       ],
       "workflow_execution": "Exported the full untransformed t-SNE CSV through the release service. Applied arrangements and the canvas capture path reviewed in source only. See batch_2_2026_12_10 for scope and limits. Earlier isolated checks are in batch_1_2026_12_10.",
       "expanded_topics": [
@@ -642,7 +652,8 @@
       "metadata-overview",
       "group-export",
       "storage-settings",
-      "vector-export"
+      "vector-export",
+      "canvas-previews"
     ],
     "rendered": [
       "assets/images/canvas-tools.png",
@@ -673,7 +684,8 @@
       "assets/images/metadata-overview.png",
       "assets/images/group-export.png",
       "assets/images/storage-settings.png",
-      "assets/images/vector-export.png"
+      "assets/images/vector-export.png",
+      "assets/images/canvas-previews.png"
     ],
     "remaining_descriptions": [],
     "manifest": "assets/images/capture-manifest.json",
@@ -688,7 +700,8 @@
       "Show panel locations with small badges, retain focused labels on detailed controls and use a separate annotation gutter for Slicer and timeline controls. Keep the two-view comparison instructions in text.",
       "Source UI observations | The preview filter clipped its dynamic total at 152 px. The fixture allows 184 px. The vector excerpt automatically took 861 px and hid the Item column. Its resizable column is set to 346 px. The export fixture reserves room for Internal metadata ID. The earlier Pins adjustment is retained. Application source is unchanged.",
       "Storage | Which cleanup action removes projects? The three markers point to the actual actions on the Storage tab. Isolated example paths and the pinned collection size are shown. No cleanup or move ran.",
-      "Export Embeddings | Where do I keep filenames and check the file count? The real NPZ preview is scrolled to the source identifiers. Its illustrative coefficients are explained in the caption. The saved vectors were verified in a separate service check."
+      "Export Embeddings | Where do I keep filenames and check the file count? The real NPZ preview is scrolled to the source identifiers. Its illustrative coefficients are explained in the caption. The saved vectors were verified in a separate service check.",
+      "Discovery | Which slider changes size, which controls density and how do I restore automatic adjustment? The real Previews popover shows the MET image set and chain button."
     ],
     "policy": "Capture method and reviewed guide approved for publication on 2026-12-10.",
     "native_validation": {
@@ -819,14 +832,14 @@
     }
   },
   "validation": {
-    "local_links_and_anchors": "Passed | 11 guides | 84 sections | 32 enlargement pages | 735 local references",
+    "local_links_and_anchors": "Passed | 11 guides | 84 sections | 33 enlargement pages | 746 local references",
     "page_structure": "Passed | one current link and h1 per guide, unique anchors and matching contents links",
     "public_html_and_manifest_privacy": "Passed | no personal paths or unfinished placeholders",
     "desktop_mobile_keyboard": "12 Chrome browser checks passed for search, keyboard and focus, current navigation, subpaths, no JavaScript and responsive layouts at 1440, 768, 390 and 320 CSS px.",
-    "images": "29 application captures at 2x | 390 source hash entries matched the tagged source. Five native views from batch 1 retain their frame, color, lasso, binary and 5,400 Item checks. Storage and vector export use isolated Qt widgets.",
-    "visual_review": "Batch 2 decisions applied | 05, 06, 09 and 14 retained. The other ten changes were rejected. Refreshed the accepted comparisons at desktop and phone widths. All 84 previews in the local review loaded. Confirmed the submitted decisions and checked edits, notes, reload and copying to a test clipboard.",
-    "annotated_enlargement": "32 enlargement pages retain separate overlays and original image links.",
-    "maintenance": "Pagefind indexed all 11 guides after review. Restored section lists match Batch 1. Navigation regeneration, privacy checks and git diff --check passed."
+    "images": "30 application captures at 2x | 403 source hashes matched v0.3.2.",
+    "visual_review": "Inspected the annotated Rendering panel at desktop and phone widths. Verified all eight comparison images and review decisions in Chrome.",
+    "annotated_enlargement": "33 enlargement pages retain separate overlays and original image links.",
+    "maintenance": "Pagefind indexed 11 guides. The existing preview-layer anchor and both contents lists are preserved."
   },
   "remaining_validation": [
     "Install, launch and update packaged builds on supported operating systems.",
@@ -2468,5 +2481,14 @@
   "publication_2026_12_10": {
     "scope": "All 24 Batch 1 changes and Batch 2 changes 05, 06, 09 and 14. Removed the review notice on all 11 guides.",
     "authorization": "Commit, push and GitHub Pages publication requested after review. Earlier holds are superseded."
+  },
+  "discovery_thumbnails_2026_12_10": {
+    "status": "Approved for commit, push and publication on 2026-12-10",
+    "evidence": "Matched the starter archive hash to the tagged release. Its MET_artworks (thumbs) set covers 5,400 distinct Items at each of 32, 64, 128 and 256 px. Rendered the settings popover through the real layer controllers in isolation. With filters and Slicer inactive, the release style builder returned 5,400 preview-eligible Items at point opacity 0 and 1 with zero border width.",
+    "test_context": [
+      "tests/unit/test_discovery_canvas_widget.py",
+      "tests/unit/test_discovery_layers_pins.py"
+    ],
+    "limits": "Development tests inspected for context. No application suite or packaged GPU canvas workflow run. The panel is a settings capture, not a canvas rendering."
   }
 }

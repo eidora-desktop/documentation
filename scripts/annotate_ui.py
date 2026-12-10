@@ -8,6 +8,11 @@ OUT = ROOT / 'assets/images'
 manifest = json.loads((OUT / 'capture-manifest.json').read_text())
 images = {i['file'].removesuffix('.png'): i for i in manifest['images']}
 SPECS = {
+    'canvas-previews': ('canvas-previews', 'Choose thumbnails for the Discovery canvas', 'discovery.html#preview-layer', [
+        ('combo_render_options', 'Select an image set under Preview Assets.'),
+        ('slider_preview_thumbnail_size', 'Use the upper slider to change thumbnail size.'),
+        ('slider_preview_thumbnail_density', 'Use the lower slider to set the maximum number of visible images.'),
+        ('button_auto_density', 'Use the chain button to let image size control density automatically.')]),
     'storage-settings': ('storage-settings', 'Check what each storage action removes', 'projects.html#free-space', [('button_remove_projects', 'Delete all projects… applies to the projects in the displayed folder'), ('button_remove_models', 'Remove downloads… keeps manually installed models and projects'), ('button_clear_cache', 'Clear cache removes rebuildable files')]),
     'vector-export': ('vector-export', 'Export vectors with their identifiers', 'embeddings.html#export-vectors', [('combo_export_format', 'NumPy archive stores the matrix and identifiers together'), ('combo_metadata', 'Source identifier uses the image filenames in MET_Example'), ('spin_export_shard_size', 'Single file keeps the vector set together'), ('label_export_output_plan', 'Check the number of files and raw data size before exporting')]),
     'filter-simple': ('filter-simple', 'Build Simple filters', 'discovery.html#filters', [('button_add_filter_rule', 'Use add filter to choose a rule type, then set its field and condition'), ('rule_apply_button', 'Click a rule’s play button to enable it; pause suspends that rule without deleting it'), ('combo_matching', 'Choose match all for every active condition, or match any for at least one')]),
@@ -52,13 +57,17 @@ for name, (base, title, back, targets) in SPECS.items():
     for number, (target, label) in enumerate(targets, 1):
         x,y,rw,rh = info['targets'][target]
         y += top_pad
-        if not name.endswith('-overview') and name not in {'discovery-colors', 'group-export', 'item-details', 'pins-settings', 'animation-timeline', 'model-zoo', 'new-projection', 'storage-settings', 'vector-export'} and target not in {'label_reduction_storage', 'list_projections','label_match_coverage'}:
+        if not name.endswith('-overview') and name not in {'discovery-colors', 'group-export', 'item-details', 'pins-settings', 'animation-timeline', 'model-zoo', 'new-projection', 'storage-settings', 'vector-export', 'canvas-previews'} and target not in {'label_reduction_storage', 'list_projections','label_match_coverage'}:
             svg.append(f'<rect x="{x+1}" y="{y+1}" width="{rw-2}" height="{rh-2}" rx="3" fill="none" stroke="#28605a" stroke-width="2"/>')
         if toolbar:
             cx,cy,r,num = w+14,y+rh/2,10,label
             svg.append(f'<path d="M {x+rw} {cy} H {cx-10}" stroke="#28605a" stroke-width="2"/>')
         else:
             cx,cy,r,num = max(11,x-3),max(11,y-6),11,str(number)
+            if name == 'canvas-previews':
+                cx, cy, r = 11, y + rh / 2, 9
+                if target == 'button_auto_density':
+                    cx, cy = x + rw / 2, y + rh + 14
             if name == 'storage-settings':
                 cx,cy = x-18,y+rh/2
             if name == 'vector-export':

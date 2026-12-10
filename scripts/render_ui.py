@@ -25,7 +25,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 MET_VIEW = 'discovery-met'
 VIEWS = ('project-chooser', 'project-chooser-empty', 'metadata-link', 'canvas-tools', 'preview-settings', 'figure-settings', 'discovery-colors', 'discovery-lasso', 'vector-reduction', 'group-export', 'filter-query', 'slicer-controls', 'item-details', 'vector-import')
-VIEWS += ('media-overview', 'embeddings-overview', 'metadata-overview', 'discovery-overview', 'pins-settings', 'figures-overview', 'animation-timeline', 'snapshots-panel')
+VIEWS += ('media-overview', 'embeddings-overview', 'metadata-overview', 'discovery-overview', 'pins-settings', 'canvas-previews', 'figures-overview', 'animation-timeline', 'snapshots-panel')
 VIEWS += (MET_VIEW,)
 VIEWS += ('model-execution',)
 VIEWS += ('new-projection',)
@@ -430,7 +430,7 @@ def render(views, source, output, scratch, revision, met_archive=None):
         renderers['new-projection'] = new_projection
         for view in ('storage-settings', 'vector-export'):
             renderers[view] = lambda view=view: transfer(view)
-        for view in ('media-overview', 'embeddings-overview', 'metadata-overview', 'pins-settings', 'figures-overview', 'animation-timeline'):
+        for view in ('media-overview', 'embeddings-overview', 'metadata-overview', 'pins-settings', 'canvas-previews', 'figures-overview', 'animation-timeline'):
             renderers[view] = lambda view=view: overview(view)
         for view in dict.fromkeys(views):
             renderers[view]()

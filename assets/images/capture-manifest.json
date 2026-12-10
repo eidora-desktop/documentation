@@ -4053,6 +4053,85 @@
       "fixture_hashes": {
         "scripts/transfer_fixtures.py": "3ec21d1a340602976b0e49dddf4092fd65fcbd2ee4013c85223b16c6d5941175"
       }
+    },
+    {
+      "capture_platform": "offscreen",
+      "render_style": "Fusion / Arial 16 logical px / light / 2x",
+      "file": "canvas-previews.png",
+      "logical_size": [
+        280,
+        179
+      ],
+      "pixel_size": [
+        560,
+        358
+      ],
+      "targets": {
+        "combo_render_options": [
+          45,
+          50,
+          215,
+          26
+        ],
+        "slider_preview_thumbnail_size": [
+          49,
+          76,
+          183,
+          25
+        ],
+        "slider_preview_thumbnail_density": [
+          49,
+          107,
+          183,
+          25
+        ],
+        "button_auto_density": [
+          238,
+          94,
+          22,
+          22
+        ]
+      },
+      "visible_text": [
+        "Rendering",
+        "Preview Assets",
+        ":",
+        "Preview Assets source",
+        "MET_artworks (thumbs)",
+        "Create Preview Assets…",
+        "Preview Assets size",
+        ": ",
+        "Canvas Preview Assets size",
+        "Rendering density",
+        "Maximum visible Preview Assets",
+        "Adjust the visible preview limit automatically based on preview size",
+        "Higher preview density may slow the canvas."
+      ],
+      "fixture_state": "Previews checked with MET_artworks (thumbs), 64 px and automatic density. Settings only. No canvas captured.",
+      "fixture_sizing": {
+        "reason": "Actual layer popup in the Discovery parent layout, excluding the shadow.",
+        "parent": [
+          1000,
+          740
+        ]
+      },
+      "source_hashes": {
+        "src/DiscoveryArea/controllers/canvas_layers_panel_controller.py": "1bef92b4021f931a93f9ac4293f11a8719f6505f6c49217dfe668b7d63166d98",
+        "src/DiscoveryArea/controllers/layers_setting_panel_controller.py": "7aa8627f96c5d7703494735be14fb4586fee3b45c03800f1bc3d07b420bae2de",
+        "src/DiscoveryArea/controllers/main_controller.py": "870d25e92ef59f7107d3b6169c2f593a82173ec2186ced1557b11cfea39ba048",
+        "src/DiscoveryArea/thumbnail_config.py": "e17c0ecb3c04639b9d7efdc3d5425769d35cda0c0a86a952e0cb45e3ffa11fea",
+        "src/DiscoveryArea/thumbnails/repository.py": "130e89fbffd9f412193a4abc014269a14989aaa94cc3d8b90fb3e19ce8d8727c",
+        "src/DiscoveryArea/ui/canvas_layers.ui": "f712885260ea428743cd3a7e81c8bbcefaaa63c3437120a3127f7a245847f65a",
+        "src/DiscoveryArea/ui/discovery_area.ui": "6bdbe5741d5490da46b8d2ec38831ff63e583e24627513cb014217dc444ed6b9",
+        "src/DiscoveryArea/ui/previews_settings.ui": "33f496691f7c95c853c5217e9b0e5b613443bdb6a73e8ae040caf58ed4b8ca60",
+        "src/project/resources/starter-collection.json": "11cc6ac14ffb4a324fbf70075934ae7cd9bf619693212896bf0a025de3894871",
+        "src/shared/qt/icons.py": "6ad5c839c73ff9f78e103557534af52d60bdbc22e34eefaad5586eb5327da631",
+        "src/shared/qt/panel_controller.py": "315f1e9067033f7dd863619ad989b4f8105ed07e46acd8706e56a79ac30f7806",
+        "src/shared/qt/theme.py": "0791961b2ed354c9281bdb6c8311e2575c4a1f90c2443284746d9d740d3aa8af",
+        "src/shared/qt/ui_loader.py": "423f180de24616511c68609adc4857ae54956ce76c3b406f342607ef97f59a0f"
+      },
+      "source_revision": "1b7049869d73e9291177d9efa382f016cfddd5a6",
+      "image_sha256": "d5cfdec110a9cedb27a499529c41bc39871e128d800de482b6934569cdf1fe65"
     }
   ],
   "met_example": {

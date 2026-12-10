@@ -53,7 +53,7 @@
 <a href="#layers">Choose layers and frame a view</a>
 <a href="#tooltip-settings">Configure hover tooltips</a>
 <a href="#pin-settings">Configure pin contents and styling</a>
-<a href="#preview-layer">Control images on the canvas</a>
+<a href="#preview-layer">Show thumbnails instead of points</a>
 <a href="#filters">Filter the visible items</a>
 <a href="#appearance">Color and size items</a>
 <a href="#slicer">Step through a field with the Slicer</a>
@@ -113,7 +113,7 @@
 <section id="layers" data-pagefind-title="Choose layers and frame a view">
 <h2>Choose layers and frame a view</h2>
 <p>The controls above the canvas separate what is displayed from how it is framed. Turn a layer on with its checkbox; use the adjacent arrow to change its settings. You can configure a layer while it is hidden.</p>
-<div class="table-scroll"><table><thead><tr><th scope="col">Layer</th><th scope="col">Use it for</th></tr></thead><tbody><tr><td>Tooltip</td><td>Temporary information when you hover over a point.</td></tr><tr><td>Pins</td><td>Annotations you keep on the canvas while comparing items.</td></tr><tr><td>Previews</td><td>Images displayed at point positions, so you can scan the collection visually.</td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th scope="col">Layer</th><th scope="col">Use it for</th></tr></thead><tbody><tr><td>Tooltip</td><td>Temporary information when you hover over a point.</td></tr><tr><td>Pins</td><td>Annotations you keep on the canvas while comparing items.</td></tr><tr><td><strong>Previews</strong></td><td><a href="#preview-layer">Show thumbnails instead of points</a> to scan the collection visually.</td></tr></tbody></table></div>
 <ol><li>Open the arrow beside <strong>Tooltip</strong> or <strong>Pins</strong>.</li><li>Choose and order <strong>Info Fields</strong>. Start with a title and one or two fields relevant to your question.</li><li>Select a Preview Assets set and adjust its size and position. Pins also offer text, box, and connector styling.</li><li>Enable the layer and inspect a representative item. Press Escape to close settings and return focus to the arrow.</li></ol>
 <p>Tooltip and Pins can show images, clips, or text excerpts; the separate <strong>Previews</strong> layer uses images. Choices depend on the Items in the selected projection, not the modality of the embedding. A preview set is offered when it has usable content for at least one of those Items, so some points may still have no preview. Filtering or zooming does not narrow the list of available sets.</p>
 <p>Saved previews can remain usable when an original file is unavailable. Clips play interactively, with repeat and size settings; still exports use a poster frame. Generate an appropriate preview set in Media if the one you need is missing.</p>
@@ -135,12 +135,22 @@
 <p>In <strong>Preview Assets</strong>, choose the set, position, and size. Text excerpts have their own font and text-size controls. The repeat control applies to audio/video pin previews. Turning off one section keeps its configuration so you can enable it again.</p>
 <p><strong>Box</strong> styles the annotation background and border. <strong>Connector</strong> draws the line back to the Item’s point. These settings affect the pins’ presentation; they do not change Item membership or the underlying point positions. Move an individual pin’s box in Item selection mode, and use its context menu for scope or removal.</p>
 </section>
-<section id="preview-layer" data-pagefind-title="Control images on the canvas"><h2>Control images on the canvas</h2>
-<p>Open the arrow beside <strong>Previews</strong> to choose the image set displayed at point positions. This layer shows images; use Tooltip or Pins for playable clips and text excerpts.</p>
-<ol><li>Choose a set under <strong>Preview Assets</strong> and set its display size.</li><li>Enable <strong>Previews</strong> in the Layers bar.</li><li>Under <strong>Rendering</strong>, use automatic density or adjust <strong>Rendering density</strong> to set the maximum number of visible previews.</li><li>Inspect the view at your intended zoom. Reduce density or image size if navigation becomes slow.</li></ol>
-<p>Automatic density adjusts the limit with preview size. Moving the density slider selects a manual limit; enable automatic adjustment again to let EIDORA choose. A larger limit displays more images but can slow the canvas. The limit affects image rendering, not the number of Items in the projection or a saved group.</p>
-<p>When there are more eligible Items than the limit, only a subset receives displayed images at once. Missing images can also mean that an Item has no asset in the selected set. First check the source links and completed preview set in Media before regenerating anything.</p>
-<p>Use <strong>Appearance → Previews</strong> for image opacity, backgrounds, and frames. That page styles the images; this settings panel chooses their source, display size, and rendering density.</p>
+<section id="preview-layer" data-pagefind-title="Show thumbnails instead of points"><h2>Show thumbnails instead of points</h2>
+<p>In <strong>Discovery</strong>, check <strong>Previews</strong> above the canvas. Thumbnails appear at the artworks’ positions on the map. Zoom in to see individual images more clearly.</p>
+<p>In <strong>MET_Example</strong>, open <strong>DINO_ViTS16_IN1k t-SNE</strong> and use the existing <strong>MET_artworks (thumbs)</strong> set. For your own images, <a href="assets.html#previews">create preview assets in Media</a> first if you have no image set for this projection.</p>
+<h3>Choose the images and adjust their size</h3>
+<p>Click the arrow beside <strong>Previews</strong> to open <strong>Rendering</strong>.</p>
+<figure class="screenshot" style="max-width:280px"><a class="image-link" href="assets/images/canvas-previews-view.html" aria-label="Enlarge the Discovery preview controls"><img src="assets/images/canvas-previews.png" width="560" height="358" alt="Rendering panel with MET_artworks (thumbs) selected, two sliders and a chain button on the right." loading="lazy"><img class="annotations" src="assets/images/canvas-previews-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>The upper slider changes image size. The lower one controls how many images appear. Select the image to enlarge.</figcaption></figure>
+<ol class="image-key"><li>Under <strong>Preview Assets</strong>, choose the image set you want. If you see <strong>No Preview Assets available</strong>, check that the images are linked to Items in this projection and that preview creation has finished.</li>
+<li>Move the <strong>Preview Assets size</strong> slider right for larger thumbnails or left to reduce overlap.</li>
+<li>Move <strong>Rendering density</strong> right to show more thumbnails at once. This sets a manual limit. Lower it if panning becomes slow.</li>
+<li>Click the chain button to restore automatic density. EIDORA then shows fewer images as you increase their size.</li></ol>
+<h3>Hide any remaining dots</h3>
+<p>On a crowded map, some Items can still appear as points because the preview limit has been reached or an image is missing. To see only thumbnails, first note your current <a href="#appearance"><strong>Appearance</strong></a> settings.</p>
+<ol><li>In <strong>Points</strong>, set <strong>Fill Color</strong> to <strong>Single</strong> and set <strong>Point opacity</strong> to <strong>0%</strong>.</li>
+<li>If outlines remain, open <strong>Borders</strong>, choose <strong>Single</strong> under <strong>Border Width</strong> and set the width to <strong>0</strong>.</li></ol>
+<p>Items without a displayed thumbnail are now invisible, but they stay in the projection. To return to dots, restore the point and border settings and uncheck <strong>Previews</strong>.</p>
+<p>Use <strong>Appearance</strong> | <strong>Previews</strong> to style the images, backgrounds and frames. For playable clips or text excerpts, use <a href="#layers"><strong>Tooltip</strong> or <strong>Pins</strong></a>.</p>
 </section>
 
 <section id="filters" data-pagefind-title="Filter the visible items">
@@ -278,7 +288,7 @@
 <a href="#layers">Choose layers and frame a view</a>
 <a href="#tooltip-settings">Configure hover tooltips</a>
 <a href="#pin-settings">Configure pin contents and styling</a>
-<a href="#preview-layer">Control images on the canvas</a>
+<a href="#preview-layer">Show thumbnails instead of points</a>
 <a href="#filters">Filter the visible items</a>
 <a href="#appearance">Color and size items</a>
 <a href="#slicer">Step through a field with the Slicer</a>

@@ -128,7 +128,7 @@ The remaining instructions stand on their own without screenshot placeholders.
 /path/to/EIDORA/.venv/bin/python scripts/prepare_met_examples.py --source /path/to/EIDORA --met-archive /path/to/MET_Example-stable-v1.zip
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --met-archive /path/to/MET_Example-stable-v1.zip --views project-chooser project-chooser-empty storage-settings vector-export metadata-link canvas-tools preview-settings figure-settings
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --met-archive /path/to/MET_Example-stable-v1.zip --views vector-reduction group-export filter-simple filter-query slicer-controls item-details vector-import model-execution new-projection model-zoo
-/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --views media-overview embeddings-overview metadata-overview pins-settings figures-overview animation-timeline
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --views media-overview embeddings-overview metadata-overview pins-settings canvas-previews figures-overview animation-timeline
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --platform native --views discovery-colors discovery-lasso discovery-overview snapshots-panel
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --platform native --views discovery-met --met-archive /path/to/MET_Example-stable-v1.zip
 python3 scripts/annotate_ui.py
