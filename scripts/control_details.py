@@ -3,6 +3,11 @@ from collections import defaultdict
 from html import escape
 import re
 
+FAVICONS = '\n'.join(
+    f'<link rel="icon" type="image/png" sizes="{size}x{size}" href="../brand/favicon-{size}.png">'
+    for size in (16, 32)
+)
+
 # The crop is (left, top, width, height) in the original logical pixels.
 # Outlines always use measured targets. A suffix such as :2l places a step
 # number to the left. Alternative choices can share a step number.
@@ -178,7 +183,9 @@ def generate_details(root, images):
         first, start, end = focus[name]
         (out / f'{stem}-view.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{alt} | EIDORA</title><link rel="stylesheet" href="../../styles.css"><script defer src="control-view.js"></script></head>
+<title>{alt} | EIDORA</title>
+{FAVICONS}
+<link rel="stylesheet" href="../../styles.css"><script defer src="control-view.js"></script></head>
 <body class="control-view"><nav aria-label="Return to the guide">{links}</nav>
 <h1>{alt}</h1><p>Scroll to see the full detail on a small screen. <a href="{base}.png">Open the original image</a>.</p>
 <div class="control-scroll" tabindex="0" role="region" aria-label="Enlarged screenshot" data-first="{first}" data-start="{start}" data-end="{end}">

@@ -10,7 +10,7 @@ if DEST.exists():
     shutil.rmtree(DEST)
 DEST.mkdir()
 for source in [*ROOT.glob('*.html'), *[ROOT / name for name in
-               ('styles.css', 'navigation.js', 'search.js', 'CNAME')]]:
+               ('styles.css', 'navigation.js', 'search.js', 'favicon.ico', 'CNAME')]]:
     if source.suffix == '.html':
         # Compact table/definition markup must not join adjacent words in search.
         content = re.sub(r'(</(?:td|th|dt|dd)>)(?=<)', r'\1\n', source.read_text())

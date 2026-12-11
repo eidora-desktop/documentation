@@ -2,7 +2,7 @@
 from pathlib import Path
 import html
 import json
-from control_details import generate_details
+from control_details import FAVICONS, generate_details
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/images'
@@ -180,6 +180,7 @@ for name, (base, title, back, targets) in SPECS.items():
                       '<a href="../../snapshots.html#snapshots">Snapshots and presets</a>')
     page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | EIDORA</title>
+{FAVICONS}
 <style>body{{margin:24px;font:16px/1.6 system-ui,sans-serif;color:#293d36;background:#fff}}a{{color:#28605a}}h1{{font-size:24px}}.scroll{{max-width:100%;overflow:auto}}.image{{position:relative;width:{width}px;height:{canvas_h*2}px}}img{{display:block}}.base{{width:{w*2}px;height:{h*2}px{base_offset}}}.overlay{{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}}</style></head>
 <body>{back_links}<h1>{title}</h1>{notes}<p>Full-resolution view. Scroll horizontally on small screens. You can also zoom in with your browser. <a href="{base}.png">Open the original image</a>.</p><div class="scroll"><div class="image"><img class="base" src="{base}.png" alt="{html.escape(image_alt)}"><img class="overlay" src="{name}-annotations.svg" alt="" aria-hidden="true"></div></div></body></html>'''
     (OUT / f'{name}-view.html').write_text(page+'\n')
