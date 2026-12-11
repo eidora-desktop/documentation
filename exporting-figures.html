@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Save the complete page, including plots, captions and legends, as a still image for a paper or presentation.">
+<title>Exporting figures | Figures | EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt="" width="32" height="32"><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quickstart</a>
+<p class="nav-caption">User guide</p>
+<details class="workspace-nav">
+<summary>Projects</summary>
+<div>
+<a href="projects.html" aria-label="Overview of Projects">Overview</a>
+<a href="opening-projects.html">Create or open a project</a>
+<a href="saving-projects.html">Saving and backups</a>
+<a href="project-settings.html">Settings and storage</a>
+<a href="methods-and-citations.html">Methods and citations</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Media</summary>
+<div>
+<a href="assets.html" aria-label="Overview of Media">Overview</a>
+<a href="adding-media.html">Adding media</a>
+<a href="linking-media.html">Linking media</a>
+<a href="preview-assets.html">Preview Assets</a>
+<a href="managing-previews.html">Managing previews</a>
+<a href="media-sources.html">Managing sources</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Embeddings</summary>
+<div>
+<a href="embeddings.html" aria-label="Overview of Embeddings">Overview</a>
+<a href="model-zoo.html">Model Zoo</a>
+<a href="running-models.html">Running models</a>
+<a href="vector-data.html">Vector Data</a>
+<a href="importing-vectors.html">Importing vectors</a>
+<a href="exporting-vectors.html">Exporting vectors</a>
+<a href="dimensionality-reduction.html">Dimensionality reduction</a>
+<a href="clustering.html">Clustering</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Metadata</summary>
+<div>
+<a href="metadata.html" aria-label="Overview of Metadata">Overview</a>
+<a href="importing-metadata.html">Importing metadata</a>
+<a href="linking-records.html">Linking records</a>
+<a href="editing-metadata.html">Editing values</a>
+<a href="updating-metadata.html">Updating sources</a>
+<a href="metadata-groups.html">Groups and clusters</a>
+<a href="exporting-metadata.html">Exporting metadata</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Discovery</summary>
+<div>
+<a href="discovery.html" aria-label="Overview of Discovery">Overview</a>
+<a href="projections.html">Projections</a>
+<a href="canvas-tools.html">Canvas tools</a>
+<a href="layers-and-framing.html">Layers and framing</a>
+<a href="item-details.html">Item details and pins</a>
+<a href="tooltips-and-previews.html">Tooltips and previews</a>
+<a href="filtering.html">Filtering</a>
+<a href="colors-and-sizes.html">Colors and sizes</a>
+<a href="palettes-and-gradients.html">Palettes and gradients</a>
+<a href="slicer.html">Slicer</a>
+<a href="point-arrangement.html">Point arrangement</a>
+<a href="lasso-selection.html">Lasso selection</a>
+<a href="nearest-neighbors.html">Nearest neighbors</a>
+<a href="snapshots.html">Snapshots and presets</a>
+</div>
+</details>
+<details class="workspace-nav" open>
+<summary>Figures</summary>
+<div>
+<a href="figures.html" aria-label="Overview of Figures">Overview</a>
+<a href="creating-figures.html">Creating figures</a>
+<a href="editing-plots.html">Editing plots</a>
+<a href="figure-layout.html">Page layout and text</a>
+<a href="markers-and-legends.html">Markers and legends</a>
+<a href="comparing-views.html">Comparing views</a>
+<a href="exporting-figures.html" aria-current="page">Exporting figures</a>
+<a href="animations.html">Animations</a>
+</div>
+</details>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<details class="workspace-nav">
+<summary>Troubleshooting</summary>
+<div>
+<a href="troubleshooting.html" aria-label="Overview of Troubleshooting">Overview</a>
+<a href="startup-problems.html">Startup and projects</a>
+<a href="data-problems.html">Missing data and failed jobs</a>
+<a href="view-problems.html">Maps and exports</a>
+</div>
+</details>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide | <a href="figures.html">Figures</a></p>
+<h1>Exporting figures</h1>
+<p class="lead">Save the complete page, including plots, captions and legends, as a still image for a paper or presentation.</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
+<a href="#export">Export a still figure</a>
+<a href="#format">Choose a format</a>
+<a href="#data">Save the map or data separately</a>
+</nav></details>
+
+<section id="export" data-pagefind-title="Export a still figure">
+<h2>Export a still figure</h2>
+<figure class="control-shot" data-pagefind-ignore><a data-control="export-figure" class="image-link control-detail" data-pagefind-ignore href="assets/images/control-export-figure-view.html" style="--w:440;--h:34;--x:0;--y:436;--source:440" aria-label="Enlarge Figure Settings footer with apply on the left and export on the right"><img class="control-source" src="assets/images/figure-settings.png" width="880" height="940" alt="Figure Settings footer with apply on the left and export on the right" loading="lazy"><img class="annotations" src="assets/images/control-export-figure-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>Find <strong>export</strong> at the bottom right of <strong>Figure Settings</strong>. Here <strong>apply</strong> is dimmed because there are no pending changes.</figcaption></figure>
+<ol><li>Select the figure tab and apply any pending settings.</li>
+<li>Inspect all panels, captions, legends, page edges, and any clipping notice.</li>
+<li>Click <strong>export</strong>, choose a destination and format, and save.</li>
+<li>Open the exported file to check its dimensions and readability in the intended document or presentation. </li></ol>
+<p>If the preview shows a clipping warning, <a href="figure-layout.html#fit">adjust the page layout</a> before saving. Keep the <a href="methods-and-citations.html#methods">methods and citations</a> with your results.</p>
+</section>
+
+<section id="format" data-pagefind-title="Choose a format">
+<h2>Choose a format</h2>
+<p>Choose PNG for a raster image. PDF and SVG support scalable figure elements. Embedded media previews remain raster images in those formats. To show motion, <a href="animations.html#animation">export an animated GIF</a>.</p>
+</section>
+
+<section id="data" data-pagefind-title="Save the map or data separately">
+<h2>Save the map or data separately</h2>
+<p>Use <a href="canvas-tools.html#canvas-export"><strong>Quick canvas export</strong></a> for just the current map. For further analysis, export the <a href="projections.html#coordinates">projection coordinates</a> or <a href="exporting-metadata.html#export-groups">group memberships</a>.</p>
+</section>
+
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="comparing-views.html" rel="prev"><span>Previous</span>Comparing views</a>
+<a href="animations.html" rel="next"><span>Next</span>Animations</a>
+</nav>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#export">Export a still figure</a>
+<a href="#format">Choose a format</a>
+<a href="#data">Save the map or data separately</a>
+</nav></aside>
+</div>
+</body>
+</html>

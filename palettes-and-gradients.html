@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Use separate colors for categories and a continuous gradient for measurements. Start in Discovery with a field selected under Appearance.">
+<title>Palettes and gradients | Discovery | EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt="" width="32" height="32"><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quickstart</a>
+<p class="nav-caption">User guide</p>
+<details class="workspace-nav">
+<summary>Projects</summary>
+<div>
+<a href="projects.html" aria-label="Overview of Projects">Overview</a>
+<a href="opening-projects.html">Create or open a project</a>
+<a href="saving-projects.html">Saving and backups</a>
+<a href="project-settings.html">Settings and storage</a>
+<a href="methods-and-citations.html">Methods and citations</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Media</summary>
+<div>
+<a href="assets.html" aria-label="Overview of Media">Overview</a>
+<a href="adding-media.html">Adding media</a>
+<a href="linking-media.html">Linking media</a>
+<a href="preview-assets.html">Preview Assets</a>
+<a href="managing-previews.html">Managing previews</a>
+<a href="media-sources.html">Managing sources</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Embeddings</summary>
+<div>
+<a href="embeddings.html" aria-label="Overview of Embeddings">Overview</a>
+<a href="model-zoo.html">Model Zoo</a>
+<a href="running-models.html">Running models</a>
+<a href="vector-data.html">Vector Data</a>
+<a href="importing-vectors.html">Importing vectors</a>
+<a href="exporting-vectors.html">Exporting vectors</a>
+<a href="dimensionality-reduction.html">Dimensionality reduction</a>
+<a href="clustering.html">Clustering</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Metadata</summary>
+<div>
+<a href="metadata.html" aria-label="Overview of Metadata">Overview</a>
+<a href="importing-metadata.html">Importing metadata</a>
+<a href="linking-records.html">Linking records</a>
+<a href="editing-metadata.html">Editing values</a>
+<a href="updating-metadata.html">Updating sources</a>
+<a href="metadata-groups.html">Groups and clusters</a>
+<a href="exporting-metadata.html">Exporting metadata</a>
+</div>
+</details>
+<details class="workspace-nav" open>
+<summary>Discovery</summary>
+<div>
+<a href="discovery.html" aria-label="Overview of Discovery">Overview</a>
+<a href="projections.html">Projections</a>
+<a href="canvas-tools.html">Canvas tools</a>
+<a href="layers-and-framing.html">Layers and framing</a>
+<a href="item-details.html">Item details and pins</a>
+<a href="tooltips-and-previews.html">Tooltips and previews</a>
+<a href="filtering.html">Filtering</a>
+<a href="colors-and-sizes.html">Colors and sizes</a>
+<a href="palettes-and-gradients.html" aria-current="page">Palettes and gradients</a>
+<a href="slicer.html">Slicer</a>
+<a href="point-arrangement.html">Point arrangement</a>
+<a href="lasso-selection.html">Lasso selection</a>
+<a href="nearest-neighbors.html">Nearest neighbors</a>
+<a href="snapshots.html">Snapshots and presets</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Figures</summary>
+<div>
+<a href="figures.html" aria-label="Overview of Figures">Overview</a>
+<a href="creating-figures.html">Creating figures</a>
+<a href="editing-plots.html">Editing plots</a>
+<a href="figure-layout.html">Page layout and text</a>
+<a href="markers-and-legends.html">Markers and legends</a>
+<a href="comparing-views.html">Comparing views</a>
+<a href="exporting-figures.html">Exporting figures</a>
+<a href="animations.html">Animations</a>
+</div>
+</details>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<details class="workspace-nav">
+<summary>Troubleshooting</summary>
+<div>
+<a href="troubleshooting.html" aria-label="Overview of Troubleshooting">Overview</a>
+<a href="startup-problems.html">Startup and projects</a>
+<a href="data-problems.html">Missing data and failed jobs</a>
+<a href="view-problems.html">Maps and exports</a>
+</div>
+</details>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide | <a href="discovery.html">Discovery</a></p>
+<h1>Palettes and gradients</h1>
+<p class="lead">Use separate colors for categories and a continuous gradient for measurements. Start in Discovery with a field selected under Appearance.</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
+<a href="#palettes">Choose and customize a palette</a>
+<a href="#gradients">Choose a gradient</a>
+<a href="#stops">Edit color stops and read the scale</a>
+</nav></details>
+
+<section id="palettes" data-pagefind-title="Choose and customize a palette">
+<h2>Choose and customize a palette</h2>
+<p>In <strong>Appearance</strong> | <strong>Points</strong>, open <strong>Fill Color</strong>. A palette assigns distinct colors to categories such as media types or groups.</p>
+<figure class="control-shot" data-pagefind-ignore><a data-control="palette" class="image-link control-detail" data-pagefind-ignore href="assets/images/control-palette-view.html" style="--w:305;--h:240;--x:515;--y:180;--source:820" aria-label="Enlarge Palette picker below the color table for the medium field"><img class="control-source" src="assets/images/discovery-colors.png" width="1640" height="840" alt="Palette picker below the color table for the medium field" loading="lazy"><img class="annotations" src="assets/images/control-palette-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>The palette picker is at the bottom left of the category table, beside the save button.</figcaption></figure>
+<ol><li>Choose a categorical field in <strong>Mapped</strong>, or choose <strong>Discrete</strong> when the field offers that option.</li>
+<li>Open the palette picker below the color table. Its swatches preview the choices. The tooltip identifies the current palette.</li>
+<li>Select a palette to recolor the categories. For an individual adjustment, click that category’s color swatch in the table.</li>
+<li>Use the adjacent save control to keep an edited palette. Enter a new name, or choose <strong>Overwrite</strong> to replace an existing custom palette.</li></ol>
+<p><strong>Vivid</strong> is the starting choice for new mappings. <strong>Muted</strong>, <strong>Pastel</strong>, and <strong>Web-safe</strong> offer different color styles. Each supports 60 colors. Smaller named palettes include Krzywinski (15), Okabe–Ito (8), Tol Bright (7), and Tableau 10 (10). A palette with too few colors is shown but disabled.</p>
+<p>Ordinary metadata fields support up to 60 distinct categories. Saved group fields can contain larger mappings, but a smaller palette cannot be applied to them. Choose a field that groups related Items, such as <code>medium</code>. Missing or conflicting metadata can leave an Item unmapped.</p>
+<p>The palette save control becomes available after a swatch edit. Choosing a palette, saving it, or reverting the edit clears that unsaved change. Saved palettes appear under <strong>Custom</strong> across projects. Built-in palettes remain available.</p>
+</section>
+
+<section id="gradients" data-pagefind-title="Choose a gradient">
+<h2>Choose a gradient</h2>
+<p>A gradient maps a numeric field, such as year or a measurement, to a continuous range of colors. Choose the field under <strong>Mapped</strong>, select <strong>Gradient</strong> when offered, and open the gradient picker.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Color family</th><th scope="col">What to look for</th></tr></thead><tbody><tr><td>Sequential</td><td>A progression from low to high values. Examples include viridis, cividis, and Blues.</td></tr>
+<tr><td>Diverging</td><td>Two contrasting ends with a middle color. Examples include Spectral, RdBu, and coolwarm.</td></tr>
+<tr><td>Cyclic</td><td>Colors whose ends join smoothly. Twilight and twilight_shifted are available.</td></tr>
+<tr><td>Custom</td><td>Gradients you have named and saved.</td></tr></tbody></table></div>
+<p>A newly selected scheme spans the field’s numeric range. The family names describe the colors. Check the displayed scale when interpreting the middle or endpoints. The default gradient is Spectral.</p>
+</section>
+
+<section id="stops" data-pagefind-title="Edit color stops and read the scale">
+<h2>Edit color stops and read the scale</h2>
+<ul><li>Click the ramp to add a color stop.</li>
+<li>Drag a stop to change where its color occurs.</li>
+<li>Double-click a stop to choose its color.</li>
+<li>Right-click a stop and choose <strong>Remove stop</strong> to delete it. At least two stops remain.</li>
+<li>Use <strong>Reverse gradient</strong> to reverse the color direction without changing the numeric scale.</li></ul>
+<p>Changes apply to the canvas immediately. Editing a color stop turns the chosen scheme into a custom gradient. Moving an outer stop inward holds its color through the remaining edge of the ramp. Use the save control beside the picker to name the gradient. Saving under an existing custom name offers overwrite, while a new name keeps both versions.</p>
+<p>The start, midpoint, and end labels use the selected projection’s finite values before visibility filtering. Filtering does not automatically rescale the gradient. Integer labels are rounded for display. Their underlying numeric mapping is unchanged. Dashes mean that a numeric range is not currently available.</p>
+<p>To compare maps, <a href="colors-and-sizes.html#distribution">check the distribution and saved colors</a> in each one.</p>
+</section>
+
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="colors-and-sizes.html" rel="prev"><span>Previous</span>Colors and sizes</a>
+<a href="slicer.html" rel="next"><span>Next</span>Slicer</a>
+</nav>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#palettes">Choose and customize a palette</a>
+<a href="#gradients">Choose a gradient</a>
+<a href="#stops">Edit color stops and read the scale</a>
+</nav></aside>
+</div>
+</body>
+</html>

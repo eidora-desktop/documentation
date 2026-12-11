@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Show information when you hover over an Item or display thumbnails directly on the map. Choose a preview set that covers the Items in your projection.">
+<title>Tooltips and previews | Discovery | EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt="" width="32" height="32"><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quickstart</a>
+<p class="nav-caption">User guide</p>
+<details class="workspace-nav">
+<summary>Projects</summary>
+<div>
+<a href="projects.html" aria-label="Overview of Projects">Overview</a>
+<a href="opening-projects.html">Create or open a project</a>
+<a href="saving-projects.html">Saving and backups</a>
+<a href="project-settings.html">Settings and storage</a>
+<a href="methods-and-citations.html">Methods and citations</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Media</summary>
+<div>
+<a href="assets.html" aria-label="Overview of Media">Overview</a>
+<a href="adding-media.html">Adding media</a>
+<a href="linking-media.html">Linking media</a>
+<a href="preview-assets.html">Preview Assets</a>
+<a href="managing-previews.html">Managing previews</a>
+<a href="media-sources.html">Managing sources</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Embeddings</summary>
+<div>
+<a href="embeddings.html" aria-label="Overview of Embeddings">Overview</a>
+<a href="model-zoo.html">Model Zoo</a>
+<a href="running-models.html">Running models</a>
+<a href="vector-data.html">Vector Data</a>
+<a href="importing-vectors.html">Importing vectors</a>
+<a href="exporting-vectors.html">Exporting vectors</a>
+<a href="dimensionality-reduction.html">Dimensionality reduction</a>
+<a href="clustering.html">Clustering</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Metadata</summary>
+<div>
+<a href="metadata.html" aria-label="Overview of Metadata">Overview</a>
+<a href="importing-metadata.html">Importing metadata</a>
+<a href="linking-records.html">Linking records</a>
+<a href="editing-metadata.html">Editing values</a>
+<a href="updating-metadata.html">Updating sources</a>
+<a href="metadata-groups.html">Groups and clusters</a>
+<a href="exporting-metadata.html">Exporting metadata</a>
+</div>
+</details>
+<details class="workspace-nav" open>
+<summary>Discovery</summary>
+<div>
+<a href="discovery.html" aria-label="Overview of Discovery">Overview</a>
+<a href="projections.html">Projections</a>
+<a href="canvas-tools.html">Canvas tools</a>
+<a href="layers-and-framing.html">Layers and framing</a>
+<a href="item-details.html">Item details and pins</a>
+<a href="tooltips-and-previews.html" aria-current="page">Tooltips and previews</a>
+<a href="filtering.html">Filtering</a>
+<a href="colors-and-sizes.html">Colors and sizes</a>
+<a href="palettes-and-gradients.html">Palettes and gradients</a>
+<a href="slicer.html">Slicer</a>
+<a href="point-arrangement.html">Point arrangement</a>
+<a href="lasso-selection.html">Lasso selection</a>
+<a href="nearest-neighbors.html">Nearest neighbors</a>
+<a href="snapshots.html">Snapshots and presets</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Figures</summary>
+<div>
+<a href="figures.html" aria-label="Overview of Figures">Overview</a>
+<a href="creating-figures.html">Creating figures</a>
+<a href="editing-plots.html">Editing plots</a>
+<a href="figure-layout.html">Page layout and text</a>
+<a href="markers-and-legends.html">Markers and legends</a>
+<a href="comparing-views.html">Comparing views</a>
+<a href="exporting-figures.html">Exporting figures</a>
+<a href="animations.html">Animations</a>
+</div>
+</details>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<details class="workspace-nav">
+<summary>Troubleshooting</summary>
+<div>
+<a href="troubleshooting.html" aria-label="Overview of Troubleshooting">Overview</a>
+<a href="startup-problems.html">Startup and projects</a>
+<a href="data-problems.html">Missing data and failed jobs</a>
+<a href="view-problems.html">Maps and exports</a>
+</div>
+</details>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide | <a href="discovery.html">Discovery</a></p>
+<h1>Tooltips and previews</h1>
+<p class="lead">Show information when you hover over an Item or display thumbnails directly on the map. Choose a preview set that covers the Items in your projection.</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
+<a href="#tooltip-settings">Configure hover tooltips</a>
+<a href="#preview-layer">Show thumbnails instead of points</a>
+<a href="#density">Adjust image size and density</a>
+<a href="#dots">Hide any remaining dots</a>
+</nav></details>
+
+<section id="tooltip-settings" data-pagefind-title="Configure hover tooltips">
+<h2>Configure hover tooltips</h2>
+<p>Open the arrow beside <strong>Tooltip</strong> above the canvas. These settings control the temporary information shown while hovering over an Item.</p>
+<figure class="control-shot" data-pagefind-ignore><a data-control="layer-settings" class="image-link control-detail" data-pagefind-ignore href="assets/images/control-layer-settings-view.html" style="--w:280;--h:34;--x:320;--y:0;--source:1200" aria-label="Enlarge Arrows immediately to the right of Tooltip and Previews on the Layers bar"><img class="control-source" src="assets/images/discovery-overview.png" width="2400" height="1342" alt="Arrows immediately to the right of Tooltip and Previews on the Layers bar" loading="lazy"><img class="annotations" src="assets/images/control-layer-settings-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>The arrows open settings. The checkboxes turn each layer on or off.</figcaption></figure>
+<ol><li>Under <strong>Info Fields</strong>, use the <strong>Metadata</strong> and <strong>Groups</strong> tabs to check the fields to show. Select a field and use the up/down arrows to change its order.</li>
+<li>Use the copy control to replace this field selection with the selection from Pins when both should show the same information.</li>
+<li>Under <strong>Preview Assets</strong>, choose a compatible set, its position relative to the text, and its size. For text excerpts, choose the preview font, text size, and text-box width.</li>
+<li>Enable <strong>Tooltip</strong> in the Layers bar and hover over an Item with available content.</li></ol>
+<p>The section checkboxes independently hide metadata text or preview content while retaining the settings. Audio/video clips can play once or repeat using <strong>Loop autoplay clips</strong>. The loop control is unavailable for image and text previews. The available sets depend on the projection’s Items.</p>
+<p>If excluded points are visible but have no tooltip, inspect the excluded-item tooltip control in <strong>Filters</strong>. Close the settings with Escape to return focus to the layer’s arrow.</p>
+</section>
+
+<section id="preview-layer" data-pagefind-title="Show thumbnails instead of points">
+<h2>Show thumbnails instead of points</h2>
+<p>In <strong>Discovery</strong>, check <strong>Previews</strong> on the <a href="layers-and-framing.html#layers">Layers bar above the canvas</a>. Thumbnails appear at the artworks’ positions on the map. Zoom in to see individual images more clearly.</p>
+<p>In <strong>MET_Example</strong>, open <strong>DINO_ViTS16_IN1k t-SNE</strong> and use the existing <strong>MET_artworks (thumbs)</strong> set. For your own images, <a href="preview-assets.html#previews">create preview assets in Media</a> first if you have no image set for this projection.</p>
+</section>
+
+<section id="density" data-pagefind-title="Adjust image size and density">
+<h2>Adjust image size and density</h2>
+<p>Click the arrow beside <strong>Previews</strong> to open <strong>Rendering</strong>.</p>
+<figure class="screenshot" style="max-width:280px"><a class="image-link" href="assets/images/canvas-previews-view.html" aria-label="Enlarge the Discovery preview controls"><img src="assets/images/canvas-previews.png" width="560" height="358" alt="Rendering panel with MET_artworks (thumbs) selected, two sliders and a chain button on the right." loading="lazy"><img class="annotations" src="assets/images/canvas-previews-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>The upper slider changes image size. The lower one controls how many images appear. Select the image to enlarge.</figcaption></figure>
+<ol class="image-key"><li>Under <strong>Preview Assets</strong>, choose the image set you want. If you see <strong>No Preview Assets available</strong>, check that the images are linked to Items in this projection and that preview creation has finished.</li>
+<li>Move the <strong>Preview Assets size</strong> slider right for larger thumbnails or left to reduce overlap.</li>
+<li>Move <strong>Rendering density</strong> right to show more thumbnails at once. This sets a manual limit. Lower it if panning becomes slow.</li>
+<li>Click the chain button to restore automatic density. EIDORA then shows fewer images as you increase their size.</li></ol>
+</section>
+
+<section id="dots" data-pagefind-title="Hide any remaining dots">
+<h2>Hide any remaining dots</h2>
+<p>On a crowded map, some Items can still appear as points because the preview limit has been reached or an image is missing. To see only thumbnails, first note your current <a href="colors-and-sizes.html#appearance"><strong>Appearance</strong></a> settings.</p>
+<ol><li>In <strong>Points</strong>, set <strong>Fill Color</strong> to <strong>Single</strong> and set <strong>Point opacity</strong> to <strong>0%</strong>.</li>
+<li>If outlines remain, open <strong>Borders</strong>, choose <strong>Single</strong> under <strong>Border Width</strong> and set the width to <strong>0</strong>.</li></ol>
+<p>Items without a displayed thumbnail are now invisible, but they stay in the projection. To return to dots, restore the point and border settings and uncheck <strong>Previews</strong>.</p>
+<p>Use <strong>Appearance</strong> | <strong>Previews</strong> to style the images, backgrounds and frames. For playable clips or text excerpts, use <a href="#tooltip-settings"><strong>Tooltip</strong></a> or <a href="item-details.html#pin-settings"><strong>Pins</strong></a>.</p>
+</section>
+
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="item-details.html" rel="prev"><span>Previous</span>Item details and pins</a>
+<a href="filtering.html" rel="next"><span>Next</span>Filtering</a>
+</nav>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#tooltip-settings">Configure hover tooltips</a>
+<a href="#preview-layer">Show thumbnails instead of points</a>
+<a href="#density">Adjust image size and density</a>
+<a href="#dots">Hide any remaining dots</a>
+</nav></aside>
+</div>
+</body>
+</html>

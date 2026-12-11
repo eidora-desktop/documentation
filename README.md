@@ -11,19 +11,22 @@ composition, source verification, screenshot production, and privacy rules.
 - **User guide:** Projects, Media, Embeddings, Metadata, Discovery, Figures.
 - **Help:** Glossary, Troubleshooting.
 
-The 11 published pages contain the user guide. Tasks, concepts, formats,
-and important settings are explained together on the relevant page. The MET
-example is part of Quickstart; project opening and creation share one Projects
-page. Former URLs redirect to their replacement pages. `assets.html` remains the
-Media URL.
+Each workspace has a short overview and one level of topic pages. Start each
+topic with the main task, followed by settings, examples and limitations.
+Troubleshooting groups topics by symptom. The Getting started pages and Glossary
+are direct links. Quickstart uses the MET example. Media keeps `assets.html`.
 
-Desktop navigation shows every page directly. Narrow layouts use a native
-Contents toggle, plus an optional on-page section list. A small dependency-free
-script adapts the main menu to screen width. With JavaScript disabled, the links
-remain available. Search uses Pagefind, served from the same site and loaded on
-demand. There are no analytics, external fonts, or external search services.
+The current group opens automatically on its overview and topics. Narrow layouts
+use a native Contents toggle and a separate On this page list. Both work without
+JavaScript. Keep former section IDs as links in the overview's `.moved-sections`
+block when moving a task. Existing bookmarks redirect to the topic. Without
+JavaScript the matching link appears at the top of the overview. Link directly
+to the new destination from other guides and enlarged images.
+Search uses Pagefind, served from the same site and loaded on demand.
 
-The navigation definition is `navigation.json`. After changing it, run:
+In `navigation.json`, each page has a URL and label. An optional third entry
+lists topic pairs in reading order. The generator inserts the workspace URL
+as Overview and updates the sidebar and previous/next links. After edits, run
 
 ```sh
 python3 scripts/update_navigation.py
@@ -53,8 +56,8 @@ dialog. Rebuild after editing content; the preview server does not rebuild it.
 The build checks the guide, copies public HTML/CSS/JavaScript and assets to
 `_site/`, and generates `_site/pagefind/`. It excludes repository configuration,
 source scripts, coverage records, tests, and dependencies from the deployment.
-Only the 11 canonical guide articles have `data-pagefind-body`; navigation,
-version metadata, redirects, and image enlargement pages are excluded from search.
+Only canonical guide articles have `data-pagefind-body`. Search excludes navigation,
+version metadata, redirects, and image enlargement pages.
 `data-pagefind-title` on existing sections supplies task links. Search assets and
 result URLs work at a domain root or a repository subpath. Staging adds whitespace
 between adjacent table cells and glossary terms/definitions so search does not
@@ -129,6 +132,7 @@ The remaining instructions stand on their own without screenshot placeholders.
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --met-archive /path/to/MET_Example-stable-v1.zip --views project-chooser project-chooser-empty storage-settings vector-export metadata-link canvas-tools preview-settings figure-settings
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --met-archive /path/to/MET_Example-stable-v1.zip --views vector-reduction group-export filter-simple filter-query slicer-controls item-details vector-import model-execution new-projection model-zoo
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --views media-overview embeddings-overview metadata-overview pins-settings canvas-previews figures-overview animation-timeline
+/path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --met-archive /path/to/MET_Example-stable-v1.zip --views project-menu eidora-menu media-unlinked vector-actions vector-info metadata-source metadata-tab-menu metadata-record-menu neighbor-search new-figure comparison-layout
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --platform native --views discovery-colors discovery-lasso discovery-overview snapshots-panel
 /path/to/EIDORA/.venv/bin/python scripts/render_ui.py --source /path/to/EIDORA --revision v0.3.2 --platform native --views discovery-met --met-archive /path/to/MET_Example-stable-v1.zip
 python3 scripts/annotate_ui.py
@@ -151,6 +155,14 @@ fixture storage and a network guard. No links are published. Each capture record
 target widget geometry, and fixture state in `assets/images/capture-manifest.json`.
 The annotation script uses that geometry and keeps overlays separate from UI pixels.
 If capture dimensions change, update the HTML image dimensions and displayed size.
+
+For a small control detail, define the source, logical crop and measured targets
+in `scripts/control_details.py`. Place `<a data-control="name"></a>` next to
+the instruction, inside the relevant section. Use a `control-shot` figure
+with a caption for panels, or an inline link for a single toolbar button.
+Run `python3 scripts/annotate_ui.py` to refresh the links, outlines and
+enlargements. The script collects return links from all uses of the same detail.
+Changing a highlight or crop does not require a new PNG.
 
 `scripts/model_execution_fixture.py` renders the Run Embedding Model dialog with
 5,400 MET image inputs and five geometry-based markers. Its pinned model-specification
@@ -254,7 +266,7 @@ behaviors were checked in source; screenshot rendering does not establish an
 end-to-end import or group-saving test. Keep recordings for interactions where
 motion adds useful information. Routine model-input choices remain in text.
 
-Every workspace now begins with a panel inventory explaining its functions.
+Each workspace introduces its panels and explains their functions.
 The coverage record maps 39 panels, subpanels, and shared control surfaces to their
 task sections, including Tooltip/Pins/Previews settings, figure component controls,
 animation playback, and application settings/reports. Overview images orient the

@@ -72,6 +72,22 @@ def capture_figures(view,scratch,settle,save):
     try:
         assert plot._render_snapshot(paths[0],announce=False)
         settle(lambda:not plot._preview_pending and settings._measurement_future is None,timeout=30)
+        if view == 'comparison-layout':
+            from entry_fixtures import rect
+            columns = settings._figure_setting_widgets['columns']
+            columns.setValue(2)
+            settle(lambda: settings._measurement_future is None, timeout=30)
+            apply = settings.widget.findChild(QtWidgets.QPushButton,'button_apply_figure_settings')
+            assert apply.isEnabled() and columns.value() == 2
+            return save(settings.widget, view,
+                        {'columns':rect(settings.widget,columns), 'button_figure_page':None,
+                         'button_apply_figure_settings':None},
+                        ['src/FiguresArea/ui/figures_area.ui','src/FiguresArea/ui/plot_settings_panel.ui',
+                         'src/FiguresArea/controllers/plot_tab_controller.py',
+                         'src/FiguresArea/controllers/figure_settings_panel_controller.py',
+                         'src/FiguresArea/renderer.py','src/FiguresArea/domain.py'],
+                        'All Items loaded, with two columns selected before applying the new layout.',
+                        {'requested_host_size':[1240,680], 'reason':'Layout panel in the real Figures sidebar, with the same splitter positions as the overview.'})
         if animation:
             animation._thumbnail_size.setValue(88)
             for i,path in enumerate(paths):

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Step through dates, measurements or categories while the points keep their positions. Use the Slicer below the Discovery canvas to see which Items fall in each interval.">
+<title>Slicer | Discovery | EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt="" width="32" height="32"><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quickstart</a>
+<p class="nav-caption">User guide</p>
+<details class="workspace-nav">
+<summary>Projects</summary>
+<div>
+<a href="projects.html" aria-label="Overview of Projects">Overview</a>
+<a href="opening-projects.html">Create or open a project</a>
+<a href="saving-projects.html">Saving and backups</a>
+<a href="project-settings.html">Settings and storage</a>
+<a href="methods-and-citations.html">Methods and citations</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Media</summary>
+<div>
+<a href="assets.html" aria-label="Overview of Media">Overview</a>
+<a href="adding-media.html">Adding media</a>
+<a href="linking-media.html">Linking media</a>
+<a href="preview-assets.html">Preview Assets</a>
+<a href="managing-previews.html">Managing previews</a>
+<a href="media-sources.html">Managing sources</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Embeddings</summary>
+<div>
+<a href="embeddings.html" aria-label="Overview of Embeddings">Overview</a>
+<a href="model-zoo.html">Model Zoo</a>
+<a href="running-models.html">Running models</a>
+<a href="vector-data.html">Vector Data</a>
+<a href="importing-vectors.html">Importing vectors</a>
+<a href="exporting-vectors.html">Exporting vectors</a>
+<a href="dimensionality-reduction.html">Dimensionality reduction</a>
+<a href="clustering.html">Clustering</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Metadata</summary>
+<div>
+<a href="metadata.html" aria-label="Overview of Metadata">Overview</a>
+<a href="importing-metadata.html">Importing metadata</a>
+<a href="linking-records.html">Linking records</a>
+<a href="editing-metadata.html">Editing values</a>
+<a href="updating-metadata.html">Updating sources</a>
+<a href="metadata-groups.html">Groups and clusters</a>
+<a href="exporting-metadata.html">Exporting metadata</a>
+</div>
+</details>
+<details class="workspace-nav" open>
+<summary>Discovery</summary>
+<div>
+<a href="discovery.html" aria-label="Overview of Discovery">Overview</a>
+<a href="projections.html">Projections</a>
+<a href="canvas-tools.html">Canvas tools</a>
+<a href="layers-and-framing.html">Layers and framing</a>
+<a href="item-details.html">Item details and pins</a>
+<a href="tooltips-and-previews.html">Tooltips and previews</a>
+<a href="filtering.html">Filtering</a>
+<a href="colors-and-sizes.html">Colors and sizes</a>
+<a href="palettes-and-gradients.html">Palettes and gradients</a>
+<a href="slicer.html" aria-current="page">Slicer</a>
+<a href="point-arrangement.html">Point arrangement</a>
+<a href="lasso-selection.html">Lasso selection</a>
+<a href="nearest-neighbors.html">Nearest neighbors</a>
+<a href="snapshots.html">Snapshots and presets</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Figures</summary>
+<div>
+<a href="figures.html" aria-label="Overview of Figures">Overview</a>
+<a href="creating-figures.html">Creating figures</a>
+<a href="editing-plots.html">Editing plots</a>
+<a href="figure-layout.html">Page layout and text</a>
+<a href="markers-and-legends.html">Markers and legends</a>
+<a href="comparing-views.html">Comparing views</a>
+<a href="exporting-figures.html">Exporting figures</a>
+<a href="animations.html">Animations</a>
+</div>
+</details>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<details class="workspace-nav">
+<summary>Troubleshooting</summary>
+<div>
+<a href="troubleshooting.html" aria-label="Overview of Troubleshooting">Overview</a>
+<a href="startup-problems.html">Startup and projects</a>
+<a href="data-problems.html">Missing data and failed jobs</a>
+<a href="view-problems.html">Maps and exports</a>
+</div>
+</details>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide | <a href="discovery.html">Discovery</a></p>
+<h1>Slicer</h1>
+<p class="lead">Step through dates, measurements or categories while the points keep their positions. Use the Slicer below the Discovery canvas to see which Items fall in each interval.</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
+<a href="#slicer">Step through a field</a>
+<a href="#range">Interpret the interval</a>
+<a href="#save-slice">Reuse a sequence</a>
+</nav></details>
+
+<section id="slicer" data-pagefind-title="Step through a field">
+<h2>Step through a field</h2>
+<ol><li>Choose a field. Selecting it activates the slicer.</li>
+<li>Set the starting value or position, interval width, and amount to advance per step.</li>
+<li>Drag the slider or click a previous/next arrow to move through values.</li>
+<li>Hold an arrow to keep stepping. Release it to stop. <strong>Set Speed</strong> in the options menu sets the interval between repeated steps.</li></ol>
+<figure class="screenshot slicer-image"><a class="image-link" href="assets/images/slicer-controls-view.html" aria-label="Enlarge: Slicer Year controls with start 1900, width 20, and step 10."><img src="assets/images/slicer-controls.png" width="1592" height="96" alt="Year slicer with the active range 1900–1920, previous and next arrows, and an enabled filter shown by the pause button." loading="lazy"><img class="annotations" src="assets/images/slicer-controls-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>With other filters paused, 1900–1920 includes 265 of the 5,400 artworks in <strong>MET_Example</strong>. Select the image to enlarge.</figcaption></figure>
+<ol class="image-key"><li>Set <strong>Start</strong> to <strong>1900</strong> to begin the sequence in that year.</li>
+<li>Set <strong>Width</strong> to <strong>20</strong> to include 1900 through 1920, including both endpoints.</li>
+<li>Set <strong>Step</strong> to <strong>10</strong> to move the next window to 1910 through 1930. The windows overlap.</li></ol>
+</section>
+
+<section id="range" data-pagefind-title="Interpret the interval">
+<h2>Interpret the interval</h2>
+<p>Whole-number fields, such as integer years, use numeric intervals. Gaps in the data do not shrink the interval. Other fields, including fractional numbers, use a count of ordered distinct values. Numbers sort numerically and text sorts alphabetically without case taking priority. For that ordered-value mode, Start is a position beginning at 0, not a value from the field.</p>
+<p>The play/pause-shaped button enables or pauses the <em>filter</em>. It does not start automatic movement. Pausing keeps the configuration but removes its restriction. Using the slider, arrows, or range inputs activates it again. Other Filters still apply, so a valid slice can contain no included Items.</p>
+</section>
+
+<section id="save-slice" data-pagefind-title="Reuse a sequence">
+<h2>Reuse a sequence</h2>
+<p>Use <strong>Save as Preset…</strong> to reuse the configuration or <strong>Create Animation…</strong> to take a sequence into <a href="animations.html#animation">Figures</a>. Saved state restores the position, range, step, and enabled state. Repeated navigation never restarts on its own.</p>
+</section>
+
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="palettes-and-gradients.html" rel="prev"><span>Previous</span>Palettes and gradients</a>
+<a href="point-arrangement.html" rel="next"><span>Next</span>Point arrangement</a>
+</nav>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#slicer">Step through a field</a>
+<a href="#range">Interpret the interval</a>
+<a href="#save-slice">Reuse a sequence</a>
+</nav></aside>
+</div>
+</body>
+</html>

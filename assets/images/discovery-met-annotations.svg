@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 671" width="1040" height="671">
-<circle cx="232" cy="20" r="11" fill="#28605a" stroke="white" stroke-width="2"/><text x="232" y="20" dy=".35em" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="12" font-weight="700">1</text>
 <rect x="296" y="35" width="29" height="29" rx="3" fill="none" stroke="#28605a" stroke-width="2"/>
 <path d="M 326 49.5 H 331" stroke="#28605a" stroke-width="2"/>
-<circle cx="342" cy="49.5" r="11" fill="#28605a" stroke="white" stroke-width="2"/><text x="342" y="49.5" dy=".35em" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="12" font-weight="700">2</text>
 <rect x="296" y="72" width="29" height="29" rx="3" fill="none" stroke="#28605a" stroke-width="2"/>
 <path d="M 326 86.5 H 331" stroke="#28605a" stroke-width="2"/>
+<circle cx="232" cy="20" r="11" fill="#28605a" stroke="white" stroke-width="2"/><text x="232" y="20" dy=".35em" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="12" font-weight="700">1</text>
+<circle cx="342" cy="49.5" r="11" fill="#28605a" stroke="white" stroke-width="2"/><text x="342" y="49.5" dy=".35em" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="12" font-weight="700">2</text>
 <circle cx="342" cy="86.5" r="11" fill="#28605a" stroke="white" stroke-width="2"/><text x="342" y="86.5" dy=".35em" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="12" font-weight="700">3</text>
 </svg>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Match an imported table to existing Items with a shared identifier, or link individual records by hand when you know which ones belong together.">
+<title>Linking records | Metadata | EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt="" width="32" height="32"><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quickstart</a>
+<p class="nav-caption">User guide</p>
+<details class="workspace-nav">
+<summary>Projects</summary>
+<div>
+<a href="projects.html" aria-label="Overview of Projects">Overview</a>
+<a href="opening-projects.html">Create or open a project</a>
+<a href="saving-projects.html">Saving and backups</a>
+<a href="project-settings.html">Settings and storage</a>
+<a href="methods-and-citations.html">Methods and citations</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Media</summary>
+<div>
+<a href="assets.html" aria-label="Overview of Media">Overview</a>
+<a href="adding-media.html">Adding media</a>
+<a href="linking-media.html">Linking media</a>
+<a href="preview-assets.html">Preview Assets</a>
+<a href="managing-previews.html">Managing previews</a>
+<a href="media-sources.html">Managing sources</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Embeddings</summary>
+<div>
+<a href="embeddings.html" aria-label="Overview of Embeddings">Overview</a>
+<a href="model-zoo.html">Model Zoo</a>
+<a href="running-models.html">Running models</a>
+<a href="vector-data.html">Vector Data</a>
+<a href="importing-vectors.html">Importing vectors</a>
+<a href="exporting-vectors.html">Exporting vectors</a>
+<a href="dimensionality-reduction.html">Dimensionality reduction</a>
+<a href="clustering.html">Clustering</a>
+</div>
+</details>
+<details class="workspace-nav" open>
+<summary>Metadata</summary>
+<div>
+<a href="metadata.html" aria-label="Overview of Metadata">Overview</a>
+<a href="importing-metadata.html">Importing metadata</a>
+<a href="linking-records.html" aria-current="page">Linking records</a>
+<a href="editing-metadata.html">Editing values</a>
+<a href="updating-metadata.html">Updating sources</a>
+<a href="metadata-groups.html">Groups and clusters</a>
+<a href="exporting-metadata.html">Exporting metadata</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Discovery</summary>
+<div>
+<a href="discovery.html" aria-label="Overview of Discovery">Overview</a>
+<a href="projections.html">Projections</a>
+<a href="canvas-tools.html">Canvas tools</a>
+<a href="layers-and-framing.html">Layers and framing</a>
+<a href="item-details.html">Item details and pins</a>
+<a href="tooltips-and-previews.html">Tooltips and previews</a>
+<a href="filtering.html">Filtering</a>
+<a href="colors-and-sizes.html">Colors and sizes</a>
+<a href="palettes-and-gradients.html">Palettes and gradients</a>
+<a href="slicer.html">Slicer</a>
+<a href="point-arrangement.html">Point arrangement</a>
+<a href="lasso-selection.html">Lasso selection</a>
+<a href="nearest-neighbors.html">Nearest neighbors</a>
+<a href="snapshots.html">Snapshots and presets</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Figures</summary>
+<div>
+<a href="figures.html" aria-label="Overview of Figures">Overview</a>
+<a href="creating-figures.html">Creating figures</a>
+<a href="editing-plots.html">Editing plots</a>
+<a href="figure-layout.html">Page layout and text</a>
+<a href="markers-and-legends.html">Markers and legends</a>
+<a href="comparing-views.html">Comparing views</a>
+<a href="exporting-figures.html">Exporting figures</a>
+<a href="animations.html">Animations</a>
+</div>
+</details>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<details class="workspace-nav">
+<summary>Troubleshooting</summary>
+<div>
+<a href="troubleshooting.html" aria-label="Overview of Troubleshooting">Overview</a>
+<a href="startup-problems.html">Startup and projects</a>
+<a href="data-problems.html">Missing data and failed jobs</a>
+<a href="view-problems.html">Maps and exports</a>
+</div>
+</details>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide | <a href="metadata.html">Metadata</a></p>
+<h1>Linking records</h1>
+<p class="lead">Match an imported table to existing Items with a shared identifier, or link individual records by hand when you know which ones belong together.</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
+<a href="#link">Match source records to Items</a>
+<a href="#relationships">Choose a reliable match</a>
+<a href="#manual">Link records by hand</a>
+<a href="#embeddings-workflow">Link metadata to existing embeddings</a>
+</nav></details>
+
+<section id="link" data-pagefind-title="Match source records to Items">
+<h2>Match source records to Items</h2>
+<p>Start with an <a href="importing-metadata.html#import">imported table</a> and Items from a vector import or successful embedding run. Matching is exact and case-sensitive. Check spelling, filename extensions and leading zeros.</p>
+<figure class="control-shot" data-pagefind-ignore><a data-control="link-records" class="image-link control-detail" data-pagefind-ignore href="assets/images/control-link-records-view.html" style="--w:643;--h:154;--x:0;--y:0;--source:643" aria-label="Enlarge MET_metadata.json selected with Link... enabled beside Add Files"><img class="control-source" src="assets/images/metadata-source.png" width="1286" height="308" alt="MET_metadata.json selected with Link... enabled beside Add Files" loading="lazy"><img class="annotations" src="assets/images/control-link-records-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>Select the source tab (1) to make <strong>Link...</strong> (2) available. The question mark indicates an unlinked table.</figcaption></figure>
+<ol><li>Select the imported source tab and click <strong>Link...</strong></li>
+<li>Review the suggested source-to-Items match. Choose <strong>Source column</strong> and <strong>Target column</strong> if the suggestion is unsuitable. Expand <strong>Matching tools</strong> to use <strong>Find best match</strong> again.</li>
+<li>Inspect <strong>All records</strong>, <strong>Unmatched</strong>, and <strong>Multiple matches</strong>. The counts summarize the full match. The displayed rows are examples.</li>
+<li>Enable <strong>Link all matching records when a value has multiple matches</strong> only if the relationship is intended to include all of them.</li>
+<li>Click <strong>Link Records</strong>.</li></ol>
+<p>Existing links are preserved and unmatched records remain unlinked. List-valued fields are not linking keys. Derived filename or relative-path fields can help when media filenames provide the shared identifier.</p>
+<p>A chain marker on a source tab means it has a direct link to Items. Check the unmatched count to see whether every row linked. Each source connects directly to Items.</p>
+<figure class="screenshot dialog-image"><a class="image-link" href="assets/images/metadata-link-view.html" aria-label="Enlarge: MET_metadata.json matched to Items by filename. All 5,400 records are already linked."><img src="assets/images/metadata-link.png" width="1520" height="1440" alt="MET_metadata.json matched to Items by filename. All 5,400 records are already linked." loading="lazy"><img class="annotations" src="assets/images/metadata-link-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>The preview shows the first 25 records. <strong>All Matched</strong> covers all 5,400 filenames in <strong>MET_Example</strong>. Select the image to enlarge.</figcaption></figure>
+<ol class="image-key"><li>Choose the catalogue’s <strong>Source column</strong>.</li>
+<li>Choose the corresponding <strong>Target column</strong> in Items.</li>
+<li>Review matches and unmatched records before applying the link.</li>
+<li><strong>Already linked</strong> means there are no new links to apply. For a new match, choose <strong>Link Records</strong>.</li></ol>
+</section>
+
+<section id="relationships" data-pagefind-title="Choose a reliable match">
+<h2>Choose a reliable match</h2>
+<p>Use a key that identifies the same real-world entry in both sources. A catalogue number is usually more dependable than a title, which may be repeated or edited. For media-based runs, the read-only <strong>Filename (source)</strong> or <strong>Relative path (source)</strong> fields can provide the shared key.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Situation</th><th scope="col">How to handle it</th></tr></thead><tbody><tr><td>One source record matches one Item</td><td>The usual case: check the value and link it.</td></tr>
+<tr><td>Several source records describe one Item</td><td>Link them when that relationship is intended, such as several exhibition records for one artwork. Inspect conflicting scalar values before using them for colors or sizes.</td></tr>
+<tr><td>One source value matches several Items</td><td>Check whether the key is too broad. Approve all matches only when every association is intended.</td></tr>
+<tr><td>No match</td><td>Compare spelling, case, zero padding, extensions, and relative paths. A metadata record without a corresponding vector-backed Item remains a source record.</td></tr>
+<tr><td>The same filename occurs in different subfolders</td><td>Use the source-specific relative path instead of the filename alone.</td></tr></tbody></table></div>
+<p>Unlinking removes the relationship while keeping the records. It does not remove a vector representation. Importing another table with more records does not automatically create additional Items or expand a saved projection.</p>
+</section>
+
+<section id="manual" data-pagefind-title="Link records by hand">
+<h2>Link records by hand</h2>
+<p>If both tables share an identifier, right-click the source tab and choose <a href="#link"><strong>Link Tables…</strong></a> to match by value. Use <strong>Link Records…</strong> when you know which Item a source record describes but have no reliable matching field.</p>
+<p><strong>Each selected row links to every selected Item.</strong> Selecting two rows and two Items creates four links. For each selected row, this replaces its previous links in the same manual relationship.</p>
+<ol><li>On the source tab, select one record, right-click it and choose <strong>Link Records…</strong> from its menu.</li>
+<li>Select the Item it describes and confirm. Check the linked values in <strong>Items</strong>.</li>
+<li>For one-to-one matches, repeat with one source record and one Item at a time.</li></ol>
+</section>
+
+<section id="embeddings-workflow" data-pagefind-title="Link metadata to existing embeddings">
+<h2>Link metadata to existing embeddings</h2>
+<p>A shared identifier connects catalogue details to vector-backed Items. In <a href="quick-start.html#example">MET_Example</a> the links are already in place. Follow one artwork to see how they work.</p>
+<ol><li>In <strong>Metadata</strong>, open the <strong>MET_metadata.json</strong> tab. Search for <code>10465</code> in <code>object_id</code>. Look for William Merritt Chase’s <em>Carmencita</em> and the filename <code>10465.webp</code>.</li>
+<li>Select <strong>Items</strong> and search for <code>10465.webp</code>. The linked record supplies the title, artist and date for the same artwork.</li>
+<li>Return to <strong>MET_metadata.json</strong> and click <strong>Link...</strong> Check that <strong>image_filename</strong> matches <strong>Filename (MET_artworks)</strong>. You should see <strong>All Matched (5,400/5,400)</strong> and <strong>Already linked</strong>. Close the dialog without changing the link.</li></ol>
+<p>Next, <a href="linking-media.html#imported-vectors">check the linked image</a> or <a href="nearest-neighbors.html#met-neighbor">find the closest visual match to <em>Carmencita</em></a>.</p>
+<p>For your own data, <a href="importing-metadata.html#import">import the catalogue</a>, then <a href="#link">match its identifier to a field on Items</a>. Check unmatched and multiple matches before you choose <strong>Link Records</strong>.</p>
+<p>If your own vectors have no identifiers, recover their original mapping or <a href="#manual">link known pairs manually</a>. Row order alone cannot tell you which records belong together.</p>
+</section>
+
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="importing-metadata.html" rel="prev"><span>Previous</span>Importing metadata</a>
+<a href="editing-metadata.html" rel="next"><span>Next</span>Editing values</a>
+</nav>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#link">Match source records to Items</a>
+<a href="#relationships">Choose a reliable match</a>
+<a href="#manual">Link records by hand</a>
+<a href="#embeddings-workflow">Link metadata to existing embeddings</a>
+</nav></aside>
+</div>
+</body>
+</html>

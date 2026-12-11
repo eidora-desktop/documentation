@@ -158,7 +158,11 @@ def capture_discovery(view, source, scratch, app, settle, save):
                                         'button_snapshots_options':None, 'button_update_snapshot_0':None},dependencies,
                              'One in-memory snapshot named All Items, with a thumbnail from the completed native 5,400-Item MET canvas. add new enabled; update disabled because the view is unchanged. No project opened or snapshot persisted.',sizing)
                     else:
-                        save(host,view,['splitter_discovery_left','panel_canvas_center','panel_slicer_host','splitter_discovery_sidebar'],dependencies,
+                        save(host,view,['splitter_discovery_left','panel_canvas_center','panel_slicer_host','splitter_discovery_sidebar',
+                                        'panel_projection_host','button_add_new_projection','panel_transform_host',
+                                        'button_apply_grid','button_apply_overlap','button_fit_screen','button_find_item',
+                                        'button_canvas_background','button_quick_export','checkbox_show_tooltips',
+                                        'button_tooltip_settings','button_previews_settings'],dependencies,
                              '5,400 MET Example vector-backed Items on the native canvas with all workspace panels, prepared t-SNE coordinates and one in-memory snapshot entry. All Items included; no filter, transform, group or snapshot persisted.',sizing)
             elif view == 'discovery-colors':
                 panes = [host.findChild(QtWidgets.QWidget,n) for n in ('panel_canvas_center','panel_appearance_host')]
@@ -166,7 +170,8 @@ def capture_discovery(view, source, scratch, app, settle, save):
                 if edges[0] != edges[1]:
                     raise RuntimeError(f'Canvas/Appearance edges are not aligned: {edges}')
                 sizing.update(reason='Actual parent layout with unrelated panes hidden for this focused detail; native splitter and all control sizing preserved.', requested_size=[820,420], aligned_panel_edges=list(edges[0]), panel_widths=[p.width() for p in panes])
-                save(host,view,['combo_point_color_column','table_point_colors','documentation_native_canvas'],dependencies,'5,400 MET Example Items; medium mapped to three colors through the real appearance style builder and native renderer. Prepared t-SNE coordinates.',sizing)
+                save(host,view,['combo_point_color_column','table_point_colors','documentation_native_canvas',
+                                'button_table_point_colors_palette_picker'],dependencies,'5,400 MET Example Items; medium mapped to three colors through the real appearance style builder and native renderer. Prepared t-SNE coordinates.',sizing)
             else:
                 before_lasso = canvas._quick.grabFramebuffer()
                 polygon=[[-.84,-.42],[-.39,-.62],[-.18,-.28],[-.37,.06],[-.76,-.03]]

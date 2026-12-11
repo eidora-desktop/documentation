@@ -31,6 +31,12 @@ VIEWS += ('model-execution',)
 VIEWS += ('new-projection',)
 VIEWS += ('model-zoo',)
 VIEWS += ('filter-simple', 'storage-settings', 'vector-export')
+ENTRY_VIEWS = ('project-menu', 'eidora-menu', 'media-unlinked', 'vector-actions', 'vector-info',
+               'metadata-source', 'metadata-record-menu', 'metadata-tab-menu', 'neighbor-search',
+               'new-figure', 'comparison-layout')
+VIEWS += ENTRY_VIEWS
+MET_DATA = {'metadata-link', 'vector-import', 'vector-export', 'neighbor-search', 'vector-info',
+            'metadata-source', 'metadata-tab-menu', 'metadata-record-menu'}
 
 
 def main():
@@ -40,9 +46,9 @@ def main():
     parser.add_argument('--views', nargs='+', required=True, choices=VIEWS)
     parser.add_argument('--platform', choices=('offscreen', 'native'), default='offscreen')
     parser.add_argument('--revision', help='Render tracked source at this commit in temporary storage; reuse the native binary, recording its hash.')
-    parser.add_argument('--met-archive', type=Path, help='Pinned public MET ZIP for discovery-met, metadata-link, vector-import and vector-export. Never installed as a project.')
+    parser.add_argument('--met-archive', type=Path, help='Pinned public MET ZIP for views using the original example data. Never installed as a project.')
     args = parser.parse_args()
-    if {MET_VIEW, 'metadata-link', 'vector-import', 'vector-export'}.intersection(args.views) and not args.met_archive:
+    if (MET_DATA | {MET_VIEW}).intersection(args.views) and not args.met_archive:
         parser.error('Pass --met-archive with the pinned public MET ZIP for this view.')
     if any(v.startswith('discovery-') or v == 'snapshots-panel' for v in args.views) and args.platform != 'native':
         parser.error('Discovery captures require --platform native and a working graphics session.')
@@ -120,6 +126,8 @@ def render(views, source, output, scratch, revision, met_archive=None):
                 values.append(child.toPlainText())
             if isinstance(child, QtWidgets.QComboBox):
                 values.extend(child.itemText(i) for i in range(child.count()))
+            if isinstance(child, QtWidgets.QMenu):
+                values.extend(action.text() for action in child.actions())
             if isinstance(child, QtWidgets.QTreeWidget):
                 iterator = QtWidgets.QTreeWidgetItemIterator(child)
                 while iterator.value() is not None:
@@ -141,14 +149,19 @@ def render(views, source, output, scratch, revision, met_archive=None):
             raise RuntimeError('Private local path found in fixture text')
         return values
 
-    def save(widget, view, targets, dependencies, state, sizing=None, popups=()):
+    def save(widget, view, targets, dependencies, state, sizing=None, popups=(), region=None):
         widget.ensurePolished()
         theme.apply_to(widget)
         if widget.layout():
             widget.layout().activate()
         settle()
         text = visible_text(widget)
-        bounds = widget.rect()
+        bounds = widget.rect() if region is None else region
+        if not widget.rect().contains(bounds):
+            raise RuntimeError('Capture region outside the fixture')
+        if region is not None:
+            sizing = dict(sizing or {}, parent_size=[widget.width(), widget.height()],
+                          capture_rect=list(bounds.getRect()))
         rectangles = {}
         for name in targets:
             supplied = targets.get(name) if isinstance(targets, dict) else None
@@ -163,29 +176,32 @@ def render(views, source, output, scratch, revision, met_archive=None):
                 rect = QtCore.QRect(pos, child.size())
             if not bounds.contains(rect):
                 raise RuntimeError(f'Clipped screenshot target: {name}')
-            rectangles[name] = [pos.x(), pos.y(), rect.width(), rect.height()]
+            rectangles[name] = [pos.x()-bounds.x(), pos.y()-bounds.y(), rect.width(), rect.height()]
         filename = view + '.png'
-        pixmap = widget.grab()
+        pixmap = widget.grab(bounds)
         # QWidget.grab omits native tooltip windows. Grab only these owned
         # fixture widgets at their real positions; never capture the desktop.
         for popup in popups:
-            if not popup.isVisible() or popup.parentWidget() is not widget:
+            parent = popup.parentWidget()
+            while parent is not None and parent is not widget:
+                parent = parent.parentWidget()
+            if not popup.isVisible() or parent is None:
                 raise RuntimeError('Expected a visible fixture-owned popup')
             text.extend(visible_text(popup))
             pos = widget.mapFromGlobal(popup.pos())
             if not bounds.contains(QtCore.QRect(pos, popup.size())):
                 raise RuntimeError('Fixture popup extends outside the capture')
             painter = QtGui.QPainter(pixmap)
-            painter.drawPixmap(pos, popup.grab())
+            painter.drawPixmap(pos - bounds.topLeft(), popup.grab())
             painter.end()
-        if pixmap.width() != 2 * widget.width() or pixmap.height() != 2 * widget.height():
+        if pixmap.width() != 2 * bounds.width() or pixmap.height() != 2 * bounds.height():
             raise RuntimeError('Expected an exact 2x capture')
         if not pixmap.save(str(output / filename), 'PNG'):
             raise RuntimeError('Could not write fixture render')
         paths = sorted(set(common_sources + dependencies))
         images.append({
             'capture_platform': app.platformName(), 'render_style': 'Fusion / Arial 16 logical px / light / 2x',
-            'file': filename, 'logical_size': [widget.width(), widget.height()],
+            'file': filename, 'logical_size': [bounds.width(), bounds.height()],
             'pixel_size': [pixmap.width(), pixmap.height()], 'targets': rectangles,
             'visible_text': text, 'fixture_state': state, 'fixture_sizing': sizing or {},
             'source_hashes': {p: hashlib.sha256((source/p).read_bytes()).hexdigest() for p in paths},
@@ -246,7 +262,7 @@ def render(views, source, output, scratch, revision, met_archive=None):
 
     # Read the two public databases in isolation. No project is registered or
     # opened. Release repositories may initialize SQLite state on these copies.
-    if {'metadata-link', 'vector-import', 'vector-export'}.intersection(views):
+    if MET_DATA.intersection(views):
         pin = json.loads((source / 'src/project/resources/starter-collection.json').read_text())
         with met_archive.open('rb') as stream:
             if (met_archive.stat().st_size != pin['archive_bytes'] or
@@ -254,7 +270,7 @@ def render(views, source, output, scratch, revision, met_archive=None):
                 raise ValueError('Unexpected MET Example archive')
         with ZipFile(met_archive) as archive:
             inputs = ['metadata/metadata.db', 'media/media_index.db']
-            if 'vector-export' in views:
+            if {'vector-export', 'neighbor-search', 'vector-info'}.intersection(views):
                 inputs.append('embeddings/embeddings.db')
                 artifacts = [name for name in archive.namelist()
                              if name.startswith('MET_Example/embeddings/run_') and name.endswith('.npz')]
@@ -356,7 +372,9 @@ def render(views, source, output, scratch, revision, met_archive=None):
         controller.widget.resize(440, 470)
         controller.widget.show()
         settle(lambda: controller._measurement_future is None and not plot._preview_pending, timeout=30)
-        save(controller.widget, 'figure-settings', ['panel_page_buttons', 'tree_figure_parameters'], ['src/FiguresArea/ui/plot_settings_panel.ui', 'src/FiguresArea/controllers/figure_settings_panel_controller.py'], 'Real figure settings panel for a new journal figure; no saved project.')
+        save(controller.widget, 'figure-settings', ['panel_page_buttons', 'tree_figure_parameters',
+             'button_plot_page', 'button_legend_page', 'button_apply_figure_settings', 'button_export_figure'],
+             ['src/FiguresArea/ui/plot_settings_panel.ui', 'src/FiguresArea/controllers/figure_settings_panel_controller.py'], 'Real figure settings panel for a new journal figure; no saved project.')
         controller.shutdown();plot.shutdown();controller.widget.close();plot.widget.close()
 
     def discovery(view):
@@ -389,6 +407,18 @@ def render(views, source, output, scratch, revision, met_archive=None):
             capture_transfer(view, source, scratch, settle, save)
         script = 'scripts/transfer_fixtures.py'
         images[-1]['fixture_hashes'] = {script: hashlib.sha256((ROOT/script).read_bytes()).hexdigest()}
+
+    def entry(view):
+        from entry_fixtures import capture_entry
+        with patch('shared.paths.application_data_root', return_value=scratch/'application-data'):
+            capture_entry(view, scratch, settle, save, met_archive)
+        scripts = ['entry_fixtures.py']
+        if view.startswith(('metadata-', 'media-', 'vector-')):
+            scripts.append('panel_fixtures.py')
+        if view == 'comparison-layout':
+            scripts.append('figure_panel_fixtures.py')
+        images[-1]['fixture_hashes'] = {
+            'scripts/'+name: hashlib.sha256((ROOT/'scripts'/name).read_bytes()).hexdigest() for name in scripts}
 
     def model_execution():
         from model_execution_fixture import capture_model_execution
@@ -428,6 +458,8 @@ def render(views, source, output, scratch, revision, met_archive=None):
         renderers['snapshots-panel'] = lambda: discovery('snapshots-panel')
         renderers['model-execution'] = model_execution
         renderers['new-projection'] = new_projection
+        for view in ENTRY_VIEWS:
+            renderers[view] = lambda view=view: entry(view)
         for view in ('storage-settings', 'vector-export'):
             renderers[view] = lambda view=view: transfer(view)
         for view in ('media-overview', 'embeddings-overview', 'metadata-overview', 'pins-settings', 'canvas-previews', 'figures-overview', 'animation-timeline'):
@@ -435,9 +467,11 @@ def render(views, source, output, scratch, revision, met_archive=None):
         for view in dict.fromkeys(views):
             renderers[view]()
     prior = json.loads((output/'capture-manifest.json').read_text()) if (output/'capture-manifest.json').exists() else {}
-    refreshed = {item['file'] for item in images}
-    retained = [item for item in prior.get('images', []) if item['file'] not in refreshed and item['file'].removesuffix('.png') in VIEWS]
-    for item in retained:
+    # Preserve the position of an existing view when refreshing its geometry.
+    captures = {item['file']: item for item in prior.get('images', [])
+                if item['file'].removesuffix('.png') in VIEWS}
+    captures.update((item['file'], item) for item in images)
+    for item in captures.values():
         item.setdefault('capture_platform', 'offscreen')
         item.setdefault('render_style', 'Fusion / Arial 16 logical px / light / 2x')
     manifest = {
@@ -448,7 +482,7 @@ def render(views, source, output, scratch, revision, met_archive=None):
         'capture_scope': 'Real form/controller renders, not native-platform appearance or end-to-end app validation.',
         'fixture_hashes': {f'assets/examples/{name}': hashlib.sha256((ROOT/'assets/examples'/name).read_bytes()).hexdigest()
                            for name in ('linking-vectors.csv', 'linking-metadata.csv', 'discovery-example.csv', '10465.webp')},
-        'images': retained + images,
+        'images': list(captures.values()),
     }
     provenance = 'scripts/fixtures/met-example.json'
     manifest['fixture_hashes'][provenance] = hashlib.sha256((ROOT / provenance).read_bytes()).hexdigest()

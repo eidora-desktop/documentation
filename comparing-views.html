@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Arrange two snapshots side by side so readers can see the effect of a filter while the framing and colors stay fixed.">
+<title>Comparing views | Figures | EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt="" width="32" height="32"><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quickstart</a>
+<p class="nav-caption">User guide</p>
+<details class="workspace-nav">
+<summary>Projects</summary>
+<div>
+<a href="projects.html" aria-label="Overview of Projects">Overview</a>
+<a href="opening-projects.html">Create or open a project</a>
+<a href="saving-projects.html">Saving and backups</a>
+<a href="project-settings.html">Settings and storage</a>
+<a href="methods-and-citations.html">Methods and citations</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Media</summary>
+<div>
+<a href="assets.html" aria-label="Overview of Media">Overview</a>
+<a href="adding-media.html">Adding media</a>
+<a href="linking-media.html">Linking media</a>
+<a href="preview-assets.html">Preview Assets</a>
+<a href="managing-previews.html">Managing previews</a>
+<a href="media-sources.html">Managing sources</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Embeddings</summary>
+<div>
+<a href="embeddings.html" aria-label="Overview of Embeddings">Overview</a>
+<a href="model-zoo.html">Model Zoo</a>
+<a href="running-models.html">Running models</a>
+<a href="vector-data.html">Vector Data</a>
+<a href="importing-vectors.html">Importing vectors</a>
+<a href="exporting-vectors.html">Exporting vectors</a>
+<a href="dimensionality-reduction.html">Dimensionality reduction</a>
+<a href="clustering.html">Clustering</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Metadata</summary>
+<div>
+<a href="metadata.html" aria-label="Overview of Metadata">Overview</a>
+<a href="importing-metadata.html">Importing metadata</a>
+<a href="linking-records.html">Linking records</a>
+<a href="editing-metadata.html">Editing values</a>
+<a href="updating-metadata.html">Updating sources</a>
+<a href="metadata-groups.html">Groups and clusters</a>
+<a href="exporting-metadata.html">Exporting metadata</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Discovery</summary>
+<div>
+<a href="discovery.html" aria-label="Overview of Discovery">Overview</a>
+<a href="projections.html">Projections</a>
+<a href="canvas-tools.html">Canvas tools</a>
+<a href="layers-and-framing.html">Layers and framing</a>
+<a href="item-details.html">Item details and pins</a>
+<a href="tooltips-and-previews.html">Tooltips and previews</a>
+<a href="filtering.html">Filtering</a>
+<a href="colors-and-sizes.html">Colors and sizes</a>
+<a href="palettes-and-gradients.html">Palettes and gradients</a>
+<a href="slicer.html">Slicer</a>
+<a href="point-arrangement.html">Point arrangement</a>
+<a href="lasso-selection.html">Lasso selection</a>
+<a href="nearest-neighbors.html">Nearest neighbors</a>
+<a href="snapshots.html">Snapshots and presets</a>
+</div>
+</details>
+<details class="workspace-nav" open>
+<summary>Figures</summary>
+<div>
+<a href="figures.html" aria-label="Overview of Figures">Overview</a>
+<a href="creating-figures.html">Creating figures</a>
+<a href="editing-plots.html">Editing plots</a>
+<a href="figure-layout.html">Page layout and text</a>
+<a href="markers-and-legends.html">Markers and legends</a>
+<a href="comparing-views.html" aria-current="page">Comparing views</a>
+<a href="exporting-figures.html">Exporting figures</a>
+<a href="animations.html">Animations</a>
+</div>
+</details>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<details class="workspace-nav">
+<summary>Troubleshooting</summary>
+<div>
+<a href="troubleshooting.html" aria-label="Overview of Troubleshooting">Overview</a>
+<a href="startup-problems.html">Startup and projects</a>
+<a href="data-problems.html">Missing data and failed jobs</a>
+<a href="view-problems.html">Maps and exports</a>
+</div>
+</details>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide | <a href="figures.html">Figures</a></p>
+<h1>Comparing views</h1>
+<p class="lead">Arrange two snapshots side by side so readers can see the effect of a filter while the framing and colors stay fixed.</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
+<a href="#comparison">Compare all artworks with color prints</a>
+<a href="#labels">Label the comparison and export it</a>
+</nav></details>
+
+<section id="comparison" data-pagefind-title="Compare all artworks with color prints">
+<h2>Compare all artworks with color prints</h2>
+<p>Compare all 5,400 MET artworks with the same map highlighting its 1,080 color prints. Use the <a href="snapshots.html#workflow">two snapshots saved in Discovery</a>.</p>
+<ol>
+<li>Create a <a href="creating-figures.html#create">still figure</a>. Drag <strong>All Items</strong> into its first plot.</li>
+<li>In <strong>Figure Settings</strong> | <strong>Layout</strong>, find <strong>Subplots</strong>. Leave <strong>rows</strong> at 1, set <strong>columns</strong> to 2 and click <strong>apply</strong>.</li>
+<li>Drag <strong>Color print</strong> into the empty cell on the right.</li>
+<li>Check that points and the representative pin stay in the same positions. In the second plot, the other media should be faintly visible.</li>
+</ol>
+<figure class="control-shot" data-pagefind-ignore><a data-control="comparison" class="image-link control-detail" data-pagefind-ignore href="assets/images/control-comparison-view.html" style="--w:436;--h:461;--x:0;--y:0;--source:436" aria-label="Enlarge Figure Settings with two columns under Subplots and apply at the bottom left"><img class="control-source" src="assets/images/comparison-layout.png" width="872" height="922" alt="Figure Settings with two columns under Subplots and apply at the bottom left" loading="lazy"><img class="annotations" src="assets/images/control-comparison-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>One row and two columns place the snapshots side by side. Click <strong>apply</strong> to create the second cell.</figcaption></figure>
+</section>
+
+<section id="labels" data-pagefind-title="Label the comparison and export it">
+<h2>Label the comparison and export it</h2>
+<ol>
+<li>Set the page width and spacing. Under <strong>Text</strong>, select <strong>show</strong> for <strong>Panel Labels</strong>, <strong>Subplot titles</strong> and <strong>Figure caption</strong>. Click <strong>apply</strong>. Click each subplot title to label the panels <code>All artworks</code> and <code>Color prints highlighted</code>.</li>
+<li>Click the figure caption to explain the filter. For example, “Both panels show the same t-SNE projection. The right panel highlights 1,080 color prints and shows the other works at 12% opacity.”</li>
+<li>Use a shared legend because both panels map the same colors to <code>medium</code>. Click <strong>apply</strong>, then <a href="exporting-figures.html#export">export the figure</a>. Reopen it at reading size to check the legend, pin connectors and outer edges.</li>
+</ol>
+<p>To compare different embedding models, use a projection from each model and explain that their positions were calculated independently. Matching camera framing alone does not make positions directly comparable.</p>
+</section>
+
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="markers-and-legends.html" rel="prev"><span>Previous</span>Markers and legends</a>
+<a href="exporting-figures.html" rel="next"><span>Next</span>Exporting figures</a>
+</nav>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#comparison">Compare all artworks with color prints</a>
+<a href="#labels">Label the comparison and export it</a>
+</nav></aside>
+</div>
+</body>
+</html>

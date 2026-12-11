@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Show or hide information on the map, then frame the area you want to capture in a snapshot or image.">
+<title>Layers and framing | Discovery | EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt="" width="32" height="32"><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quickstart</a>
+<p class="nav-caption">User guide</p>
+<details class="workspace-nav">
+<summary>Projects</summary>
+<div>
+<a href="projects.html" aria-label="Overview of Projects">Overview</a>
+<a href="opening-projects.html">Create or open a project</a>
+<a href="saving-projects.html">Saving and backups</a>
+<a href="project-settings.html">Settings and storage</a>
+<a href="methods-and-citations.html">Methods and citations</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Media</summary>
+<div>
+<a href="assets.html" aria-label="Overview of Media">Overview</a>
+<a href="adding-media.html">Adding media</a>
+<a href="linking-media.html">Linking media</a>
+<a href="preview-assets.html">Preview Assets</a>
+<a href="managing-previews.html">Managing previews</a>
+<a href="media-sources.html">Managing sources</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Embeddings</summary>
+<div>
+<a href="embeddings.html" aria-label="Overview of Embeddings">Overview</a>
+<a href="model-zoo.html">Model Zoo</a>
+<a href="running-models.html">Running models</a>
+<a href="vector-data.html">Vector Data</a>
+<a href="importing-vectors.html">Importing vectors</a>
+<a href="exporting-vectors.html">Exporting vectors</a>
+<a href="dimensionality-reduction.html">Dimensionality reduction</a>
+<a href="clustering.html">Clustering</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Metadata</summary>
+<div>
+<a href="metadata.html" aria-label="Overview of Metadata">Overview</a>
+<a href="importing-metadata.html">Importing metadata</a>
+<a href="linking-records.html">Linking records</a>
+<a href="editing-metadata.html">Editing values</a>
+<a href="updating-metadata.html">Updating sources</a>
+<a href="metadata-groups.html">Groups and clusters</a>
+<a href="exporting-metadata.html">Exporting metadata</a>
+</div>
+</details>
+<details class="workspace-nav" open>
+<summary>Discovery</summary>
+<div>
+<a href="discovery.html" aria-label="Overview of Discovery">Overview</a>
+<a href="projections.html">Projections</a>
+<a href="canvas-tools.html">Canvas tools</a>
+<a href="layers-and-framing.html" aria-current="page">Layers and framing</a>
+<a href="item-details.html">Item details and pins</a>
+<a href="tooltips-and-previews.html">Tooltips and previews</a>
+<a href="filtering.html">Filtering</a>
+<a href="colors-and-sizes.html">Colors and sizes</a>
+<a href="palettes-and-gradients.html">Palettes and gradients</a>
+<a href="slicer.html">Slicer</a>
+<a href="point-arrangement.html">Point arrangement</a>
+<a href="lasso-selection.html">Lasso selection</a>
+<a href="nearest-neighbors.html">Nearest neighbors</a>
+<a href="snapshots.html">Snapshots and presets</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Figures</summary>
+<div>
+<a href="figures.html" aria-label="Overview of Figures">Overview</a>
+<a href="creating-figures.html">Creating figures</a>
+<a href="editing-plots.html">Editing plots</a>
+<a href="figure-layout.html">Page layout and text</a>
+<a href="markers-and-legends.html">Markers and legends</a>
+<a href="comparing-views.html">Comparing views</a>
+<a href="exporting-figures.html">Exporting figures</a>
+<a href="animations.html">Animations</a>
+</div>
+</details>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<details class="workspace-nav">
+<summary>Troubleshooting</summary>
+<div>
+<a href="troubleshooting.html" aria-label="Overview of Troubleshooting">Overview</a>
+<a href="startup-problems.html">Startup and projects</a>
+<a href="data-problems.html">Missing data and failed jobs</a>
+<a href="view-problems.html">Maps and exports</a>
+</div>
+</details>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide | <a href="discovery.html">Discovery</a></p>
+<h1>Layers and framing</h1>
+<p class="lead">Show or hide information on the map, then frame the area you want to capture in a snapshot or image.</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
+<a href="#layers">Find the Layers bar</a>
+<a href="#layer-content">Choose what a layer shows</a>
+<a href="#camera">Frame the map and set the crop</a>
+</nav></details>
+
+<section id="layers" data-pagefind-title="Find the Layers bar">
+<h2>Find the Layers bar</h2>
+<p>In <strong>Discovery</strong>, look along the top edge of the map, just to the right of the vertical canvas tools. The row that starts with <strong>Tooltip</strong>, <strong>Pins</strong> and <strong>Previews</strong> is the Layers bar.</p>
+<figure class="screenshot overview-image"><a class="image-link layers-detail" href="assets/images/discovery-layers-view.html" aria-label="Enlarge the Discovery workspace and locate the Layers bar"><span><img src="assets/images/discovery-met.png" width="2080" height="1342" alt="The Layers bar runs above the MET map. Previews is the third checkbox, with a small arrow immediately to its right." loading="lazy"><img class="annotations" src="assets/images/discovery-layers-annotations.svg" alt="" aria-hidden="true" loading="lazy"></span></a><figcaption>The Layers bar above the <strong>MET_Example</strong> map. Select the image to see the full screenshot.</figcaption></figure>
+<ol class="image-key"><li>Check a layer to show it, or clear the checkbox to hide it. For example, check <strong>Previews</strong> to show thumbnails.</li>
+<li>Click the arrow beside the layer name to open its settings. You can change them even when the layer is hidden.</li></ol>
+<div class="table-scroll"><table><thead><tr><th scope="col">Layer</th><th scope="col">Use it for</th></tr></thead><tbody><tr><td>Tooltip</td><td>Temporary information when you hover over a point.</td></tr>
+<tr><td>Pins</td><td>Annotations you keep on the canvas while comparing items.</td></tr>
+<tr><td><strong>Previews</strong></td><td><a href="tooltips-and-previews.html#preview-layer">Show thumbnails instead of points</a> to scan the collection visually.</td></tr></tbody></table></div>
+</section>
+
+<section id="layer-content" data-pagefind-title="Choose what a layer shows">
+<h2>Choose what a layer shows</h2>
+<ol><li>Open the arrow beside <strong>Tooltip</strong> or <strong>Pins</strong>.</li>
+<li>Choose and order <strong>Info Fields</strong>. Start with a title and one or two fields relevant to your question.</li>
+<li>Select a Preview Assets set and adjust its size and position. Pins also offer text, box, and connector styling.</li>
+<li>Enable the layer and inspect a representative item. Press Escape to close settings and return focus to the arrow.</li></ol>
+<p>Tooltip and Pins can show images, clips, or text excerpts. The separate <strong>Previews</strong> layer uses images. Choices depend on the Items in the selected projection, not the modality of the embedding. A preview set is offered when it has usable content for at least one of those Items, so some points may still have no preview. Filtering or zooming does not narrow the list of available sets.</p>
+<p>Saved previews can remain usable when an original file is unavailable. Clips play interactively, with repeat and size settings. Still exports use a poster frame. <a href="preview-assets.html#previews">Generate previews in Media</a> if the one you need is missing.</p>
+<p>You can adjust <a href="tooltips-and-previews.html#tooltip-settings">hover tooltips</a> and <a href="item-details.html#pin-settings">pin styles</a> independently.</p>
+</section>
+
+<section id="camera" data-pagefind-title="Frame the map and set the crop">
+<h2>Frame the map and set the crop</h2>
+<p>The <strong>Camera</strong> control changes the framing of the full canvas. Use its fit option to bring the projection back into view, or save a named camera preset with the adjacent save button. Applying it restores the framing without replacing your colors or filters.</p>
+<p><strong>Snapshot crop ratio</strong> defines the frame captured in a snapshot. Choose <strong>Free</strong> to use the available canvas shape, or a ratio such as <strong>1:1</strong> or <strong>16:9</strong> for a planned figure. Pan and zoom to position the content inside that frame before saving the snapshot. Cropping does not delete Items or recalculate their coordinates.</p>
+<p><strong>Hide crop bars</strong> hides the visual guides. It does not reset the crop ratio. Choose Free when you want to remove the fixed-ratio framing.</p>
+<p>When the framing looks right, <a href="snapshots.html#snapshots">save a snapshot</a> or <a href="canvas-tools.html#canvas-export">export an image</a>.</p>
+</section>
+
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="canvas-tools.html" rel="prev"><span>Previous</span>Canvas tools</a>
+<a href="item-details.html" rel="next"><span>Next</span>Item details and pins</a>
+</nav>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#layers">Find the Layers bar</a>
+<a href="#layer-content">Choose what a layer shows</a>
+<a href="#camera">Frame the map and set the crop</a>
+</nav></aside>
+</div>
+</body>
+</html>

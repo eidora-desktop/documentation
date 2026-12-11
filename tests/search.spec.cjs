@@ -3,7 +3,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { gunzipSync } = require('node:zlib');
 
-const guides = JSON.parse(fs.readFileSync('navigation.json')).flatMap(group => group.pages.map(([url]) => url));
+const { guides, workspaces, directLinks } = require('./guides.cjs');
+
+async function expandMetadata(page) {
+  await expect(page.locator('.sidebar a:visible')).toHaveCount(directLinks);
+  const [, , topics] = workspaces.find(([url]) => url === 'metadata.html');
+  await page.locator('.workspace-nav').getByText('Metadata', { exact: true }).click();
+  await expect(page.locator('.sidebar a:visible')).toHaveCount(directLinks + 1 + topics.length);
+}
 
 test.afterEach(async ({ page }, info) => {
   if (info.status !== info.expectedStatus) {
@@ -33,9 +40,9 @@ test('the generated index contains exactly the guide content and section anchors
     const raw = gunzipSync(fs.readFileSync(path.join('_site/pagefind/fragment', name))).toString();
     return JSON.parse(raw.slice(raw.indexOf('{')));
   });
-  expect(fragments.map(fragment => fragment.url.replace(/^\//, '')).sort()).toEqual([...guides].sort());
+  expect(fragments.map(fragment => fragment.url.replace(/^\//, '')).sort()).toEqual(guides.map(([url]) => url).sort());
   for (const fragment of fragments) {
-    expect(fragment.content).not.toContain('Content draft for review');
+    expect(fragment.content).not.toMatch(/draft for review|this section has moved/i);
     expect(fragment.content).not.toContain('On this page');
     expect(fragment.content).not.toContain('Search docs');
     expect(fragment.anchors.length).toBeGreaterThan(0);
@@ -52,13 +59,21 @@ test('loads search on demand and links to a matching task', async ({ page }) => 
   expect(requests.some(url => url.includes('/pagefind/'))).toBe(false);
   await page.getByRole('button', { name: 'Search docs', exact: true }).click();
   await page.getByRole('searchbox').fill('match source records');
-  const link = page.locator('.search-results a[href$="metadata.html#link"]');
+  const link = page.locator('.search-results a[href$="linking-records.html#link"]');
   await expect(link).toBeVisible();
   await expect(page.locator('.search-results mark').first()).toBeVisible();
   await link.click();
-  await expect(page).toHaveURL(/metadata\.html#link$/);
+  await expect(page).toHaveURL(/linking-records\.html#link$/);
   await expect(page.locator('#link')).toBeInViewport();
   expect(requests.every(url => url.startsWith('http://127.0.0.1:4173/'))).toBe(true);
+});
+
+test('search opens a section on an Embeddings topic page', async ({ page }) => {
+  await openSearch(page);
+  await page.getByRole('searchbox').fill('spot duplicates');
+  await page.locator('.search-results a[href$="importing-vectors.html#met-preview"]').click();
+  await expect(page.locator('#met-preview')).toBeInViewport();
+  await expect(page.locator('.workspace-nav [aria-current="page"]')).toHaveText('Importing vectors');
 });
 
 test('keyboard focus stays in the dialog and returns to the trigger', async ({ page }) => {
@@ -73,9 +88,9 @@ test('keyboard focus stays in the dialog and returns to the trigger', async ({ p
 });
 
 test('a same-page result closes the dialog and focuses the section', async ({ page }) => {
-  await openSearch(page, '/metadata.html');
+  await openSearch(page, '/linking-records.html');
   await page.getByRole('searchbox').fill('match source records');
-  await page.locator('.search-results a[href$="metadata.html#link"]').click();
+  await page.locator('.search-results a[href$="linking-records.html#link"]').click();
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(page.locator('#link')).toBeFocused();
   await expect(page.locator('#link')).toBeInViewport();
@@ -116,7 +131,7 @@ test('missing search assets leave a useful error and working navigation', async 
   await page.getByRole('searchbox').fill('metadata');
   await expect(page.getByRole('status')).toContainText('Search is unavailable');
   await page.getByRole('button', { name: 'Close search' }).click();
-  await expect(page.locator('.sidebar a:visible')).toHaveCount(11);
+  await expandMetadata(page);
 });
 
 test('works at a repository prefix without root-relative search assets or results', async ({ page }) => {
@@ -124,17 +139,17 @@ test('works at a repository prefix without root-relative search assets or result
   page.on('request', request => requests.push(request.url()));
   await openSearch(page, 'http://127.0.0.1:4174/_site/index.html');
   await page.getByRole('searchbox').fill('match source records');
-  const link = page.locator('.search-results a[href$="metadata.html#link"]');
-  await expect(link).toHaveAttribute('href', '/_site/metadata.html#link');
+  const link = page.locator('.search-results a[href$="linking-records.html#link"]');
+  await expect(link).toHaveAttribute('href', '/_site/linking-records.html#link');
   await link.click();
-  await expect(page).toHaveURL('http://127.0.0.1:4174/_site/metadata.html#link');
+  await expect(page).toHaveURL('http://127.0.0.1:4174/_site/linking-records.html#link');
   expect(requests.every(url => url.startsWith('http://127.0.0.1:4174/_site/'))).toBe(true);
 });
 
 test('all pages keep usable desktop and narrow navigation and search', async ({ page }, testInfo) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  for (const guide of guides) {
+  for (const [guide] of guides) {
     await page.goto(`/${guide}`);
     await expect(page.locator('.sidebar [aria-current="page"]')).toHaveCount(1);
     for (const width of [1440, 768, 390, 320]) {
@@ -167,7 +182,7 @@ test('without JavaScript, the guide and mobile Contents remain available', async
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4173/index.html');
   await expect(page.locator('.search-trigger')).not.toBeVisible();
-  await expect(page.locator('.sidebar a:visible')).toHaveCount(11);
+  await expandMetadata(page);
   await page.locator('.sidebar a[href="metadata.html"]').click();
   await expect(page.locator('h1')).toHaveText('Metadata');
   await context.close();

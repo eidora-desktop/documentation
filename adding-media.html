@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Register a file, folder or ZIP archive in Media so you can use its contents as model inputs or link them to existing Items.">
+<title>Adding media | Media | EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt="" width="32" height="32"><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quickstart</a>
+<p class="nav-caption">User guide</p>
+<details class="workspace-nav">
+<summary>Projects</summary>
+<div>
+<a href="projects.html" aria-label="Overview of Projects">Overview</a>
+<a href="opening-projects.html">Create or open a project</a>
+<a href="saving-projects.html">Saving and backups</a>
+<a href="project-settings.html">Settings and storage</a>
+<a href="methods-and-citations.html">Methods and citations</a>
+</div>
+</details>
+<details class="workspace-nav" open>
+<summary>Media</summary>
+<div>
+<a href="assets.html" aria-label="Overview of Media">Overview</a>
+<a href="adding-media.html" aria-current="page">Adding media</a>
+<a href="linking-media.html">Linking media</a>
+<a href="preview-assets.html">Preview Assets</a>
+<a href="managing-previews.html">Managing previews</a>
+<a href="media-sources.html">Managing sources</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Embeddings</summary>
+<div>
+<a href="embeddings.html" aria-label="Overview of Embeddings">Overview</a>
+<a href="model-zoo.html">Model Zoo</a>
+<a href="running-models.html">Running models</a>
+<a href="vector-data.html">Vector Data</a>
+<a href="importing-vectors.html">Importing vectors</a>
+<a href="exporting-vectors.html">Exporting vectors</a>
+<a href="dimensionality-reduction.html">Dimensionality reduction</a>
+<a href="clustering.html">Clustering</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Metadata</summary>
+<div>
+<a href="metadata.html" aria-label="Overview of Metadata">Overview</a>
+<a href="importing-metadata.html">Importing metadata</a>
+<a href="linking-records.html">Linking records</a>
+<a href="editing-metadata.html">Editing values</a>
+<a href="updating-metadata.html">Updating sources</a>
+<a href="metadata-groups.html">Groups and clusters</a>
+<a href="exporting-metadata.html">Exporting metadata</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Discovery</summary>
+<div>
+<a href="discovery.html" aria-label="Overview of Discovery">Overview</a>
+<a href="projections.html">Projections</a>
+<a href="canvas-tools.html">Canvas tools</a>
+<a href="layers-and-framing.html">Layers and framing</a>
+<a href="item-details.html">Item details and pins</a>
+<a href="tooltips-and-previews.html">Tooltips and previews</a>
+<a href="filtering.html">Filtering</a>
+<a href="colors-and-sizes.html">Colors and sizes</a>
+<a href="palettes-and-gradients.html">Palettes and gradients</a>
+<a href="slicer.html">Slicer</a>
+<a href="point-arrangement.html">Point arrangement</a>
+<a href="lasso-selection.html">Lasso selection</a>
+<a href="nearest-neighbors.html">Nearest neighbors</a>
+<a href="snapshots.html">Snapshots and presets</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Figures</summary>
+<div>
+<a href="figures.html" aria-label="Overview of Figures">Overview</a>
+<a href="creating-figures.html">Creating figures</a>
+<a href="editing-plots.html">Editing plots</a>
+<a href="figure-layout.html">Page layout and text</a>
+<a href="markers-and-legends.html">Markers and legends</a>
+<a href="comparing-views.html">Comparing views</a>
+<a href="exporting-figures.html">Exporting figures</a>
+<a href="animations.html">Animations</a>
+</div>
+</details>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<details class="workspace-nav">
+<summary>Troubleshooting</summary>
+<div>
+<a href="troubleshooting.html" aria-label="Overview of Troubleshooting">Overview</a>
+<a href="startup-problems.html">Startup and projects</a>
+<a href="data-problems.html">Missing data and failed jobs</a>
+<a href="view-problems.html">Maps and exports</a>
+</div>
+</details>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide | <a href="assets.html">Media</a></p>
+<h1>Adding media</h1>
+<p class="lead">Register a file, folder or ZIP archive in Media so you can use its contents as model inputs or link them to existing Items.</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
+<a href="#add">Add a media source</a>
+<a href="#organize">Prepare a collection for matching</a>
+<a href="#text-files">Use text files as documents</a>
+</nav></details>
+
+<section id="add" data-pagefind-title="Add a media source">
+<h2>Add a media source</h2>
+<figure class="control-shot" data-pagefind-ignore><a data-control="media-import" class="image-link control-detail" data-pagefind-ignore href="assets/images/control-media-import-view.html" style="--w:646;--h:38;--x:0;--y:0;--source:1110" aria-label="Enlarge Import File... and Import Folder... on the Media Sources header"><img class="control-source" src="assets/images/media-overview.png" width="2220" height="680" alt="Import File... and Import Folder... on the Media Sources header" loading="lazy"><img class="annotations" src="assets/images/control-media-import-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>For a ZIP archive, use <strong>Import File...</strong>. For an unpacked directory, use <strong>Import Folder...</strong>.</figcaption></figure>
+<ol><li>Open <strong>Media</strong>.</li>
+<li>In <strong>Media Sources</strong>, use <strong>Import File...</strong> for a file or ZIP archive, or <strong>Import Folder...</strong> for a directory.</li>
+<li>If prompted, choose whether to register the source as image, video, audio or text.</li>
+<li>Wait for indexing to finish, then check the source’s asset count and status.</li></ol>
+<p>For a mixed collection, register the location again for each additional media type. Indexing alone creates no Items or metadata records. To start with one media type, <a href="running-models.html">run a compatible model</a> on the unlinked source.</p>
+</section>
+
+<section id="organize" data-pagefind-title="Prepare a collection for matching">
+<h2>Prepare a collection for matching</h2>
+<p>Before importing a large collection, organize a small sample with unique filenames. For example, keep your photographs in an <code>images</code> folder and a separate <code>catalogue.csv</code> containing their filenames or relative paths as identifiers. Register the images in <strong>Media</strong> and import the catalogue in <strong>Metadata</strong>. Once you import vectors or calculate embeddings successfully, link the catalogue records to the corresponding Items.</p>
+<p>Keep source locations stable while jobs are running. If you already have Items, <a href="linking-media.html#link">link the media</a> by relative path or identifier.</p>
+</section>
+
+<section id="text-files" data-pagefind-title="Use text files as documents">
+<h2>Use text files as documents</h2>
+<p>EIDORA reads each text file as one document, including CSV and JSONL files. To import rows and columns, <a href="importing-metadata.html#import">add a metadata table</a>. To calculate separate vectors, prepare separate documents.</p>
+<p>Text sources support UTF-8 and BOM-marked UTF-16 or UTF-32, up to two million characters per document. Extract text from PDF or Word files before adding it as text media.</p>
+</section>
+
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="assets.html" rel="prev"><span>Previous</span>Media</a>
+<a href="linking-media.html" rel="next"><span>Next</span>Linking media</a>
+</nav>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#add">Add a media source</a>
+<a href="#organize">Prepare a collection for matching</a>
+<a href="#text-files">Use text files as documents</a>
+</nav></aside>
+</div>
+</body>
+</html>

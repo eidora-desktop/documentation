@@ -28,15 +28,95 @@
 <a href="installation.html">Installation</a>
 <a href="quick-start.html">Quickstart</a>
 <p class="nav-caption">User guide</p>
-<a href="projects.html">Projects</a>
-<a href="assets.html">Media</a>
-<a href="embeddings.html">Embeddings</a>
-<a href="metadata.html">Metadata</a>
-<a href="discovery.html">Discovery</a>
-<a href="figures.html">Figures</a>
+<details class="workspace-nav">
+<summary>Projects</summary>
+<div>
+<a href="projects.html" aria-label="Overview of Projects">Overview</a>
+<a href="opening-projects.html">Create or open a project</a>
+<a href="saving-projects.html">Saving and backups</a>
+<a href="project-settings.html">Settings and storage</a>
+<a href="methods-and-citations.html">Methods and citations</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Media</summary>
+<div>
+<a href="assets.html" aria-label="Overview of Media">Overview</a>
+<a href="adding-media.html">Adding media</a>
+<a href="linking-media.html">Linking media</a>
+<a href="preview-assets.html">Preview Assets</a>
+<a href="managing-previews.html">Managing previews</a>
+<a href="media-sources.html">Managing sources</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Embeddings</summary>
+<div>
+<a href="embeddings.html" aria-label="Overview of Embeddings">Overview</a>
+<a href="model-zoo.html">Model Zoo</a>
+<a href="running-models.html">Running models</a>
+<a href="vector-data.html">Vector Data</a>
+<a href="importing-vectors.html">Importing vectors</a>
+<a href="exporting-vectors.html">Exporting vectors</a>
+<a href="dimensionality-reduction.html">Dimensionality reduction</a>
+<a href="clustering.html">Clustering</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Metadata</summary>
+<div>
+<a href="metadata.html" aria-label="Overview of Metadata">Overview</a>
+<a href="importing-metadata.html">Importing metadata</a>
+<a href="linking-records.html">Linking records</a>
+<a href="editing-metadata.html">Editing values</a>
+<a href="updating-metadata.html">Updating sources</a>
+<a href="metadata-groups.html">Groups and clusters</a>
+<a href="exporting-metadata.html">Exporting metadata</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Discovery</summary>
+<div>
+<a href="discovery.html" aria-label="Overview of Discovery">Overview</a>
+<a href="projections.html">Projections</a>
+<a href="canvas-tools.html">Canvas tools</a>
+<a href="layers-and-framing.html">Layers and framing</a>
+<a href="item-details.html">Item details and pins</a>
+<a href="tooltips-and-previews.html">Tooltips and previews</a>
+<a href="filtering.html">Filtering</a>
+<a href="colors-and-sizes.html">Colors and sizes</a>
+<a href="palettes-and-gradients.html">Palettes and gradients</a>
+<a href="slicer.html">Slicer</a>
+<a href="point-arrangement.html">Point arrangement</a>
+<a href="lasso-selection.html">Lasso selection</a>
+<a href="nearest-neighbors.html">Nearest neighbors</a>
+<a href="snapshots.html">Snapshots and presets</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Figures</summary>
+<div>
+<a href="figures.html" aria-label="Overview of Figures">Overview</a>
+<a href="creating-figures.html">Creating figures</a>
+<a href="editing-plots.html">Editing plots</a>
+<a href="figure-layout.html">Page layout and text</a>
+<a href="markers-and-legends.html">Markers and legends</a>
+<a href="comparing-views.html">Comparing views</a>
+<a href="exporting-figures.html">Exporting figures</a>
+<a href="animations.html">Animations</a>
+</div>
+</details>
 <p class="nav-caption">Help</p>
 <a href="glossary.html">Glossary</a>
-<a href="troubleshooting.html">Troubleshooting</a>
+<details class="workspace-nav">
+<summary>Troubleshooting</summary>
+<div>
+<a href="troubleshooting.html" aria-label="Overview of Troubleshooting">Overview</a>
+<a href="startup-problems.html">Startup and projects</a>
+<a href="data-problems.html">Missing data and failed jobs</a>
+<a href="view-problems.html">Maps and exports</a>
+</div>
+</details>
 </nav>
 </details>
 </aside>
@@ -58,18 +138,20 @@
 <section id="items" data-pagefind-title="When does something become an Item?">
 <h2>When does something become an Item?</h2>
 <p><strong>Only entries with a vector representation become Items for exploration.</strong> Registering media files or importing a metadata table does not create Items. Until vectors are calculated or imported, those entries do not appear in Discovery or in Metadata’s central <strong>Items</strong> tab.</p>
-<p>You can still inspect an imported metadata file in its own source tab. That source table and the Items table serve different purposes: the source contains descriptive records; Items contains the entries established by your vectors.</p><div class="table-scroll"><table><thead><tr><th scope="col">What you add</th><th scope="col">Where it appears</th><th scope="col">What happens next</th></tr></thead><tbody><tr><td>Original files</td><td>Media Sources</td><td>Calculate embeddings, or link the files to Items established by imported vectors.</td></tr><tr><td>A metadata table</td><td>Its own Metadata source tab</td><td>Match its records to Items using a shared identifier.</td></tr><tr><td>Calculated or imported vectors</td><td>Vector Data and the central Items table</td><td>Explore the represented Items in Discovery.</td></tr><tr><td>A Discovery snapshot</td><td>Snapshots, then Figures</td><td>Restore the view or compose an export.</td></tr></tbody></table></div><p>A project can contain several vector sets. Each set may represent a different subset of Items, and a projection shows only the items included in that projection. Linking more metadata does not add new points to an existing projection.</p>
+<p>You can still inspect an imported metadata file in its own source tab. The source table contains descriptive records. The Items table contains the entries established by your vectors.</p><div class="table-scroll"><table><thead><tr><th scope="col">What you add</th><th scope="col">Where it appears</th><th scope="col">What happens next</th></tr></thead><tbody><tr><td>Original files</td><td>Media Sources</td><td>Calculate embeddings, or link the files to Items established by imported vectors.</td></tr><tr><td>A metadata table</td><td>Its own Metadata source tab</td><td>Match its records to Items using a shared identifier.</td></tr><tr><td>Calculated or imported vectors</td><td>Vector Data and the central Items table</td><td>Explore the represented Items in Discovery.</td></tr><tr><td>A Discovery snapshot</td><td>Snapshots, then Figures</td><td>Restore the view or compose an export.</td></tr></tbody></table></div><p>A project can contain several vector sets. Each set may represent a different subset of Items, and a projection shows only the items included in that projection. Linking more metadata does not add new points to an existing projection.</p>
 </section>
 <section id="your-data" data-pagefind-title="Bring your own collection">
 <h2>Bring your own collection</h2>
 <p>Decide what one <strong>Item</strong> represents in your project. It might be a photograph, a face within it, or an image paired with a description. An Item can also have an imported vector without any media file.</p>
 <p>Use the same identifier for each work across your files, metadata and vectors. In <strong>MET_Example</strong>, <code>object_id</code> identifies the artwork and <code>image_filename</code> connects its catalogue entry to the image.</p>
-<ol><li><a href="projects.html#create">Create a project</a>.</li><li><a href="assets.html#add">Add media</a>, then <a href="embeddings.html#run">run a compatible model</a>. If you already have embeddings, <a href="embeddings.html#import">import those vectors</a> instead. These workflows create or match the Items used by the rest of the app.</li><li><a href="metadata.html#import">Import metadata</a> and link it to Items using a shared identifier. Link additional media sources when needed.</li><li><a href="discovery.html#projections">Create a projection</a>, explore it, and save useful views as snapshots.</li><li><a href="figures.html#create">Arrange snapshots into figures</a> or animations and export them.</li></ol>
+<ol><li><a href="opening-projects.html#create">Create a project</a>.</li><li><a href="adding-media.html#add">Add media</a>, then <a href="running-models.html">run a compatible model</a>. If you already have embeddings, <a href="importing-vectors.html">import those vectors</a> instead. These workflows create or match the Items used by the rest of the app.</li><li><a href="importing-metadata.html#import">Import metadata</a> and link it to Items using a shared identifier. Link additional media sources when needed.</li><li><a href="projections.html#projections">Create a projection</a>, explore it, and save useful views as snapshots.</li><li><a href="creating-figures.html#create">Arrange snapshots into figures</a> or animations and export them.</li></ol>
 <p>You can add media and metadata in either order. Imported records are available in their source tabs immediately. Only importing vectors or successfully calculating embeddings creates Items.</p>
 </section>
 <section id="workspaces" data-pagefind-title="Find your way around">
 <h2>Find your way around</h2>
-<div class="table-scroll"><table><thead><tr><th scope="col">Workspace</th><th scope="col">Use it to</th></tr></thead><tbody><tr><td>Media</td><td>Register original files, link them to items, and generate thumbnails, clips, or text excerpts.</td></tr><tr><td>Embeddings</td><td>Install models, calculate or import vectors, reduce their dimensions, and find clusters.</td></tr><tr><td>Metadata</td><td>Import descriptive tables, connect records to items, edit values, and manage groups.</td></tr><tr><td>Discovery</td><td>Explore projections, inspect items, filter and style the map, and save snapshots.</td></tr><tr><td>Figures</td><td>Compose saved views with captions and legends, then export still figures or animations.</td></tr></tbody></table></div><p>Use the workspace buttons in the application to move between these tasks. <strong>Discovery</strong> becomes available when the project has Items; <strong>Figures</strong> becomes available after you save a snapshot.</p>
+<p data-pagefind-ignore>In this guide, expand a workspace in the navigation to see its topics. On a narrow screen, open <strong>Contents</strong> first. Use <strong>On this page</strong> to jump to a section.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Workspace</th><th scope="col">Use it to</th></tr></thead><tbody><tr><td><a href="assets.html">Media</a></td><td>Register original files, link them to items, and generate thumbnails, clips, or text excerpts.</td></tr><tr><td><a href="embeddings.html">Embeddings</a></td><td>Install models, calculate or import vectors, reduce their dimensions, and find clusters.</td></tr><tr><td><a href="metadata.html">Metadata</a></td><td>Import descriptive tables, connect records to items, edit values, and manage groups.</td></tr><tr><td><a href="discovery.html">Discovery</a></td><td>Explore projections, inspect items, filter and style the map, and save snapshots.</td></tr><tr><td><a href="figures.html">Figures</a></td><td>Compose saved views with captions and legends, then export still figures or animations.</td></tr></tbody></table></div>
+<p>Use the workspace buttons in the application to move between these tasks. <strong>Discovery</strong> becomes available when the project has Items. <strong>Figures</strong> becomes available after you save a snapshot.</p>
 </section>
 <section id="about-guide" data-pagefind-title="About this guide">
 <h2>About this guide</h2>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introductory screenshots | EIDORA documentation review</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+body { font-size:16px; line-height:1.55 }
+main { max-width:1020px; margin:auto; padding:40px 32px 72px }
+header { border-top:4px solid var(--teal); padding-top:24px }
+header p:first-child, .top { font-size:13px; color:var(--muted) }
+nav { display:flex; flex-wrap:wrap; gap:8px 22px; padding:16px 0; border-block:1px solid var(--line); margin:26px 0; font-size:15px }
+h2 { margin-top:36px }
+h3 { margin:22px 0 10px }
+table { margin:12px 0 20px; table-layout:fixed; line-height:1.55 }
+th:first-child { width:24% }
+th:nth-child(2) { width:17% }
+td a { text-underline-offset:3px }
+tbody th { font-weight:550; background:white }
+td, th { padding:12px 10px; overflow-wrap:anywhere }
+small { font-size:13px; display:block; margin-top:6px }
+.status { font-weight:600; color:var(--teal); font-size:14px }
+.status.keep { font-weight:400; color:var(--muted) }
+ol { columns:2; column-gap:48px; margin-top:8px }
+ol li { margin:0 0 12px; break-inside:avoid; line-height:1.45 }
+li small { margin-top:3px }
+:target { scroll-margin-top:8px }
+tr:target th, tr:target td { background:var(--soft) }
+section { margin-top:28px }
+@media(max-width:690px) {
+main { padding:22px 18px 56px }
+ol { columns:1 }
+table,tbody,tr,td,tbody th { display:block; width:100% }
+thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+tr { border-top:1px solid var(--line); padding:14px 0 }
+tbody td,tbody th:first-child { padding:0; border:none; width:100%; text-align:left }
+tbody th { font-size:17px }
+tbody td:nth-child(2) { margin:3px 0 7px }
+}
+@media print { nav,.top { display:none } tr { break-inside:avoid } }
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+<p>EIDORA 0.3.2 | Editorial review | 11 December 2026</p>
+<h1>Where should I click first?</h1>
+<p class="lead">Use a small button or panel detail beside the first unfamiliar action. Keep larger screenshots next to the settings or results they explain.</p>
+<p>Of 56 guides, <strong>22 reuse existing images</strong>, <strong>17 use 11 new captures</strong> and <strong>17 keep their existing illustrations or text</strong>. The links in the table open the updated guides.</p>
+</header>
+<nav aria-label="Jump to a section"><a href="#captures">New captures</a>
+<a href="#getting-started">Getting started</a>
+<a href="#projects">Projects</a>
+<a href="#media">Media</a>
+<a href="#embeddings">Embeddings</a>
+<a href="#metadata">Metadata</a>
+<a href="#discovery">Discovery</a>
+<a href="#figures">Figures</a>
+<a href="#help">Help</a>
+</nav>
+<section id="captures">
+<h2>New captures</h2>
+<p>Shared menus use separate outlines for each task. The links below jump to the first use of each capture.</p>
+<h3>First round | Controls that are hidden or easy to confuse</h3><ol start="1">
+<li><a href="#guide-projects">Project name menu</a><small>Projects | Saving and backups | Methods and citations</small></li>
+<li><a href="#guide-linking-media">Media source before linking</a><small>Linking media</small></li>
+<li><a href="#guide-exporting-vectors">Completed vector card menu</a><small>Exporting vectors | Dimensionality reduction</small></li>
+<li><a href="#guide-linking-records">Source tab with linking available</a><small>Linking records</small></li>
+<li><a href="#guide-nearest-neighbors">Nearest Neighbors tab</a><small>Nearest neighbors</small></li>
+<li><a href="#guide-creating-figures">New figure choices</a><small>Creating figures | Animations</small></li>
+<li><a href="#guide-comparing-views">Two-column layout</a><small>Comparing views</small></li>
+</ol>
+<h3>Second round | Helpful if readers need more orientation</h3><ol start="8">
+<li><a href="#guide-project-settings">EIDORA menu</a><small>Settings and storage | Troubleshooting</small></li>
+<li><a href="#guide-vector-data">Vector card with Info selected</a><small>Vector Data</small></li>
+<li><a href="#guide-editing-metadata">Record menu for bulk edits</a><small>Editing values</small></li>
+<li><a href="#guide-updating-metadata">Metadata source tab menu</a><small>Updating sources | Exporting metadata</small></li>
+</ol>
+</section>
+<h2>Page-by-page review</h2>
+<p>Page titles open the relevant step. <strong>Reuse</strong> means moving an existing illustration or showing a smaller part of it. <strong>Keep</strong> means no extra visual. A capture number points to one shared view above.</p>
+<p>For example, the existing <a href="../assets/images/embeddings-overview-view.html">Embeddings overview</a> already contains both the Model Zoo button and the Clusters tab. The <a href="../assets/images/canvas-selection-view.html">Item selection button</a> can appear wherever that mode is the first step. Show each cue only once per task.</p>
+<section id="getting-started">
+<h2>Getting started</h2>
+<table aria-label="Getting started recommendations">
+<thead><tr><th scope="col">Guide</th><th scope="col">Illustration</th><th scope="col">What readers need to find</th></tr></thead>
+<tbody>
+<tr id="guide-index"><th scope="row"><a href="../index.html#start">Introduction</a></th><td><span class="status keep">Keep</span></td><td>Readers are choosing a workflow. The first controls appear in Quickstart and the workspace guides.</td></tr>
+<tr id="guide-installation"><th scope="row"><a href="../installation.html#download">Installation</a></th><td><span class="status keep">Keep</span></td><td>The platform table and download names are easier to follow across systems. An EIDORA window would only appear after installation.</td></tr>
+<tr id="guide-quick-start"><th scope="row"><a href="../quick-start.html#example">Quickstart</a></th><td><span class="status keep">Keep</span></td><td>The chooser, map with Pan and Item selection, and Snapshots panel already show each starting point.</td></tr>
+</tbody></table>
+<a class="top" href="#top">Back to top</a>
+</section>
+<section id="projects">
+<h2>Projects</h2>
+<table aria-label="Projects recommendations">
+<thead><tr><th scope="col">Guide</th><th scope="col">Illustration</th><th scope="col">What readers need to find</th></tr></thead>
+<tbody>
+<tr id="guide-projects"><th scope="row"><a href="../projects.html#controls">Projects</a></th><td><a class="status" href="#captures">Capture 1</a></td><td>Show the project name in the top bar with its menu open. Keep the workspace buttons in frame so readers can locate the menu from any workspace.<small><a href="../assets/images/control-project-name-view.html">See marked view</a></small></td></tr>
+<tr id="guide-opening-projects"><th scope="row"><a href="../opening-projects.html#create">Create or open a project</a></th><td><span class="status reuse">Reuse</span></td><td>Move the chooser to the first mention of <strong>New Project</strong>. It already shows <strong>Open Project…</strong> and <strong>Open</strong> for returning users. Use it once.<small><a href="../assets/images/project-chooser-view.html">See marked view</a></small></td></tr>
+<tr id="guide-saving-projects"><th scope="row"><a href="../saving-projects.html#bundle">Saving and backups</a></th><td><a class="status" href="#captures">Capture 1</a></td><td>Point to <strong>Export Bundle…</strong> under the project name where backups are explained. Keep routine saving and the occasional <strong>Retry Save</strong> in text.<small><a href="../assets/images/control-bundle-view.html">See marked view</a></small></td></tr>
+<tr id="guide-project-settings"><th scope="row"><a href="../project-settings.html#settings">Settings and storage</a></th><td><a class="status" href="#captures">Capture 8</a></td><td>Show the EIDORA menu button with <strong>Settings…</strong> visible. Keep the existing Storage screenshot next to the cleanup choices.<small><a href="../assets/images/control-settings-view.html">See marked view</a></small></td></tr>
+<tr id="guide-methods-and-citations"><th scope="row"><a href="../methods-and-citations.html#methods">Methods and citations</a></th><td><a class="status" href="#captures">Capture 1</a></td><td>Point to <strong>Methods &amp; Citations…</strong> under the project name. Readers need to find the report before the copy and export options matter.<small><a href="../assets/images/control-methods-view.html">See marked view</a></small></td></tr>
+</tbody></table>
+<a class="top" href="#top">Back to top</a>
+</section>
+<section id="media">
+<h2>Media</h2>
+<table aria-label="Media recommendations">
+<thead><tr><th scope="col">Guide</th><th scope="col">Illustration</th><th scope="col">What readers need to find</th></tr></thead>
+<tbody>
+<tr id="guide-assets"><th scope="row"><a href="../assets.html#start">Media</a></th><td><span class="status keep">Keep</span></td><td>The existing two-panel view already distinguishes original files from generated previews.</td></tr>
+<tr id="guide-adding-media"><th scope="row"><a href="../adding-media.html#add">Adding media</a></th><td><span class="status reuse">Reuse</span></td><td>Show the <strong>Media Sources</strong> header with <strong>Import File...</strong> and <strong>Import Folder...</strong> together. A ZIP uses the file button.<small><a href="../assets/images/control-media-import-view.html">See marked view</a></small></td></tr>
+<tr id="guide-linking-media"><th scope="row"><a href="../linking-media.html#link">Linking media</a></th><td><a class="status" href="#captures">Capture 2</a></td><td>Show a source with Items available and no matches yet. Mark <strong>Link...</strong>. Pair it with the existing linked row so readers see why the button changes to <strong>Create Previews…</strong>.<small><a href="../assets/images/control-link-media-view.html">Link media</a> | <a href="../assets/images/control-create-previews-view.html">Create previews</a></small></td></tr>
+<tr id="guide-preview-assets"><th scope="row"><a href="../preview-assets.html#previews">Preview Assets</a></th><td><span class="status reuse">Reuse</span></td><td>Show <strong>Create Previews…</strong> on the linked source row. Keep the existing settings dialog later, where readers choose how to size images.<small><a href="../assets/images/control-create-previews-view.html">See marked view</a></small></td></tr>
+<tr id="guide-managing-previews"><th scope="row"><a href="../managing-previews.html#manage-previews">Managing previews</a></th><td><span class="status reuse">Reuse</span></td><td>Show the expanded <strong>Preview Assets</strong> card, the disclosure arrow, results and its own options menu. The example is an image set. Avoid implying it has clip inspection.<small><a href="../assets/images/control-preview-card-view.html">See marked view</a></small></td></tr>
+<tr id="guide-media-sources"><th scope="row"><a href="../media-sources.html#maintain">Managing sources</a></th><td><span class="status reuse">Reuse</span></td><td>Mark the <strong>…</strong> on the source row, with the source name visible. This distinguishes it from the adjacent preview card’s menu.<small><a href="../assets/images/control-source-options-view.html">See marked view</a></small></td></tr>
+</tbody></table>
+<a class="top" href="#top">Back to top</a>
+</section>
+<section id="embeddings">
+<h2>Embeddings</h2>
+<table aria-label="Embeddings recommendations">
+<thead><tr><th scope="col">Guide</th><th scope="col">Illustration</th><th scope="col">What readers need to find</th></tr></thead>
+<tbody>
+<tr id="guide-embeddings"><th scope="row"><a href="../embeddings.html#choose-route">Embeddings</a></th><td><span class="status keep">Keep</span></td><td>The overview already shows both panels and an expanded vector card. Use details from it on the topic pages.</td></tr>
+<tr id="guide-model-zoo"><th scope="row"><a href="../model-zoo.html#models">Model Zoo</a></th><td><span class="status reuse">Reuse</span></td><td>Show the <strong>Models</strong> heading and <strong>Model Zoo...</strong> on its right, beside the first instruction. Keep the existing model browser for choosing a model.<small><a href="../assets/images/control-model-browser-view.html">See marked view</a></small></td></tr>
+<tr id="guide-running-models"><th scope="row"><a href="../running-models.html#run">Running models</a></th><td><span class="status reuse">Reuse</span></td><td>Keep one installed model name and its <strong>Run...</strong> button in view. This is the step before <strong>Run Model</strong> in the existing execution dialog.<small><a href="../assets/images/control-run-model-view.html">See marked view</a></small></td></tr>
+<tr id="guide-vector-data"><th scope="row"><a href="../vector-data.html#inspect">Vector Data</a></th><td><a class="status" href="#captures">Capture 9</a></td><td>Show an expanded completed card with <strong>Info</strong> selected, <strong>Vectors</strong> and <strong>Dimensions</strong> readable, and the neighboring <strong>Progress</strong> and <strong>Clusters</strong> tabs visible.<small><a href="../assets/images/control-vector-info-view.html">See marked view</a></small></td></tr>
+<tr id="guide-importing-vectors"><th scope="row"><a href="../importing-vectors.html#import">Importing vectors</a></th><td><span class="status reuse">Reuse</span></td><td>Mark <strong>Import…</strong> in the <strong>Vector Data</strong> header. Keep the card’s <strong>…</strong> below it for context so the two controls are easy to distinguish.<small><a href="../assets/images/control-vector-import-view.html">See marked view</a></small></td></tr>
+<tr id="guide-exporting-vectors"><th scope="row"><a href="../exporting-vectors.html#export">Exporting vectors</a></th><td><a class="status" href="#captures">Capture 3</a></td><td>Show the open <strong>…</strong> menu on a completed vector card. Mark <strong>Export Data…</strong>. Keep the existing format dialog beside its settings.<small><a href="../assets/images/control-vector-export-view.html">See marked view</a></small></td></tr>
+<tr id="guide-dimensionality-reduction"><th scope="row"><a href="../dimensionality-reduction.html#reduce">Dimensionality reduction</a></th><td><a class="status" href="#captures">Capture 3</a></td><td>On the same completed card menu, mark <strong>Reduce Dimensions…</strong>. The card title makes it clear which vectors will be reduced.<small><a href="../assets/images/control-reduce-view.html">See marked view</a></small></td></tr>
+<tr id="guide-clustering"><th scope="row"><a href="../clustering.html#clusters">Clustering</a></th><td><span class="status reuse">Reuse</span></td><td>Keep the vector set name, expansion arrow, selected <strong>Clusters</strong> tab and <strong>Add New...</strong> below the results. Mark the tab and button in click order. The tab is hidden during an active run.<small><a href="../assets/images/control-clusters-view.html">See marked view</a></small></td></tr>
+</tbody></table>
+<a class="top" href="#top">Back to top</a>
+</section>
+<section id="metadata">
+<h2>Metadata</h2>
+<table aria-label="Metadata recommendations">
+<thead><tr><th scope="col">Guide</th><th scope="col">Illustration</th><th scope="col">What readers need to find</th></tr></thead>
+<tbody>
+<tr id="guide-metadata"><th scope="row"><a href="../metadata.html#start">Metadata</a></th><td><span class="status keep">Keep</span></td><td>The existing view already locates the Items and source tabs, table and Groups panel.</td></tr>
+<tr id="guide-importing-metadata"><th scope="row"><a href="../importing-metadata.html#import">Importing metadata</a></th><td><span class="status reuse">Reuse</span></td><td>Show <strong>Add Files</strong> above the table with the tabs below it. Readers can see where a new source will appear.<small><a href="../assets/images/control-metadata-import-view.html">See marked view</a></small></td></tr>
+<tr id="guide-linking-records"><th scope="row"><a href="../linking-records.html#link">Linking records</a></th><td><a class="status" href="#captures">Capture 4</a></td><td>Select an imported source tab in a project with Items. Show <strong>Link...</strong> enabled beside <strong>Add Files</strong>. The current overview has <strong>Items</strong> selected and the button disabled.<small><a href="../assets/images/control-link-records-view.html">See marked view</a></small></td></tr>
+<tr id="guide-editing-metadata"><th scope="row"><a href="../editing-metadata.html#bulk">Editing values</a></th><td><a class="status" href="#captures">Capture 10</a></td><td>Show selected records with their right-click menu open at <strong>Set Value…</strong> and <strong>Assign Source…</strong>. Place this at bulk editing, where clicking a column heading would open a different menu.<small><a href="../assets/images/control-bulk-edit-view.html">See marked view</a></small></td></tr>
+<tr id="guide-updating-metadata"><th scope="row"><a href="../updating-metadata.html#correct">Updating sources</a></th><td><a class="status" href="#captures">Capture 11</a></td><td>Keep the selected source tab and its right-click menu in frame to locate <strong>Rename Table…</strong> and <strong>Unlink</strong>. Place it beside the tab actions. A revised file still goes through <strong>Add Files</strong>.<small><a href="../assets/images/control-source-tab-view.html">See marked view</a></small></td></tr>
+<tr id="guide-metadata-groups"><th scope="row"><a href="../metadata-groups.html#groups">Groups and clusters</a></th><td><span class="status reuse">Reuse</span></td><td>Show the <strong>Groups</strong> panel with <strong>Clusters</strong>, <strong>Manual</strong> and <strong>Nearest Neighbors</strong> in one strip. Include a projection and its child groups to explain the hierarchy.<small><a href="../assets/images/control-group-tabs-view.html">See marked view</a></small></td></tr>
+<tr id="guide-exporting-metadata"><th scope="row"><a href="../exporting-metadata.html#export">Exporting metadata</a></th><td><a class="status" href="#captures">Capture 11</a></td><td>Mark <strong>Export Table…</strong> in the source tab menu. Explain the separate <strong>Export…</strong> command on <strong>Items</strong> in text and retain the later group export preview.<small><a href="../assets/images/control-export-table-view.html">See marked view</a></small></td></tr>
+</tbody></table>
+<a class="top" href="#top">Back to top</a>
+</section>
+<section id="discovery">
+<h2>Discovery</h2>
+<table aria-label="Discovery recommendations">
+<thead><tr><th scope="col">Guide</th><th scope="col">Illustration</th><th scope="col">What readers need to find</th></tr></thead>
+<tbody>
+<tr id="guide-discovery"><th scope="row"><a href="../discovery.html#start">Discovery</a></th><td><span class="status keep">Keep</span></td><td>The existing map locates the left panels, canvas, Slicer and right panels together.</td></tr>
+<tr id="guide-projections"><th scope="row"><a href="../projections.html#projections">Projections</a></th><td><span class="status reuse">Reuse</span></td><td>Show the <strong>Projections</strong> list with <strong>add new</strong> underneath it. Leave just enough of the panel visible to distinguish it from <strong>Snapshots</strong>, which uses the same label.<small><a href="../assets/images/control-projection-view.html">See marked view</a></small></td></tr>
+<tr id="guide-canvas-tools"><th scope="row"><a href="../canvas-tools.html#find">Canvas tools</a></th><td><span class="status reuse">Reuse</span></td><td>Keep the four mode examples. Add the lower group of buttons beside the actions table for <strong>Fit canvas to items</strong>, <strong>Find item</strong>, <strong>Canvas background color</strong> and <strong>Quick canvas export</strong>. The full map already contains this strip.<small><a href="../assets/images/control-fit-view.html">Fit</a> | <a href="../assets/images/control-find-view.html">Find</a> | <a href="../assets/images/control-background-view.html">Background</a> | <a href="../assets/images/control-quick-export-view.html">Quick export</a></small></td></tr>
+<tr id="guide-layers-and-framing"><th scope="row"><a href="../layers-and-framing.html#layers">Layers and framing</a></th><td><span class="status keep">Keep</span></td><td>The existing close view shows the Layers bar in place above the map, including its arrows and camera controls.</td></tr>
+<tr id="guide-item-details"><th scope="row"><a href="../item-details.html#inspect">Item details and pins</a></th><td><span class="status reuse">Reuse</span></td><td>Put the <strong>Item selection</strong> button beside the first click instruction, using the same highlighted control as Canvas tools. The details and pin settings images can stay where they are.<small><a href="../assets/images/control-selection-view.html">See marked view</a></small></td></tr>
+<tr id="guide-tooltips-and-previews"><th scope="row"><a href="../tooltips-and-previews.html#tooltip-settings">Tooltips and previews</a></th><td><span class="status reuse">Reuse</span></td><td>Use a narrow strip of the Layers bar. Mark the small arrows beside <strong>Tooltip</strong> and <strong>Previews</strong> so readers can distinguish opening settings from toggling visibility.<small><a href="../assets/images/control-layer-settings-view.html">See marked view</a></small></td></tr>
+<tr id="guide-filtering"><th scope="row"><a href="../filtering.html#filters">Filtering</a></th><td><span class="status keep">Keep</span></td><td>The Simple and Advanced examples already show where rules start and how to apply them. Another panel overview would repeat them.</td></tr>
+<tr id="guide-colors-and-sizes"><th scope="row"><a href="../colors-and-sizes.html#appearance">Colors and sizes</a></th><td><span class="status keep">Keep</span></td><td>The existing view already shows <strong>Appearance</strong>, <strong>Points</strong>, <strong>Fill Color</strong> and <strong>Mapped</strong> alongside the result.</td></tr>
+<tr id="guide-palettes-and-gradients"><th scope="row"><a href="../palettes-and-gradients.html#palettes">Palettes and gradients</a></th><td><span class="status reuse">Reuse</span></td><td>Keep the bottom of the color table and the palette button beneath it. Point to the small picker icon. The existing example uses categories, so keep numeric gradient editing separate.<small><a href="../assets/images/control-palette-view.html">See marked view</a></small></td></tr>
+<tr id="guide-slicer"><th scope="row"><a href="../slicer.html#slicer">Slicer</a></th><td><span class="status keep">Keep</span></td><td>The full Slicer strip already identifies the interval controls, with the field and playback controls in the same row.</td></tr>
+<tr id="guide-point-arrangement"><th scope="row"><a href="../point-arrangement.html#transform">Point arrangement</a></th><td><span class="status reuse">Reuse</span></td><td>Show <strong>Transform</strong> with <strong>Snap To Grid</strong> and <strong>No Overlap</strong>. Mark the two play buttons that apply each arrangement.<small><a href="../assets/images/control-transform-view.html">See marked view</a></small></td></tr>
+<tr id="guide-lasso-selection"><th scope="row"><a href="../lasso-selection.html#groups">Lasso selection</a></th><td><span class="status reuse">Reuse</span></td><td>Put the <strong>Lasso selection</strong> button at the first instruction. Keep the existing polygon and handles illustration for refining a saved area.<small><a href="../assets/images/control-lasso-view.html">See marked view</a></small></td></tr>
+<tr id="guide-nearest-neighbors"><th scope="row"><a href="../nearest-neighbors.html#neighbors">Nearest neighbors</a></th><td><a class="status" href="#captures">Capture 5</a></td><td>Reuse the small <strong>Item selection</strong> button at the first step. Then show <strong>Nearest Neighbors</strong> open in the Item dialog, with the vector selector, <strong>Visible items only</strong> and <strong>Save as Group…</strong> in context.<small><a href="../assets/images/control-selection-view.html">Selection</a> | <a href="../assets/images/control-neighbors-view.html">Neighbors</a></small></td></tr>
+<tr id="guide-snapshots"><th scope="row"><a href="../snapshots.html#snapshots">Snapshots and presets</a></th><td><span class="status keep">Keep</span></td><td>The current panel already marks <strong>add new</strong>, the saved snapshot and <strong>update</strong>. The difference between creating and overwriting is visible.</td></tr>
+</tbody></table>
+<a class="top" href="#top">Back to top</a>
+</section>
+<section id="figures">
+<h2>Figures</h2>
+<table aria-label="Figures recommendations">
+<thead><tr><th scope="col">Guide</th><th scope="col">Illustration</th><th scope="col">What readers need to find</th></tr></thead>
+<tbody>
+<tr id="guide-figures"><th scope="row"><a href="../figures.html#start">Figures</a></th><td><span class="status keep">Keep</span></td><td>The overview already connects the source list, plot, Presets and Figure Settings.</td></tr>
+<tr id="guide-creating-figures"><th scope="row"><a href="../creating-figures.html#create">Creating figures</a></th><td><a class="status" href="#captures">Capture 6</a></td><td>Show the <strong>+</strong> tab and <strong>create new figure</strong> choices together. Readers can distinguish <strong>journal / publication</strong>, <strong>presentation</strong> and <strong>animation</strong> before placing a snapshot.<small><a href="../assets/images/control-still-figure-view.html">See marked view</a></small></td></tr>
+<tr id="guide-editing-plots"><th scope="row"><a href="../editing-plots.html#edit-plots">Editing plots</a></th><td><span class="status reuse">Reuse</span></td><td>Show the plot corner with <strong>Presets</strong> open and <strong>Source snapshot</strong> visible. The button appears on hover and changes just this plot.<small><a href="../assets/images/control-presets-view.html">See marked view</a></small></td></tr>
+<tr id="guide-figure-layout"><th scope="row"><a href="../figure-layout.html#layout">Page layout and text</a></th><td><span class="status keep">Keep</span></td><td>The existing Figure Settings panel already shows the selected Layout tab, the other tabs and the apply control.</td></tr>
+<tr id="guide-markers-and-legends"><th scope="row"><a href="../markers-and-legends.html#markers-legends">Markers and legends</a></th><td><span class="status reuse">Reuse</span></td><td>Use only the <strong>Figure Settings</strong> tab strip. Mark <strong>Markers</strong> and <strong>Legend</strong> so readers can locate them without scanning the Layout options.<small><a href="../assets/images/control-figure-tabs-view.html">See marked view</a></small></td></tr>
+<tr id="guide-comparing-views"><th scope="row"><a href="../comparing-views.html#comparison">Comparing views</a></th><td><a class="status" href="#captures">Capture 7</a></td><td>Show <strong>Layout</strong> with <strong>columns</strong> set to 2 and <strong>apply</strong> marked. EIDORA 0.3.2 uses the <strong>+</strong> tab to create a separate figure.<small><a href="../assets/images/control-comparison-view.html">See marked view</a></small></td></tr>
+<tr id="guide-exporting-figures"><th scope="row"><a href="../exporting-figures.html#export">Exporting figures</a></th><td><span class="status reuse">Reuse</span></td><td>Show the bottom of <strong>Figure Settings</strong> with <strong>apply</strong> and <strong>export</strong> together. This distinguishes page export from Quick canvas export.<small><a href="../assets/images/control-export-figure-view.html">See marked view</a></small></td></tr>
+<tr id="guide-animations"><th scope="row"><a href="../animations.html#animation">Animations</a></th><td><a class="status" href="#captures">Capture 6</a></td><td>Reuse the creation choices with <strong>animation</strong> marked. Keep the existing timeline example next to frame order and playback.<small><a href="../assets/images/control-animation-view.html">See marked view</a></small></td></tr>
+</tbody></table>
+<a class="top" href="#top">Back to top</a>
+</section>
+<section id="help">
+<h2>Help</h2>
+<table aria-label="Help recommendations">
+<thead><tr><th scope="col">Guide</th><th scope="col">Illustration</th><th scope="col">What readers need to find</th></tr></thead>
+<tbody>
+<tr id="guide-glossary"><th scope="row"><a href="../glossary.html#collection">Glossary</a></th><td><span class="status keep">Keep</span></td><td>Definitions are the task here. Keep the glossary easy to scan.</td></tr>
+<tr id="guide-troubleshooting"><th scope="row"><a href="../troubleshooting.html#report">Troubleshooting</a></th><td><a class="status" href="#captures">Capture 8</a></td><td>In the problem report section only, point to <strong>Diagnostics…</strong> in the EIDORA menu. Keep the report itself out of the image.<small><a href="../assets/images/control-diagnostics-view.html">See marked view</a></small></td></tr>
+<tr id="guide-startup-problems"><th scope="row"><a href="../startup-problems.html#installation">Startup and projects</a></th><td><span class="status keep">Keep</span></td><td>Symptoms span several platforms and startup states. The linked installation and project instructions already provide the relevant context.</td></tr>
+<tr id="guide-data-problems"><th scope="row"><a href="../data-problems.html#items">Missing data and failed jobs</a></th><td><span class="status keep">Keep</span></td><td>The symptoms have different causes. A single screenshot could suggest an empty Items table always means an import failed.</td></tr>
+<tr id="guide-view-problems"><th scope="row"><a href="../view-problems.html#canvas">Maps and exports</a></th><td><span class="status reuse">Reuse</span></td><td>Show the <strong>Fit canvas to items</strong> button beside the first blank-map check. Reuse the lower toolbar strip proposed for Canvas tools.<small><a href="../assets/images/control-fit-view.html">See marked view</a></small></td></tr>
+</tbody></table>
+<a class="top" href="#top">Back to top</a>
+</section>
+<footer class="footer">EIDORA | Local review only | 11 new captures | 40 focused views</footer>
+</main>
+</body>
+</html>

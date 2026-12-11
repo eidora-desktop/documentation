@@ -1,5 +1,71 @@
 [
-  {"title": "Getting started", "pages": [["index.html", "Introduction"], ["installation.html", "Installation"], ["quick-start.html", "Quickstart"]]},
-  {"title": "User guide", "pages": [["projects.html", "Projects"], ["assets.html", "Media"], ["embeddings.html", "Embeddings"], ["metadata.html", "Metadata"], ["discovery.html", "Discovery"], ["figures.html", "Figures"]]},
-  {"title": "Help", "pages": [["glossary.html", "Glossary"], ["troubleshooting.html", "Troubleshooting"]]}
+  {"title": "Getting started", "pages": [
+    ["index.html", "Introduction"],
+    ["installation.html", "Installation"],
+    ["quick-start.html", "Quickstart"]
+  ]},
+  {"title": "User guide", "pages": [
+    ["projects.html", "Projects", [
+      ["opening-projects.html", "Create or open a project"],
+      ["saving-projects.html", "Saving and backups"],
+      ["project-settings.html", "Settings and storage"],
+      ["methods-and-citations.html", "Methods and citations"]
+    ]],
+    ["assets.html", "Media", [
+      ["adding-media.html", "Adding media"],
+      ["linking-media.html", "Linking media"],
+      ["preview-assets.html", "Preview Assets"],
+      ["managing-previews.html", "Managing previews"],
+      ["media-sources.html", "Managing sources"]
+    ]],
+    ["embeddings.html", "Embeddings", [
+      ["model-zoo.html", "Model Zoo"],
+      ["running-models.html", "Running models"],
+      ["vector-data.html", "Vector Data"],
+      ["importing-vectors.html", "Importing vectors"],
+      ["exporting-vectors.html", "Exporting vectors"],
+      ["dimensionality-reduction.html", "Dimensionality reduction"],
+      ["clustering.html", "Clustering"]
+    ]],
+    ["metadata.html", "Metadata", [
+      ["importing-metadata.html", "Importing metadata"],
+      ["linking-records.html", "Linking records"],
+      ["editing-metadata.html", "Editing values"],
+      ["updating-metadata.html", "Updating sources"],
+      ["metadata-groups.html", "Groups and clusters"],
+      ["exporting-metadata.html", "Exporting metadata"]
+    ]],
+    ["discovery.html", "Discovery", [
+      ["projections.html", "Projections"],
+      ["canvas-tools.html", "Canvas tools"],
+      ["layers-and-framing.html", "Layers and framing"],
+      ["item-details.html", "Item details and pins"],
+      ["tooltips-and-previews.html", "Tooltips and previews"],
+      ["filtering.html", "Filtering"],
+      ["colors-and-sizes.html", "Colors and sizes"],
+      ["palettes-and-gradients.html", "Palettes and gradients"],
+      ["slicer.html", "Slicer"],
+      ["point-arrangement.html", "Point arrangement"],
+      ["lasso-selection.html", "Lasso selection"],
+      ["nearest-neighbors.html", "Nearest neighbors"],
+      ["snapshots.html", "Snapshots and presets"]
+    ]],
+    ["figures.html", "Figures", [
+      ["creating-figures.html", "Creating figures"],
+      ["editing-plots.html", "Editing plots"],
+      ["figure-layout.html", "Page layout and text"],
+      ["markers-and-legends.html", "Markers and legends"],
+      ["comparing-views.html", "Comparing views"],
+      ["exporting-figures.html", "Exporting figures"],
+      ["animations.html", "Animations"]
+    ]]
+  ]},
+  {"title": "Help", "pages": [
+    ["glossary.html", "Glossary"],
+    ["troubleshooting.html", "Troubleshooting", [
+      ["startup-problems.html", "Startup and projects"],
+      ["data-problems.html", "Missing data and failed jobs"],
+      ["view-problems.html", "Maps and exports"]
+    ]]
+  ]}
 ]

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build an animated GIF from a sequence of Discovery snapshots or a saved Slicer configuration.">
+<title>Animations | Figures | EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt="" width="32" height="32"><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quickstart</a>
+<p class="nav-caption">User guide</p>
+<details class="workspace-nav">
+<summary>Projects</summary>
+<div>
+<a href="projects.html" aria-label="Overview of Projects">Overview</a>
+<a href="opening-projects.html">Create or open a project</a>
+<a href="saving-projects.html">Saving and backups</a>
+<a href="project-settings.html">Settings and storage</a>
+<a href="methods-and-citations.html">Methods and citations</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Media</summary>
+<div>
+<a href="assets.html" aria-label="Overview of Media">Overview</a>
+<a href="adding-media.html">Adding media</a>
+<a href="linking-media.html">Linking media</a>
+<a href="preview-assets.html">Preview Assets</a>
+<a href="managing-previews.html">Managing previews</a>
+<a href="media-sources.html">Managing sources</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Embeddings</summary>
+<div>
+<a href="embeddings.html" aria-label="Overview of Embeddings">Overview</a>
+<a href="model-zoo.html">Model Zoo</a>
+<a href="running-models.html">Running models</a>
+<a href="vector-data.html">Vector Data</a>
+<a href="importing-vectors.html">Importing vectors</a>
+<a href="exporting-vectors.html">Exporting vectors</a>
+<a href="dimensionality-reduction.html">Dimensionality reduction</a>
+<a href="clustering.html">Clustering</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Metadata</summary>
+<div>
+<a href="metadata.html" aria-label="Overview of Metadata">Overview</a>
+<a href="importing-metadata.html">Importing metadata</a>
+<a href="linking-records.html">Linking records</a>
+<a href="editing-metadata.html">Editing values</a>
+<a href="updating-metadata.html">Updating sources</a>
+<a href="metadata-groups.html">Groups and clusters</a>
+<a href="exporting-metadata.html">Exporting metadata</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Discovery</summary>
+<div>
+<a href="discovery.html" aria-label="Overview of Discovery">Overview</a>
+<a href="projections.html">Projections</a>
+<a href="canvas-tools.html">Canvas tools</a>
+<a href="layers-and-framing.html">Layers and framing</a>
+<a href="item-details.html">Item details and pins</a>
+<a href="tooltips-and-previews.html">Tooltips and previews</a>
+<a href="filtering.html">Filtering</a>
+<a href="colors-and-sizes.html">Colors and sizes</a>
+<a href="palettes-and-gradients.html">Palettes and gradients</a>
+<a href="slicer.html">Slicer</a>
+<a href="point-arrangement.html">Point arrangement</a>
+<a href="lasso-selection.html">Lasso selection</a>
+<a href="nearest-neighbors.html">Nearest neighbors</a>
+<a href="snapshots.html">Snapshots and presets</a>
+</div>
+</details>
+<details class="workspace-nav" open>
+<summary>Figures</summary>
+<div>
+<a href="figures.html" aria-label="Overview of Figures">Overview</a>
+<a href="creating-figures.html">Creating figures</a>
+<a href="editing-plots.html">Editing plots</a>
+<a href="figure-layout.html">Page layout and text</a>
+<a href="markers-and-legends.html">Markers and legends</a>
+<a href="comparing-views.html">Comparing views</a>
+<a href="exporting-figures.html">Exporting figures</a>
+<a href="animations.html" aria-current="page">Animations</a>
+</div>
+</details>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<details class="workspace-nav">
+<summary>Troubleshooting</summary>
+<div>
+<a href="troubleshooting.html" aria-label="Overview of Troubleshooting">Overview</a>
+<a href="startup-problems.html">Startup and projects</a>
+<a href="data-problems.html">Missing data and failed jobs</a>
+<a href="view-problems.html">Maps and exports</a>
+</div>
+</details>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide | <a href="figures.html">Figures</a></p>
+<h1>Animations</h1>
+<p class="lead">Build an animated GIF from a sequence of Discovery snapshots or a saved Slicer configuration.</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
+<a href="#animation">Create an animation</a>
+<a href="#frames">Preview and edit frames</a>
+<a href="#gif">Export and check the GIF</a>
+</nav></details>
+
+<section id="animation" data-pagefind-title="Create an animation">
+<h2>Create an animation</h2>
+<p>Start with a <a href="snapshots.html#snapshots">saved snapshot</a>. In <strong>Figures</strong>, choose <strong>animation</strong> under <strong>create new figure</strong>.</p>
+<figure class="control-shot" data-pagefind-ignore><a data-control="animation" class="image-link control-detail" data-pagefind-ignore href="assets/images/control-animation-view.html" style="--w:524;--h:284;--x:0;--y:0;--source:524" aria-label="Enlarge The plus tab and the animation choice at the right of create new figure"><img class="control-source" src="assets/images/new-figure.png" width="1048" height="568" alt="The plus tab and the animation choice at the right of create new figure" loading="lazy"><img class="annotations" src="assets/images/control-animation-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>Choose <strong>animation</strong> on the right to open a timeline.</figcaption></figure>
+<ol>
+<li>Drag snapshots into the timeline in the desired order. For a Slicer sequence, add a base snapshot and use the option to import a Slicer preset. You can also start from <strong>Create Animation…</strong> in Discovery’s Slicer menu.</li>
+<li>Reorder the frames and set the time between them in milliseconds. Choose <strong>from start</strong> to loop, <strong>ping pong</strong> to reverse at the ends, or <strong>play once</strong>.</li>
+<li>Preview the sequence. Use <strong>apply changes to all frames</strong> deliberately when a style change should affect the whole animation.</li>
+</ol>
+<figure class="screenshot timeline-image" style="--image-width:787px;--image-height:151px"><a class="image-link" href="assets/images/animation-timeline-view.html" aria-label="Enlarge: Animation timeline with All Items, Painting, and Color print frames, a 600 ms interval, and from start repeat mode."><img src="assets/images/animation-timeline.png" width="1574" height="302" alt="Animation timeline with All Items, Painting, and Color print frames, a 600 ms interval, and from start repeat mode." loading="lazy"><img class="annotations" src="assets/images/animation-timeline-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>The first frame shows all MET artworks. The next two highlight paintings and color prints in turn. Select the image to enlarge.</figcaption></figure>
+<ol class="image-key"><li>Drag frames to change their order. Select one to inspect it in the main preview.</li>
+<li>Set the time between frames. This example uses 600 ms.</li>
+<li>Choose <strong>from start</strong>, <strong>ping pong</strong>, or <strong>play once</strong>.</li></ol>
+</section>
+
+<section id="frames" data-pagefind-title="Preview and edit frames">
+<h2>Preview and edit frames</h2>
+<p>Use the playback button to advance through the timeline automatically. Click it again to pause. Previous/next controls inspect adjacent frames without changing their order.</p>
+<p>Edits can stay on a single frame. Choose <strong>apply changes to all frames</strong> to copy the selected frame’s pin and display settings across the sequence. Review the other frames afterward, especially if they use different filters or styles.</p>
+<p>This control appears when applicable edits are available and may be unavailable while previews are being prepared. Changing thumbnail size affects only the timeline display.</p>
+</section>
+
+<section id="gif" data-pagefind-title="Export and check the GIF">
+<h2>Export and check the GIF</h2>
+<p>Click <strong>export</strong>. In <strong>Export Animated GIF</strong>, choose the destination, dimensions, quality, and optional dithering, then click <strong>Export GIF</strong>.</p>
+<p>The timeline preview can use reduced quality for responsiveness. Export prepares full-quality frames before encoding, so it may take longer than playback. GIF quality controls palette size. Dithering can smooth gradients at the cost of a more textured appearance.</p>
+<p>Review the exported GIF from beginning to end. Check that labels stay readable and that the framing and scale stay consistent across the views you want to compare.</p>
+<p>If the file stays on one frame, <a href="view-problems.html#gif-playback">check the export route and playback mode</a>.</p>
+</section>
+
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="exporting-figures.html" rel="prev"><span>Previous</span>Exporting figures</a>
+<a href="glossary.html" rel="next"><span>Next</span>Glossary</a>
+</nav>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#animation">Create an animation</a>
+<a href="#frames">Preview and edit frames</a>
+<a href="#gif">Export and check the GIF</a>
+</nav></aside>
+</div>
+</body>
+</html>

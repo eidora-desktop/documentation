@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Inspect a vector set, recover an interrupted run, compare results and manage saved vector data.">
+<title>Vector Data | Embeddings | EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt="" width="32" height="32"><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quickstart</a>
+<p class="nav-caption">User guide</p>
+<details class="workspace-nav">
+<summary>Projects</summary>
+<div>
+<a href="projects.html" aria-label="Overview of Projects">Overview</a>
+<a href="opening-projects.html">Create or open a project</a>
+<a href="saving-projects.html">Saving and backups</a>
+<a href="project-settings.html">Settings and storage</a>
+<a href="methods-and-citations.html">Methods and citations</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Media</summary>
+<div>
+<a href="assets.html" aria-label="Overview of Media">Overview</a>
+<a href="adding-media.html">Adding media</a>
+<a href="linking-media.html">Linking media</a>
+<a href="preview-assets.html">Preview Assets</a>
+<a href="managing-previews.html">Managing previews</a>
+<a href="media-sources.html">Managing sources</a>
+</div>
+</details>
+<details class="workspace-nav" open>
+<summary>Embeddings</summary>
+<div>
+<a href="embeddings.html" aria-label="Overview of Embeddings">Overview</a>
+<a href="model-zoo.html">Model Zoo</a>
+<a href="running-models.html">Running models</a>
+<a href="vector-data.html" aria-current="page">Vector Data</a>
+<a href="importing-vectors.html">Importing vectors</a>
+<a href="exporting-vectors.html">Exporting vectors</a>
+<a href="dimensionality-reduction.html">Dimensionality reduction</a>
+<a href="clustering.html">Clustering</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Metadata</summary>
+<div>
+<a href="metadata.html" aria-label="Overview of Metadata">Overview</a>
+<a href="importing-metadata.html">Importing metadata</a>
+<a href="linking-records.html">Linking records</a>
+<a href="editing-metadata.html">Editing values</a>
+<a href="updating-metadata.html">Updating sources</a>
+<a href="metadata-groups.html">Groups and clusters</a>
+<a href="exporting-metadata.html">Exporting metadata</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Discovery</summary>
+<div>
+<a href="discovery.html" aria-label="Overview of Discovery">Overview</a>
+<a href="projections.html">Projections</a>
+<a href="canvas-tools.html">Canvas tools</a>
+<a href="layers-and-framing.html">Layers and framing</a>
+<a href="item-details.html">Item details and pins</a>
+<a href="tooltips-and-previews.html">Tooltips and previews</a>
+<a href="filtering.html">Filtering</a>
+<a href="colors-and-sizes.html">Colors and sizes</a>
+<a href="palettes-and-gradients.html">Palettes and gradients</a>
+<a href="slicer.html">Slicer</a>
+<a href="point-arrangement.html">Point arrangement</a>
+<a href="lasso-selection.html">Lasso selection</a>
+<a href="nearest-neighbors.html">Nearest neighbors</a>
+<a href="snapshots.html">Snapshots and presets</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Figures</summary>
+<div>
+<a href="figures.html" aria-label="Overview of Figures">Overview</a>
+<a href="creating-figures.html">Creating figures</a>
+<a href="editing-plots.html">Editing plots</a>
+<a href="figure-layout.html">Page layout and text</a>
+<a href="markers-and-legends.html">Markers and legends</a>
+<a href="comparing-views.html">Comparing views</a>
+<a href="exporting-figures.html">Exporting figures</a>
+<a href="animations.html">Animations</a>
+</div>
+</details>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<details class="workspace-nav">
+<summary>Troubleshooting</summary>
+<div>
+<a href="troubleshooting.html" aria-label="Overview of Troubleshooting">Overview</a>
+<a href="startup-problems.html">Startup and projects</a>
+<a href="data-problems.html">Missing data and failed jobs</a>
+<a href="view-problems.html">Maps and exports</a>
+</div>
+</details>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide | <a href="embeddings.html">Embeddings</a></p>
+<h1>Vector Data</h1>
+<p class="lead">In <strong>Embeddings</strong>, the <strong>Vector Data</strong> panel shows a card for each import, model run or reduction. Expand a card to check its progress and see which Items it represents.</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
+<a href="#inspect">Read a vector card</a>
+<a href="#resume">Resume, retry or repeat a run</a>
+<a href="#compare">Compare vector sets</a>
+<a href="#manage">Manage saved vectors</a>
+</nav></details>
+
+<section id="inspect" data-pagefind-title="Read a vector card">
+<h2>Read a vector card</h2>
+<p>Start with <strong>Info</strong> on a completed card. Check <strong>Vectors</strong> for the number of Items represented and <strong>Dimensions</strong> for the number of values per vector. The Item count applies to this set and can be smaller than the project total.</p>
+<figure class="control-shot" data-pagefind-ignore><a data-control="vector-info" class="image-link control-detail" data-pagefind-ignore href="assets/images/control-vector-info-view.html" style="--w:719;--h:287;--x:0;--y:0;--source:719" aria-label="Enlarge Info tab on the expanded card showing 5,400 vectors and 384 dimensions"><img class="control-source" src="assets/images/vector-info.png" width="1438" height="574" alt="Info tab on the expanded card showing 5,400 vectors and 384 dimensions" loading="lazy"><img class="annotations" src="assets/images/control-vector-info-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>This set contains 5,400 vectors. Each vector has 384 values.</figcaption></figure>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Tab</th><th scope="col">What to check</th></tr></thead>
+<tbody>
+<tr><td><strong>Progress</strong></td><td>Read the current stage, processing report and execution notes. Look here for the reason a run paused or failed.</td></tr>
+<tr><td><strong>Info</strong></td><td>Expand the rows to inspect precision, normalization, storage and how the vectors were produced.</td></tr>
+<tr><td><strong>Clusters</strong></td><td>Inspect saved groups and parameters, or choose <strong>Add New...</strong> to <a href="clustering.html">run a clustering</a>. These controls may be unavailable until the vectors are ready.</td></tr>
+</tbody></table></div>
+<p>If you have no cards yet, <a href="running-models.html">run a model</a> or <a href="importing-vectors.html">import existing vectors</a>. The <a href="embeddings.html#panels">workspace overview</a> shows an expanded card.</p>
+</section>
+
+<section id="resume" data-pagefind-title="Resume, retry or repeat a run">
+<h2>Resume, retry or repeat a run</h2>
+<p>The available controls depend on the job and its state. Check <strong>Progress</strong> and <a href="data-problems.html#jobs">resolve any reported problem</a> first.</p>
+<ul>
+<li>Use <strong>Pause</strong> during a model run when available. Choose <strong>Resume</strong> to continue from a usable checkpoint.</li>
+<li>Use <strong>Retry…</strong> to reopen unsuccessful work when you cannot resume it. A failed or cancelled reduction also offers <strong>Dismiss</strong>, which leaves the source vectors in place.</li>
+<li>Choose <strong>Run Again…</strong> on a completed model run or reduction to review its saved inputs and settings before repeating it. The original inputs must still be available.</li>
+</ul>
+<p>For an active reduction, <strong>Cancel</strong> stops the job. You cannot pause a reduction and resume it later.</p>
+</section>
+
+<section id="compare" data-pagefind-title="Compare vector sets">
+<h2>Compare vector sets</h2>
+<p>To compare two models, use the same inputs and give each output a distinct name. A media run can reuse existing Item links. For imported vectors, <a href="importing-vectors.html#identifiers">check the identifiers</a> so that the second set matches the same Items.</p>
+<ol>
+<li>Compare counts and dimensions under <strong>Info</strong>. Verify the sets cover the Items you want to compare, even if the counts match.</li>
+<li><a href="projections.html#projections">Create a projection</a> for each set. Use the same filters and comparable settings, then <a href="snapshots.html#snapshots">save named snapshots</a>.</li>
+<li>Compare which Items appear together and what their metadata has in common. Positions can shift between independently calculated maps.</li>
+</ol>
+<p>For a <a href="nearest-neighbors.html#neighbors">nearest-neighbor search</a>, check the selected vector set. It can differ from the one used to draw the projection.</p>
+</section>
+
+<section id="manage" data-pagefind-title="Manage saved vectors">
+<h2>Manage saved vectors</h2>
+<p>Open the card’s options menu. Use <strong>Rename…</strong> to distinguish results and <strong>Methods &amp; Citations…</strong> to inspect the saved calculation history.</p>
+<p>Choose <a href="exporting-vectors.html"><strong>Export Data…</strong></a> to save a copy outside the project or <a href="dimensionality-reduction.html"><strong>Reduce Dimensions…</strong></a> to create a smaller vector set.</p>
+<p><strong>Remove…</strong> deletes the saved vector data. The project keeps its Items and original media. Before confirming, check whether you need the set to repeat a calculation.</p>
+</section>
+
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="running-models.html" rel="prev"><span>Previous</span>Running models</a>
+<a href="importing-vectors.html" rel="next"><span>Next</span>Importing vectors</a>
+</nav>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#inspect">Read a vector card</a>
+<a href="#resume">Resume, retry or repeat a run</a>
+<a href="#compare">Compare vector sets</a>
+<a href="#manage">Manage saved vectors</a>
+</nav></aside>
+</div>
+</body>
+</html>

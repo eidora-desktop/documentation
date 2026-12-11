@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Choose a model for your media, install it from the Model Zoo, and manage installed models.">
+<title>Model Zoo | Embeddings | EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt="" width="32" height="32"><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quickstart</a>
+<p class="nav-caption">User guide</p>
+<details class="workspace-nav">
+<summary>Projects</summary>
+<div>
+<a href="projects.html" aria-label="Overview of Projects">Overview</a>
+<a href="opening-projects.html">Create or open a project</a>
+<a href="saving-projects.html">Saving and backups</a>
+<a href="project-settings.html">Settings and storage</a>
+<a href="methods-and-citations.html">Methods and citations</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Media</summary>
+<div>
+<a href="assets.html" aria-label="Overview of Media">Overview</a>
+<a href="adding-media.html">Adding media</a>
+<a href="linking-media.html">Linking media</a>
+<a href="preview-assets.html">Preview Assets</a>
+<a href="managing-previews.html">Managing previews</a>
+<a href="media-sources.html">Managing sources</a>
+</div>
+</details>
+<details class="workspace-nav" open>
+<summary>Embeddings</summary>
+<div>
+<a href="embeddings.html" aria-label="Overview of Embeddings">Overview</a>
+<a href="model-zoo.html" aria-current="page">Model Zoo</a>
+<a href="running-models.html">Running models</a>
+<a href="vector-data.html">Vector Data</a>
+<a href="importing-vectors.html">Importing vectors</a>
+<a href="exporting-vectors.html">Exporting vectors</a>
+<a href="dimensionality-reduction.html">Dimensionality reduction</a>
+<a href="clustering.html">Clustering</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Metadata</summary>
+<div>
+<a href="metadata.html" aria-label="Overview of Metadata">Overview</a>
+<a href="importing-metadata.html">Importing metadata</a>
+<a href="linking-records.html">Linking records</a>
+<a href="editing-metadata.html">Editing values</a>
+<a href="updating-metadata.html">Updating sources</a>
+<a href="metadata-groups.html">Groups and clusters</a>
+<a href="exporting-metadata.html">Exporting metadata</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Discovery</summary>
+<div>
+<a href="discovery.html" aria-label="Overview of Discovery">Overview</a>
+<a href="projections.html">Projections</a>
+<a href="canvas-tools.html">Canvas tools</a>
+<a href="layers-and-framing.html">Layers and framing</a>
+<a href="item-details.html">Item details and pins</a>
+<a href="tooltips-and-previews.html">Tooltips and previews</a>
+<a href="filtering.html">Filtering</a>
+<a href="colors-and-sizes.html">Colors and sizes</a>
+<a href="palettes-and-gradients.html">Palettes and gradients</a>
+<a href="slicer.html">Slicer</a>
+<a href="point-arrangement.html">Point arrangement</a>
+<a href="lasso-selection.html">Lasso selection</a>
+<a href="nearest-neighbors.html">Nearest neighbors</a>
+<a href="snapshots.html">Snapshots and presets</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Figures</summary>
+<div>
+<a href="figures.html" aria-label="Overview of Figures">Overview</a>
+<a href="creating-figures.html">Creating figures</a>
+<a href="editing-plots.html">Editing plots</a>
+<a href="figure-layout.html">Page layout and text</a>
+<a href="markers-and-legends.html">Markers and legends</a>
+<a href="comparing-views.html">Comparing views</a>
+<a href="exporting-figures.html">Exporting figures</a>
+<a href="animations.html">Animations</a>
+</div>
+</details>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<details class="workspace-nav">
+<summary>Troubleshooting</summary>
+<div>
+<a href="troubleshooting.html" aria-label="Overview of Troubleshooting">Overview</a>
+<a href="startup-problems.html">Startup and projects</a>
+<a href="data-problems.html">Missing data and failed jobs</a>
+<a href="view-problems.html">Maps and exports</a>
+</div>
+</details>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide | <a href="embeddings.html">Embeddings</a></p>
+<h1>Model Zoo</h1>
+<p class="lead">Use the Model Zoo to find and install a model for your media. If the model is already in <strong>Models</strong>, you can <a href="running-models.html">run it now</a>.</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
+<a href="#models">Install a model</a>
+<a href="#choose-model">Choose a model for your collection</a>
+<a href="#installed">Manage installed models</a>
+</nav></details>
+
+<section id="models" data-pagefind-title="Install a model">
+<h2>Install a model</h2>
+<p>You need an internet connection and enough space in the downloaded-models folder. Check the <a href="#choose-model">model examples</a> below if you are unsure which one to try.</p>
+<p>In <strong>Embeddings</strong>, click <strong>Model Zoo...</strong> in the <strong>Models</strong> panel.</p>
+<figure class="control-shot" data-pagefind-ignore><a data-control="model-browser" class="image-link control-detail" data-pagefind-ignore href="assets/images/control-model-browser-view.html" style="--w:360;--h:38;--x:0;--y:0;--source:1100" aria-label="Enlarge Model Zoo... at the right end of the Models header"><img class="control-source" src="assets/images/embeddings-overview.png" width="2200" height="860" alt="Model Zoo... at the right end of the Models header" loading="lazy"><img class="annotations" src="assets/images/control-model-browser-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>Look in the header of <strong>Models</strong>, above the installed models.</figcaption></figure>
+<ol class="image-key" id="model-zoo-controls">
+<li>Select a model that supports your media type.</li>
+<li>Read the model card and check its input requirements and download size.</li>
+<li>Click <strong>Install model</strong>. Follow the download in <strong>Models</strong>, where you can also cancel it.</li>
+</ol>
+<p>When installation finishes, look for <strong>Run...</strong> beside the model. Installing a model leaves your project unchanged. <a href="running-models.html">Run the model</a> to create a vector set.</p>
+<figure class="screenshot overview-image"><a class="image-link" href="assets/images/model-zoo-view.html" aria-label="Enlarge: Model Zoo with ResNet50_IN1k selected, its model card, and Install model."><img src="assets/images/model-zoo.png" width="1840" height="1160" alt="Model Zoo with ResNet50_IN1k selected under Image Models, its published model card, a 94 MB download size, and the enabled Install model button." loading="lazy"><img class="annotations" src="assets/images/model-zoo-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>ResNet50_IN1k with its <a href="https://huggingface.co/EIDORA/ResNet50_IN1k/blob/79a2b4238d05b6a188cace2cdb895f553b97adf7/README.md">published model card</a>. Scroll the card for further details. Select the image to enlarge.</figcaption></figure>
+</section>
+
+<section id="choose-model" data-pagefind-title="Choose a model for your collection">
+<h2>Choose a model for your collection</h2>
+<p>Start with a small sample and a question you want to answer. Compare the results with what you know about the sample. Check the model card in the <a href="https://huggingface.co/EIDORA">EIDORA Model Zoo</a> for limits on the input.</p>
+<div class="table-scroll"><table><thead>
+<tr><th scope="col">Research question</th><th scope="col">Models to consider</th><th scope="col">What to keep in mind</th></tr></thead><tbody>
+<tr><td>Which images share visual features?</td><td>DINO, ResNet50, ViT</td><td>Different models emphasize different features. Resizing may obscure small details.</td></tr>
+<tr><td>Which short texts have similar meanings?</td><td>MiniLM, Multilingual E5</td><td>Language and token limits matter. Check the model card for any recommended input prefixes.</td></tr>
+<tr><td>How do contextual and static text representations differ?</td><td>BERT, GloVe, Word2Vec</td><td>BERT uses context but lacks specific training for sentence similarity. Static embeddings give a word the same vector across contexts.</td></tr>
+<tr><td>Which recordings contain similar sound or speech features?</td><td>CLAP Audio or AST for sound, Wav2Vec2 for speech</td><td>Check which excerpt each vector represents. These models capture audio features without transcribing speech.</td></tr>
+<tr><td>Which short video excerpts share visual content?</td><td>VideoMAE, TimeSformer, SigLIP Video</td><td>Sampled frames represent the visual stream only. SigLIP’s frame pooling does not preserve temporal order.</td></tr>
+<tr><td>How can I relate media to descriptions?</td><td>CLIP for image and text, CLAP for audio and text</td><td>Aligned encoders use a shared space. Check whether the installed package can also combine inputs in one run.</td></tr></tbody></table></div>
+</section>
+
+<section id="installed" data-pagefind-title="Manage installed models">
+<h2>Manage installed models</h2>
+<p>Open the options menu beside an installed model and choose <strong>Show Info…</strong> to review its inputs. If you see <strong>Requires repackaging</strong>, install a compatible package from the Model Zoo. Changing your media will not resolve that status.</p>
+<p>Choose <strong>Remove…</strong> to free the space used by the model. Your saved vector sets remain available. To repeat a calculation with that model, install it again.</p>
+</section>
+
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="embeddings.html" rel="prev"><span>Previous</span>Embeddings</a>
+<a href="running-models.html" rel="next"><span>Next</span>Running models</a>
+</nav>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#models">Install a model</a>
+<a href="#choose-model">Choose a model for your collection</a>
+<a href="#installed">Manage installed models</a>
+</nav></aside>
+</div>
+</body>
+</html>

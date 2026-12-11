@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Turn media into vectors, import existing embeddings, and calculate groups of similar items.">
+<meta name="description" content="Choose how to create Items from media or existing vectors and find the Models and Vector Data panels in Embeddings.">
 <title>Embeddings | EIDORA Documentation</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
@@ -28,167 +28,163 @@
 <a href="installation.html">Installation</a>
 <a href="quick-start.html">Quickstart</a>
 <p class="nav-caption">User guide</p>
-<a href="projects.html">Projects</a>
-<a href="assets.html">Media</a>
-<a href="embeddings.html" aria-current="page">Embeddings</a>
-<a href="metadata.html">Metadata</a>
-<a href="discovery.html">Discovery</a>
-<a href="figures.html">Figures</a>
+<details class="workspace-nav">
+<summary>Projects</summary>
+<div>
+<a href="projects.html" aria-label="Overview of Projects">Overview</a>
+<a href="opening-projects.html">Create or open a project</a>
+<a href="saving-projects.html">Saving and backups</a>
+<a href="project-settings.html">Settings and storage</a>
+<a href="methods-and-citations.html">Methods and citations</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Media</summary>
+<div>
+<a href="assets.html" aria-label="Overview of Media">Overview</a>
+<a href="adding-media.html">Adding media</a>
+<a href="linking-media.html">Linking media</a>
+<a href="preview-assets.html">Preview Assets</a>
+<a href="managing-previews.html">Managing previews</a>
+<a href="media-sources.html">Managing sources</a>
+</div>
+</details>
+<details class="workspace-nav" open>
+<summary>Embeddings</summary>
+<div>
+<a href="embeddings.html" aria-label="Overview of Embeddings" aria-current="page">Overview</a>
+<a href="model-zoo.html">Model Zoo</a>
+<a href="running-models.html">Running models</a>
+<a href="vector-data.html">Vector Data</a>
+<a href="importing-vectors.html">Importing vectors</a>
+<a href="exporting-vectors.html">Exporting vectors</a>
+<a href="dimensionality-reduction.html">Dimensionality reduction</a>
+<a href="clustering.html">Clustering</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Metadata</summary>
+<div>
+<a href="metadata.html" aria-label="Overview of Metadata">Overview</a>
+<a href="importing-metadata.html">Importing metadata</a>
+<a href="linking-records.html">Linking records</a>
+<a href="editing-metadata.html">Editing values</a>
+<a href="updating-metadata.html">Updating sources</a>
+<a href="metadata-groups.html">Groups and clusters</a>
+<a href="exporting-metadata.html">Exporting metadata</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Discovery</summary>
+<div>
+<a href="discovery.html" aria-label="Overview of Discovery">Overview</a>
+<a href="projections.html">Projections</a>
+<a href="canvas-tools.html">Canvas tools</a>
+<a href="layers-and-framing.html">Layers and framing</a>
+<a href="item-details.html">Item details and pins</a>
+<a href="tooltips-and-previews.html">Tooltips and previews</a>
+<a href="filtering.html">Filtering</a>
+<a href="colors-and-sizes.html">Colors and sizes</a>
+<a href="palettes-and-gradients.html">Palettes and gradients</a>
+<a href="slicer.html">Slicer</a>
+<a href="point-arrangement.html">Point arrangement</a>
+<a href="lasso-selection.html">Lasso selection</a>
+<a href="nearest-neighbors.html">Nearest neighbors</a>
+<a href="snapshots.html">Snapshots and presets</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Figures</summary>
+<div>
+<a href="figures.html" aria-label="Overview of Figures">Overview</a>
+<a href="creating-figures.html">Creating figures</a>
+<a href="editing-plots.html">Editing plots</a>
+<a href="figure-layout.html">Page layout and text</a>
+<a href="markers-and-legends.html">Markers and legends</a>
+<a href="comparing-views.html">Comparing views</a>
+<a href="exporting-figures.html">Exporting figures</a>
+<a href="animations.html">Animations</a>
+</div>
+</details>
 <p class="nav-caption">Help</p>
 <a href="glossary.html">Glossary</a>
-<a href="troubleshooting.html">Troubleshooting</a>
+<details class="workspace-nav">
+<summary>Troubleshooting</summary>
+<div>
+<a href="troubleshooting.html" aria-label="Overview of Troubleshooting">Overview</a>
+<a href="startup-problems.html">Startup and projects</a>
+<a href="data-problems.html">Missing data and failed jobs</a>
+<a href="view-problems.html">Maps and exports</a>
+</div>
+</details>
 </nav>
 </details>
 </aside>
 <main class="article" id="content" tabindex="-1" data-pagefind-body>
 <p class="breadcrumb" data-pagefind-ignore>User guide</p>
 <h1>Embeddings</h1>
-<p class="lead">Turn media into vectors, import existing embeddings, and calculate groups of similar items.</p>
+<p class="lead">An embedding represents an image, document or recording as a list of numbers called a vector. EIDORA uses these vectors to find similar Items.</p>
 <p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
-<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections"><a href="#panels">Find the Embeddings panels</a>
-<a href="#choose-route">Choose how to create your Items</a>
-<a href="#models">Install a model</a>
-<a href="#run">Calculate embeddings from media</a>
-<a href="#import">Import existing vectors</a>
-<a href="#compare">Use several vector sets for the same collection</a>
-<a href="#reduce">Reduce vector dimensions</a>
-<a href="#clusters">Find clusters</a>
-<a href="#export">Inspect, export, and repeat results</a></nav></details>
-<section id="panels" data-pagefind-title="Find the Embeddings panels"><h2>Find the Embeddings panels</h2>
-<p><strong>Models</strong> contains the tools that calculate embeddings. <strong>Vector Data</strong> contains imported or calculated results and their analysis jobs. Installing a model does not add a vector set or create Items.</p><figure class="screenshot overview-image"><a class="image-link" href="assets/images/embeddings-overview-view.html" aria-label="Enlarge: Models beside an expanded Vector Data card with Progress, Info, and Clusters tabs."><img src="assets/images/embeddings-overview.png" width="2200" height="860" alt="Models beside an expanded Vector Data card with Progress, Info, and Clusters tabs." loading="lazy"><img class="annotations" src="assets/images/embeddings-overview-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>This view shows DINO installed alongside the saved MET results. You can explore the vectors and eight k-means groups without installing the model. Select the image to enlarge.</figcaption></figure>
-<ol class="image-key"><li><strong>Models:</strong> browse the Model Zoo, inspect an installed model, or start a run.</li><li><strong>Vector Data:</strong> expand a card and switch between <strong>Progress</strong>, <strong>Info</strong>, and <strong>Clusters</strong>.</li><li><strong>Add New...</strong> opens clustering setup for this card’s vectors.</li></ol>
-<div class="table-scroll"><table><thead><tr><th scope="col">Panel or control</th><th scope="col">What you can do</th></tr></thead><tbody><tr><td><strong>Models</strong></td><td>Use <strong>Model Zoo...</strong> to browse and install models. Each installed model offers <strong>Run...</strong> and an options menu for <strong>Show Info…</strong> and <strong>Remove…</strong>. Installation rows show progress and cancellation.</td></tr><tr><td><strong>Vector Data</strong></td><td>Use <strong>Import…</strong> for existing vectors. Each result card provides reduction, export, rename, methods/citations, repeat, and removal actions. Active or interrupted work offers the appropriate progress and recovery controls.</td></tr><tr><td><strong>Progress</strong></td><td>Read the current stage, processing report, execution notes, and failure details. This is the first place to check when a run pauses or fails.</td></tr><tr><td><strong>Info</strong></td><td>Inspect Item count, dimensions, representation, storage, and saved provenance. Expand information rows for their details.</td></tr><tr><td><strong>Clusters</strong></td><td>Create and inspect clustering results for this vector set. Expand a result for parameters; use its options to show groups, repeat/retry, configure a draft, rename, inspect methods, or remove it.</td></tr></tbody></table></div><p>The card’s tabs describe that vector set, not every Item in the project. During active embedding or reduction work, clustering controls may be hidden or unavailable until usable vectors exist.</p>
+<div class="moved-sections" data-pagefind-ignore>
+<a id="models" href="model-zoo.html#models">This section has moved to Model Zoo.</a>
+<a id="model-zoo-controls" href="model-zoo.html#model-zoo-controls">This section has moved to Model Zoo.</a>
+<a id="run" href="running-models.html#run">This section has moved to Running models.</a>
+<a id="run-model-controls" href="running-models.html#run-model-controls">This section has moved to Running models.</a>
+<a id="model-execution-image" href="running-models.html#model-execution-image">This section has moved to Running models.</a>
+<a id="model-execution-key" href="running-models.html#model-execution-key">This section has moved to Running models.</a>
+<a id="compare" href="vector-data.html#compare">This section has moved to Vector Data.</a>
+<a id="import" href="importing-vectors.html#import">This section has moved to Importing vectors.</a>
+<a id="met-preview" href="importing-vectors.html#met-preview">This section has moved to Importing vectors.</a>
+<a id="export" href="exporting-vectors.html#export">This section has moved to Exporting vectors.</a>
+<a id="export-vectors" href="exporting-vectors.html#export-vectors">This section has moved to Exporting vectors.</a>
+<a id="vector-format" href="exporting-vectors.html#vector-format">This section has moved to Exporting vectors.</a>
+<a id="reduce" href="dimensionality-reduction.html#reduce">This section has moved to Dimensionality reduction.</a>
+<a id="clusters" href="clustering.html#clusters">This section has moved to Clustering.</a>
+</div>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
+<a href="#choose-route">Choose where to start</a>
+<a href="#panels">Find the Embeddings panels</a>
+<a href="#vector-sets">Understand vector sets</a>
+</nav></details>
+
+<section id="choose-route" data-pagefind-title="Choose where to start">
+<h2>Choose where to start</h2>
+<ul>
+<li><strong>I have media.</strong> <a href="adding-media.html#add">Add a media source</a>, <a href="model-zoo.html">install a compatible model</a> and <a href="running-models.html">run the model</a>. Each successfully processed input can create or match an Item.</li>
+<li><strong>I already have vectors.</strong> <a href="importing-vectors.html">Import them with their identifiers</a> to match existing Items or create new ones. You can skip model installation.</li>
+<li><strong>I have a project with saved vectors.</strong> Open <a href="vector-data.html">Vector Data</a> to check the results, <a href="clustering.html">find clusters</a> or <a href="projections.html#projections">create a Discovery projection</a>.</li>
+</ul>
+<p>If you only have a catalogue, you can <a href="importing-metadata.html#import">import and read its source table</a> now. Records alone stay out of the central <strong>Items</strong> table and Discovery. EIDORA creates Items only when you import vectors or successfully calculate embeddings.</p>
 </section>
-<section id="choose-route" data-pagefind-title="Choose how to create your Items">
-<h2>Choose how to create your Items</h2>
-<p>Import existing vectors or calculate embeddings from media to create Items. If you run a model, only successfully processed inputs can become Items.</p>
-<ul><li><strong>I have original media:</strong> add a source in Media, install a compatible model, and run it. After success, check the new vector card and the Items table.</li><li><strong>I already have vectors:</strong> import the vectors with their identifiers, then <a href="metadata.html#embeddings-workflow">link your metadata</a> and media to the resulting Items.</li><li><strong>I only have descriptive metadata:</strong> you can import and inspect its source table, but it does not yet supply Items for Discovery. Obtain a vector representation of the entries you want to explore.</li></ul>
-<p>One vector describes one observation in its vector set. Decide what that observation represents—an image, a document, or another defined entry—before matching descriptive records. Several observations can share one original media file while remaining separate Items.</p>
-</section>
-<section id="models" data-pagefind-title="Install a model">
-<h2>Install a model</h2>
-<p>An <strong>embedding</strong> is a vector representation of an Item. Choose a model that supports your media and represents features relevant to your research question. Different models can produce different representations of the same material.</p>
-<h3>Choose a model for your collection</h3>
-<p>Start with a small sample of your material. Use the examples below to choose a representation, then check its description and input limits in the <a href="https://huggingface.co/EIDORA">EIDORA Model Zoo</a>.</p>
-<div class="table-scroll"><table><thead><tr><th scope="col">Research question</th><th scope="col">Models to consider</th><th scope="col">What to keep in mind</th></tr></thead><tbody><tr><td>Which images share visual features?</td><td>DINO, ResNet50, ViT</td><td>Resemblance is model-dependent; resizing may obscure small details.</td></tr><tr><td>Which short texts have similar meanings?</td><td>MiniLM, Multilingual E5</td><td>Language and token limits matter. Check the model card for any recommended input prefixes.</td></tr><tr><td>How do contextual and static text representations differ?</td><td>BERT, GloVe, Word2Vec</td><td>BERT is not specifically trained for sentence similarity; static embeddings do not account for context in the same way.</td></tr><tr><td>Which recordings contain similar sound or speech features?</td><td>CLAP Audio, AST; Wav2Vec2 for speech</td><td>Each vector represents an excerpt, not necessarily the whole recording. These are not transcription tools.</td></tr><tr><td>Which short video excerpts share visual content?</td><td>VideoMAE, TimeSformer, SigLIP Video</td><td>Sampled frames represent the visual stream, not the soundtrack. SigLIP’s frame pooling does not preserve temporal order.</td></tr><tr><td>How can I relate media to descriptions?</td><td>CLIP for image and text; CLAP audio and text encoders</td><td>Aligned encoders use a shared space. A package that combines inputs is a separate capability; check the supported modalities of the installed package.</td></tr></tbody></table></div>
-<p>Open <strong>Embeddings</strong> and click <strong>Model Zoo...</strong> in the models panel. Use the following controls to choose and install a model:</p>
-<figure class="screenshot overview-image"><a class="image-link" href="assets/images/model-zoo-view.html" aria-label="Enlarge: Model Zoo with ResNet50_IN1k selected, its model card, and Install model."><img src="assets/images/model-zoo.png" width="1840" height="1160" alt="Model Zoo with ResNet50_IN1k selected under Image Models, its published model card, a 94 MB download size, and the enabled Install model button." loading="lazy"><img class="annotations" src="assets/images/model-zoo-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>ResNet50_IN1k with its <a href="https://huggingface.co/EIDORA/ResNet50_IN1k/blob/79a2b4238d05b6a188cace2cdb895f553b97adf7/README.md">published model card</a>. Scroll the card for further details. Select the image to enlarge.</figcaption></figure>
-<ol class="image-key" id="model-zoo-controls"><li><strong>Model list:</strong> select a model that supports your media type.</li><li><strong>Model information:</strong> read the description, supported inputs, and download size.</li><li><strong>Install model:</strong> start installation and wait for the download to finish.</li></ol>
-<p>Find the installed model in the models list. Its <strong>Run...</strong> action is available when it is compatible with the application.</p>
-<p>Installation needs network access and enough space in the downloaded-models folder. The installed model’s options provide information and removal actions. Removing a model does not erase the vector data already calculated with it, but you will need it again to repeat the run.</p>
-<p>Use <strong>Show Info…</strong> on an installed model to read its information. In particular, check which media type and input preparation it expects. A model designed for one type of content may represent another poorly even when the file can be read.</p>
-<p>An installation in progress has a cancel control. A model marked <strong>Requires repackaging</strong> cannot run in this version; install a compatible package from the Model Zoo. This status concerns the model package, not the contents of your collection.</p>
-</section>
-<section id="run" data-pagefind-title="Calculate embeddings from media">
-<h2>Calculate embeddings from media</h2>
-<p><a href="assets.html#add">Add your media source</a> in <strong>Media</strong> and <a href="#models">install a model</a> that supports it. For a model using one media type, you do not need to link the source to Items first.</p>
-<ol id="run-model-controls">
-<li>In <strong>Embeddings</strong>, click <strong>Run...</strong> for the installed model.</li>
-<li>Choose the <strong>Media Source</strong> and enter an <strong>Output name</strong>, such as <code>MET ResNet50 embeddings</code>. For multiple media types, choose a source for each input you want to use.</li>
-<li>Choose an <strong>Execution device</strong> if offered. The choices depend on your model and computer. Keep the model’s preparation defaults for your first run.</li>
-<li>If you want previews, select <strong>Create Preview Assets (with default settings)</strong> when offered. Click <strong>Run Model</strong>.</li>
+
+<section id="panels" data-pagefind-title="Find the Embeddings panels">
+<h2>Find the Embeddings panels</h2>
+<p>Open <strong>Embeddings</strong> to see installed models on the left and your project’s vector sets on the right.</p>
+<figure class="screenshot overview-image"><a class="image-link" href="assets/images/embeddings-overview-view.html" aria-label="Enlarge: Models beside an expanded Vector Data card with Progress, Info, and Clusters tabs."><img src="assets/images/embeddings-overview.png" width="2200" height="860" alt="Models beside an expanded Vector Data card with Progress, Info, and Clusters tabs." loading="lazy"><img class="annotations" src="assets/images/embeddings-overview-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>This view shows DINO installed alongside the saved MET results. You can explore the vectors and eight k-means groups without installing the model. Select the image to enlarge.</figcaption></figure>
+<ol class="image-key">
+<li>Use <strong>Models</strong> to browse the Model Zoo, inspect a model or start a run.</li>
+<li>Expand a card in <strong>Vector Data</strong> to see <strong>Progress</strong>, <strong>Info</strong> and <strong>Clusters</strong>.</li>
+<li>Choose <strong>Add New...</strong> in <strong>Clusters</strong> to group the Items represented by that card.</li>
 </ol>
-<figure class="screenshot workflow-dialog-image" id="model-execution-image"><a class="image-link" href="assets/images/model-execution-view.html" aria-label="Enlarge: Run Embedding Model with image preparation settings and five numbered controls."><img src="assets/images/model-execution.png" width="1280" height="1100" alt="Run Embedding Model for ResNet50 Image Light with 5,400 MET artworks, the output name MET ResNet50 embeddings, Auto execution, and resizing and cropping defaults." loading="lazy"><img class="annotations" src="assets/images/model-execution-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>This example configures a separate ResNet50 run on the MET images. The prepared MET project already has DINO vectors. Select the image to enlarge.</figcaption></figure>
-<ol class="image-key" id="model-execution-key">
-<li><strong>Media Source:</strong> choose the registered images to process and check the input count below.</li>
-<li><strong>Output name:</strong> give the resulting vector set a name you can recognize later.</li>
-<li><strong>Execution device:</strong> <strong>Auto</strong> is selected here. The available choices depend on your model and computer.</li>
-<li>Preparation settings: review <strong>Resize</strong>, <strong>Interpolation</strong>, <strong>Crop position</strong>, and <strong>Short edge</strong>. In this example, <strong>short edge crop</strong> resizes proportionally to a shorter edge of 232 pixels, then keeps the center crop. <strong>bilinear</strong> determines how pixel colors are calculated during resizing.</li>
-<li><strong>Run Model:</strong> start after reviewing the inputs and settings.</li>
-</ol>
-<p>Follow the new card in <strong>Vector Data</strong>. After successful processing, the vector set contains the results, and EIDORA creates or matches Items for the processed media. Check <strong>Progress</strong> for errors and compare the Item count under <strong>Info</strong> with the inputs you intended to process before <a href="discovery.html#projections">creating a Discovery projection</a>. Requested previews are generated afterward.</p>
-<h3>Adjust preparation settings</h3>
-<p>The available settings depend on the model. Image resizing and cropping affect which details are visible; text truncation determines which end of an overlong input is removed. Audio channel and excerpt settings, and video excerpt and frame settings, determine which parts of a recording are represented.</p>
-<p>To compare settings, change one at a time and give each result a different name. If memory is limited, try <strong>Low</strong> under <strong>Batch performance</strong> to use smaller batches.</p>
-<h3>Prepare text inputs</h3>
-<p>Each supported text file is one input; metadata text columns are not direct model inputs. Prepare separate documents if each record should be a separate Item. A CSV added as text media is one document. Long text is truncated to the model’s token limit, not automatically split into several inputs.</p>
-<h3>Combine media types</h3>
-<p>For multiple inputs in a multimodal model, such as images and text, the sources must already be <a href="assets.html#link">linked to the same Items</a>. Only Items with every selected input are included; multiple inputs of the same type for one Item prevent the run.</p>
-<p>A package such as CLIP Multimodal combines the selected representations with equal weight into one normalized vector per Item. This does not establish that an image and its description agree. Selecting one media type uses only that type’s encoder.</p>
 </section>
-<section id="import" data-pagefind-title="Import existing vectors">
-<h2>Import existing vectors</h2>
-<p>Use this route if embeddings were calculated elsewhere. You do not need to install their original model just to import the vectors.</p>
-<ol><li>In <strong>Vector Data</strong>, choose <strong>Import…</strong> and select the file or files.</li><li>For multiple files, choose whether they are parts of one vector set or separate datasets.</li><li>Check the detected vector field or numeric columns and the identifier field or identifier file. Review any schema or metadata sidecar detected with the data.</li><li>Inspect the preview and item-matching summary. Resolve ambiguous identifiers and choose how conflicting descriptive values should be handled.</li><li>Confirm the import. EIDORA validates the complete data before saving it.</li></ol>
-<p>EIDORA checks identifiers for an exact match in fields stored directly on Items. Unmatched identifiers create new Items. Bare arrays without identifiers create new Items rather than matching by row order. Use identifiers if you need imported vectors to describe items already in the project.</p>
-<h3 id="met-preview">Spot duplicate Items before importing</h3>
-<p>Open <a href="quick-start.html#example">MET_Example</a> and preview four of its existing vectors. The goal is to catch an unexpected match count before making a change.</p>
-<ol><li>Download <a href="assets/examples/linking-vectors.csv" download>linking-vectors.csv</a>. Each row contains the museum’s <code>object_id</code> and all 384 values of the artwork’s DINO vector.</li>
-<li>In <strong>Vector Data</strong>, choose <strong>Import…</strong> and select the CSV.</li>
-<li>Expand <strong>Import options</strong>. Check that <strong>Vector field</strong> shows <strong>384 numeric columns</strong> and <strong>Identifier field</strong> shows <strong>object_id</strong>.</li></ol>
-<figure class="screenshot workflow-dialog-image"><a class="image-link" href="assets/images/vector-import-view.html" aria-label="Enlarge: Vector import preview in MET_Example with object_id as the identifier."><img src="assets/images/vector-import.png" width="1280" height="1182" alt="Four MET artwork IDs with 384 numeric columns selected. The preview shows zero linked and four new Items." loading="lazy"><img class="annotations" src="assets/images/vector-import-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>All four artworks are already in the project. The summary shows <strong>0 linked</strong> and <strong>4 new</strong>, so choose <strong>Cancel</strong>. Select the image to enlarge.</figcaption></figure>
-<ol class="image-key"><li><strong>Vector field</strong> includes <code>v0</code> through <code>v383</code>.</li><li><strong>Identifier field</strong> keeps the artwork’s <code>object_id</code> for matching.</li><li>Each row says <strong>New Item</strong>. If the status is out of view, narrow the <strong>Embedding sample</strong> column.</li></ol>
-<p>Why does this happen? In <strong>MET_Example</strong>, <code>object_id</code> belongs to the <a href="metadata.html#embeddings-workflow">linked catalogue</a>. The vector importer checks fields stored directly on Items. Confirming this import would create four duplicate Items. Click <strong>Cancel</strong> to leave the collection unchanged.</p>
-<h3>Check your own vector files</h3>
-<p>Each vector must have the same number of dimensions and contain finite numeric values. Empty, duplicate, or ambiguous identifiers, mismatched counts, NaN, and infinity require correction. A valid sample preview does not guarantee that every later row is valid.</p><div class="table-scroll"><table><thead><tr><th scope="col">Format</th><th scope="col">Typical structure</th></tr></thead><tbody><tr><td>NumPy <code>.npy</code>, <code>.npz</code></td><td>Numeric matrix; NPZ can carry named vector and identifier arrays. NPY has no identifiers of its own.</td></tr><tr><td>CSV, TSV</td><td>An identifier and numeric vector columns, or an embedding-array field.</td></tr><tr><td>JSON <code>.json</code>, JSON Lines <code>.jsonl</code></td><td>Records with identifiers and embedding arrays or numeric vector fields.</td></tr><tr><td>Parquet <code>.parquet</code>, Arrow IPC <code>.arrow</code></td><td>Columnar records containing vector arrays or supported numeric columns.</td></tr><tr><td>HDF5 <code>.h5</code>, <code>.hdf5</code></td><td>Named numeric vector and optional identifier datasets.</td></tr></tbody></table></div><p>The <a href="metadata.html#import">metadata importer</a> also accepts <code>.ndjson</code> and <code>.feather</code>. For vectors, export those records as <code>.jsonl</code> or Arrow IPC <code>.arrow</code> before importing.</p>
-<p>A one-dimensional NPY array is treated as one vector. For multi-file imports, all parts of one dataset must agree on dimensionality. After importing, link media and metadata using identifiers preserved in Items.</p>
-<h3>Reconnect the rest of the collection</h3>
-<ol><li>Check the vector card’s Item count and dimensions. Open <strong>Metadata</strong> | <strong>Items</strong> and find one identifier you know.</li><li><a href="metadata.html#link">Match descriptive records</a> using that identifier. Check the title or another familiar value.</li><li>If you have the originals, <a href="assets.html#imported-vectors">attach the media and generate previews</a> using each file’s relative path.</li><li><a href="discovery.html#projections">Create a projection</a> from the imported vectors. Open the known Item and check its linked details.</li></ol>
-</section>
-<section id="compare" data-pagefind-title="Use several vector sets for the same collection">
-<h2>Use several vector sets for the same collection</h2>
-<p>You can keep outputs from different models or parameter choices in one project. Use distinct names that identify the model and purpose, and keep the same Item identities when the runs represent the same observations.</p>
-<p>For imported data, exact identifiers are used to find existing Items; ambiguous matches must be resolved. Importing a second bare array without identifiers creates additional Items rather than assuming it follows the first array’s order. For media runs, established source and asset associations support reuse of the same Items.</p>
-<p>To compare two representations, create a separate projection from each vector set and save clearly named snapshots. The same Item can occupy very different positions. Compare neighborhoods and metadata patterns, not raw screen coordinates between independently calculated maps.</p>
-<p>Each vector set can have its own dimensions and eligible Items. Use the same input set, filtering, and recorded settings when a controlled comparison matters. A nearest-neighbor search uses the vector set selected for that search, which may differ from the one used to draw the current projection.</p>
-</section>
-<section id="reduce" data-pagefind-title="Reduce vector dimensions">
-<h2>Reduce vector dimensions</h2>
-<p>Use <strong>Reduce Dimensions…</strong> on a vector card when you want a smaller vector representation for later analysis. This creates a new vector set and keeps the original.</p>
-<ol><li>Choose the input card’s <strong>Reduce Dimensions…</strong> action.</li><li>Select PCA, UMAP, or Metric MDS, give the output a name, and set the target dimension count.</li><li>Review method settings and the resource estimate, then start the reduction.</li></ol>
-<p>PCA retains major variation in linear components; its retained variance does not measure cluster quality. UMAP emphasizes neighborhood relationships, while Metric MDS fits distances and can require substantial memory. <strong>Incremental PCA</strong> processes batches to limit memory use. Use <strong>Defaults</strong> to restore the selected method’s starting settings.</p>
-<figure class="screenshot reduction-image"><a class="image-link" href="assets/images/vector-reduction-view.html" aria-label="Enlarge: PCA reduction of 5,400 MET vectors from 384 to 16 dimensions."><img src="assets/images/vector-reduction.png" width="1200" height="932" alt="PCA reduction of 5,400 MET vectors from 384 to 16 dimensions, with a vector-size estimate of 8.3 MB to 345.6 KB." loading="lazy"><img class="annotations" src="assets/images/vector-reduction-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>Reducing the 384 dimensions to 16 keeps all 5,400 Items. The estimate covers the vectors alone. Select the image to enlarge.</figcaption></figure>
-<ol class="image-key"><li>Choose the reduction <strong>Method</strong>.</li><li>Set the output <strong>Dimensions</strong>.</li><li>Compare the estimated vector sizes. This excludes metadata, saved transforms, and temporary working space.</li></ol>
-<p>Standalone reduction uses the input vectors without automatically normalizing them. It creates a new vector set for later calculations. A two-dimensional <a href="discovery.html#projections">Discovery projection</a> instead creates display coordinates for the canvas.</p>
-<p>Progress appears on the new vector card. Reduction can be cancelled but not paused and resumed. After completion, <strong>Run Again…</strong> starts from the original source and saved settings; <strong>Reduce Dimensions…</strong> on the reduced result creates a further reduction. Repeating a calculation requires its source to remain available.</p>
-</section>
-<section id="clusters" data-pagefind-title="Find clusters">
-<h2>Find clusters</h2>
-<p>Clustering assigns items to groups based on a vector set. It uses the vectors, not their current positions on the Discovery canvas.</p>
-<ol><li>Expand the vector card, open <strong>Clusters</strong>, and choose <strong>Add New...</strong> below the <strong>Clustering / Details</strong> list.</li><li>In <strong>Run Clustering Algorithm</strong>, choose a method and output name.</li><li>Set the method’s parameters and CPU usage. Review advanced normalization or PCA options if you enable them.</li><li>Start the calculation and inspect the completed result. Find the saved groups in <strong>Metadata</strong> → <strong>Groups</strong> → <strong>Clusters</strong>, or use them as fields in Discovery.</li></ol>
-<p>K-Means, MiniBatch K-Means, Bisecting K-Means, Spectral, and Gaussian Mixture methods use a chosen number of groups. DBSCAN and HDBSCAN group items by density and may leave noise points; <code>-1</code> denotes noise. Agglomerative clustering builds groups through successive merges. The available parameters explain which choice controls the result.</p>
-<p>Different models, distance measures, normalization, and parameter values can produce different groups. Inspect representative items and metadata before treating a cluster as a meaningful category.</p>
-<p><strong>Normalization</strong> changes how vector length contributes to the calculation. L2 normalization scales each vector to unit length; use it according to the embedding model and analysis question. If enabled, PCA follows normalization and applies only to that clustering run; it is off by default. These preparation steps leave the saved source vectors unchanged. Record both choices when comparing results.</p>
-<p>CPU usage sets a thread budget, not a promise that the operating system will show that exact percentage. A busy indicator during fitting can mean the method has no measurable percentage to report. Use the stage information to distinguish preparation, fitting, and saving.</p>
-<p>To examine a completed result, use <strong>Show Groups</strong>, then color a Discovery projection by that cluster field. Inspect both representative and unexpected members. Before removing a group, <a href="metadata.html#groups">check which clustering results will change</a>.</p>
-<p>Density-based methods can label some Items as noise. Inspect those Items alongside the clusters.</p>
-</section>
-<section id="export" data-pagefind-title="Inspect, export, and repeat results">
-<h2>Inspect, export, and repeat results</h2>
-<p>Use a vector card’s information view to check its item count, dimensions, precision, normalization, storage, and origin. Technical details and <strong>Methods &amp; Citations…</strong> provide the saved calculation history.</p>
-<h3 id="export-vectors">Export vectors with their identifiers</h3>
-<p>In <strong>Vector Data</strong>, open the menu on a completed vector set. For this example, choose <strong>Export Data…</strong> on <strong>DINO_ViTS16_IN1k Embeddings</strong> in <strong>MET_Example</strong>.</p>
-<figure class="screenshot dialog-image" style="max-width:690px"><a class="image-link" href="assets/images/vector-export-view.html" aria-label="Enlarge the vector export settings and source identifiers"><img src="assets/images/vector-export.png" width="1380" height="1240" alt="Export Embeddings with NumPy archive selected and source filenames visible in the preview." loading="lazy"><img class="annotations" src="assets/images/vector-export-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>The preview shows the file layout and identifiers such as <code>10028.webp</code>. EIDORA uses illustrative numbers here. The saved file contains the actual vectors. Select the image to enlarge.</figcaption></figure>
-<ol class="image-key"><li>Choose <strong>NumPy archive</strong> (<code>.npz</code>) to keep the vector matrix and identifiers together.</li>
-<li>Under <strong>Identifier</strong>, choose <strong>Source identifier</strong> to keep the MET filenames. If you choose a metadata field, it needs a different, nonempty value for every vector.</li>
-<li>Expand <strong>Export options</strong>. Keep <strong>Preserve source type</strong> and leave <strong>Vectors per file</strong> at <strong>Single file</strong>. To split a large export, enter the number of vectors per file.</li>
-<li>Check the file count and raw data size, then click <strong>Export…</strong> and choose where to save. The raw size estimate can differ from the compressed file size.</li></ol>
-<p>In the MET archive, <code>embeddings</code> has 5,400 rows and 384 columns. Each entry in <code>identifiers</code> names the artwork in the same row. <a href="metadata.html#embeddings-workflow">Match those filenames to the Items table</a> to recover titles and catalogue numbers.</p>
-<h3 id="vector-format">Choose a different vector format</h3>
-<ul><li><strong>NumPy matrix</strong> (<code>.npy</code>) stores only the numbers. Keep the identifiers from an NPZ export of the same set in their original row order. Sorting the filenames separately breaks the match.</li>
-<li>For CSV or TSV, choose <strong>Dimension columns</strong> to put each value in its own column (<code>v0</code> through <code>v383</code> for this set). <strong>Identifier + vector</strong> keeps the vector in one field.</li>
-<li>To reduce file size, use <strong>Compress export</strong> where available. Converting to a lower precision with <strong>Float32</strong> or <strong>Float16</strong> can round the values.</li></ul>
-<h3>Repeat or resume a run</h3>
-<p>Use the card’s repeat or retry actions to make another run. Before removing saved results, review the confirmation and any dependencies; deleting a vector set should not be used as a substitute for managing Items or original media.</p>
-<p><strong>Resume</strong> continues a recoverable model run when a usable checkpoint exists. <strong>Retry…</strong> reopens unsuccessful work; <strong>Run Again…</strong> starts another calculation from saved inputs and settings. A failed reduction can be dismissed independently of its source vector set. For completed clustering, <strong>Show Groups</strong> opens its saved membership result in Metadata.</p>
+
+<section id="vector-sets" data-pagefind-title="Understand vector sets">
+<h2>Understand vector sets</h2>
+<p>A vector set contains one vector per observation. For example, the DINO set in <a href="quick-start.html#example">MET_Example</a> contains 5,400 vectors, each with 384 numbers. Each vector represents one artwork. In other collections, several observations can share an original media file and still be separate Items.</p>
+<p>The same Item can have a vector in several sets. A second model might cover only part of the collection. Check the Item count on the card before <a href="vector-data.html#compare">comparing sets</a>. A projection can show only Items represented by its source data.</p>
 </section>
 
 <nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
-<a href="assets.html" rel="prev"><span>Previous</span>Media</a>
-<a href="metadata.html" rel="next"><span>Next</span>Metadata</a>
+<a href="media-sources.html" rel="prev"><span>Previous</span>Managing sources</a>
+<a href="model-zoo.html" rel="next"><span>Next</span>Model Zoo</a>
 </nav>
 <footer class="footer">EIDORA | The Embedding Space Explorer</footer>
 </main>
 <aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#choose-route">Choose where to start</a>
 <a href="#panels">Find the Embeddings panels</a>
-<a href="#choose-route">Choose how to create your Items</a>
-<a href="#models">Install a model</a>
-<a href="#run">Calculate embeddings from media</a>
-<a href="#import">Import existing vectors</a>
-<a href="#compare">Use several vector sets for the same collection</a>
-<a href="#reduce">Reduce vector dimensions</a>
-<a href="#clusters">Find clusters</a>
-<a href="#export">Inspect, export, and repeat results</a></nav></aside>
+<a href="#vector-sets">Understand vector sets</a>
+</nav></aside>
 </div>
 </body>
 </html>

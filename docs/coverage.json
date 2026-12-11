@@ -2,9 +2,27 @@
   "application_version": "0.3.2",
   "source_revision": "1b7049869d73e9291177d9efa382f016cfddd5a6",
   "release_build_revision": "1b7049869d73e9291177d9efa382f016cfddd5a6",
-  "review_date": "2026-12-10",
+  "review_date": "2026-12-11",
   "release_source": "https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.2",
-  "content_stage": "EIDORA 0.3.2 | Approved for publication including the Discovery Layers illustration",
+  "content_stage": "EIDORA 0.3.2 | Topic guides and annotated controls approved for publication on 2026-12-11",
+  "embeddings_prototype_2026_12_11": {
+    "scope": "Keep the workspace overview and split Models, execution, vector management, import, export, reduction and clustering into task pages. Preserve bookmarked sections, search, annotated image returns and keyboard access at desktop and mobile sizes.",
+    "revision": "v0.3.2 | 1b7049869d73e9291177d9efa382f016cfddd5a6",
+    "limits": "Local guide review only. Release source, forms and prior isolated checks inform the instructions. Development tests are supporting context. No new application workflow, model download, installer or application test suite run. No commit or publication.",
+    "tests_inspected": [
+      "tests/unit/test_embeddings_models_panel_controller.py",
+      "tests/unit/test_embeddings_text_inputs.py",
+      "tests/unit/test_multimodal_embeddings.py",
+      "tests/unit/test_embeddings_vector_execution_panels.py",
+      "tests/unit/test_embedding_exchange.py",
+      "tests/unit/test_embedding_reduction.py",
+      "tests/unit/test_clustering_dialog_controller.py",
+      "tests/unit/test_embeddings_clustering.py"
+    ],
+    "source_check": "The local EmbeddingsArea source matches v0.3.2. Inspected model installation and execution controls, vector cards, import matching, export layouts, reduction limits, clustering methods and result actions. Existing examples and all six captures were retained.",
+    "navigation": "One level of native disclosure under Embeddings. The current workspace opens automatically. All 14 moved fragments have relative redirects and visible fallback links without JavaScript.",
+    "browser_scope": "Headless desktop Chrome with emulated viewport sizes. No assistive technology or physical mobile device tested."
+  },
   "evidence": [
     "EIDORA v0.3.2 release information and assets checked against the public release. Guide pages retain the release version after removal of the review notice.",
     "Changed instructions checked against tagged forms, controllers and services. Earlier audit entries describe earlier passes. Unchanged tasks did not all receive a new workflow test.",
@@ -113,182 +131,573 @@
     },
     {
       "page": "projects.html",
-      "status": "expanded-source-reviewed",
+      "status": "restructured-source-reviewed",
       "tasks": [
+        {
+          "anchor": "start",
+          "title": "Choose where to start"
+        },
         {
           "anchor": "controls",
           "title": "Find project and application controls"
+        }
+      ],
+      "evidence": [
+        "src/MainWindow/controllers/project_panel_controller.py",
+        "src/MainWindow/controllers/project_chooser_controller.py",
+        "src/MainWindow/controllers/main_controller.py",
+        "src/MainWindow/controllers/project_save_panel_controller.py"
+      ],
+      "workflow_execution": "Reopened a local ZIP through the release service in temporary storage. Storage actions and save failure handling reviewed in source only. See batch_2_2026_12_10 for scope and limits."
+    },
+    {
+      "page": "opening-projects.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "create",
+          "title": "Create a project"
         },
         {
           "anchor": "open",
           "title": "Open or switch projects"
         },
         {
-          "anchor": "create",
-          "title": "Create a project"
-        },
+          "anchor": "folder-zip",
+          "title": "Open a folder or ZIP bundle"
+        }
+      ],
+      "evidence": [
+        "src/MainWindow/controllers/project_chooser_controller.py",
+        "src/MainWindow/controllers/project_chooser_row.py",
+        "src/MainWindow/controllers/project_panel_controller.py",
+        "src/project/service.py",
+        "src/MainWindow/ui/project_chooser.ui",
+        "src/MainWindow/ui/new_project.ui",
+        "src/MainWindow/controllers/new_project_dialog_controller.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "saving-projects.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
         {
           "anchor": "save",
-          "title": "Keep and back up your work"
+          "title": "Check that your work is saved"
+        },
+        {
+          "anchor": "bundle",
+          "title": "Back up or share a project"
         },
         {
           "anchor": "rename-delete",
           "title": "Rename or delete a project"
-        },
-        {
-          "anchor": "settings",
-          "title": "Appearance, startup, and storage"
-        },
-        {
-          "anchor": "methods",
-          "title": "Find methods and citations"
         }
       ],
       "evidence": [
         "src/MainWindow/controllers/project_panel_controller.py",
+        "src/MainWindow/controllers/project_save_panel_controller.py",
+        "src/project/service.py",
+        "src/MainWindow/controllers/project_chooser_controller.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "project-settings.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "settings",
+          "title": "Change appearance and startup"
+        },
+        {
+          "anchor": "folders",
+          "title": "Change storage locations"
+        },
+        {
+          "anchor": "free-space",
+          "title": "Free up space without deleting a project"
+        },
+        {
+          "anchor": "presets",
+          "title": "Manage presets"
+        }
+      ],
+      "evidence": [
         "src/MainWindow/controllers/settings_storage_panel_controller.py",
-        "src/project/README.md",
-        "src/MainWindow/controllers/main_controller.py",
         "src/MainWindow/controllers/settings_dialog_controller.py",
         "src/MainWindow/controllers/presets_panel_controller.py",
         "src/MainWindow/ui/settings_dialog.ui",
-        "src/shared/qt/methods_citations_dialog.py",
-        "src/shared/qt/ui/methods_citations_dialog.ui",
-        "src/MainWindow/controllers/project_chooser_controller.py",
-        "src/project/resources/starter-collection.json",
-        "src/project/service.py",
-        "src/MainWindow/controllers/project_chooser_row.py",
-        "src/MainWindow/controllers/project_save_panel_controller.py",
         "src/application_settings/service.py",
         "src/application_storage/service.py"
       ],
-      "workflow_execution": "Reopened a local ZIP through the release service in temporary storage. Storage actions and save failure handling reviewed in source only. See batch_2_2026_12_10 for scope and limits."
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "methods-and-citations.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "methods",
+          "title": "Find a report"
+        },
+        {
+          "anchor": "copy",
+          "title": "Copy text or export references"
+        }
+      ],
+      "evidence": [
+        "src/MainWindow/controllers/project_panel_controller.py",
+        "src/shared/qt/methods_citations_dialog.py",
+        "src/shared/qt/ui/methods_citations_dialog.ui",
+        "src/project/methods_service.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
     },
     {
       "page": "assets.html",
-      "status": "expanded-source-reviewed",
+      "status": "restructured-source-reviewed",
       "tasks": [
+        {
+          "anchor": "start",
+          "title": "Choose your starting point"
+        },
         {
           "anchor": "panels",
           "title": "Find the Media panels"
-        },
+        }
+      ],
+      "evidence": [
+        "src/MediaArea/controllers/media_sources_panel_controller.py",
+        "src/MediaArea/controllers/thumbnails_panel_controller.py",
+        "src/MediaArea/ui/media_area.ui"
+      ],
+      "workflow_execution": "not performed in this documentation task"
+    },
+    {
+      "page": "adding-media.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
         {
           "anchor": "add",
           "title": "Add a media source"
         },
         {
+          "anchor": "organize",
+          "title": "Prepare a collection for matching"
+        },
+        {
+          "anchor": "text-files",
+          "title": "Use text files as documents"
+        }
+      ],
+      "evidence": [
+        "src/MediaArea/controllers/media_sources_panel_controller.py",
+        "src/MediaArea/ui/media_sources_panel.ui",
+        "src/EmbeddingsArea/media_sources.py",
+        "src/EmbeddingsArea/README.md"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "linking-media.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
           "anchor": "link",
-          "title": "Link media to existing items"
+          "title": "Link a source to Items"
+        },
+        {
+          "anchor": "paths",
+          "title": "Match the correct relative path"
         },
         {
           "anchor": "imported-vectors",
           "title": "Attach media to imported vectors"
-        },
+        }
+      ],
+      "evidence": [
+        "src/MediaArea/controllers/media_sources_panel_controller.py",
+        "src/MediaArea/ui/media_link_dialog.ui",
+        "src/MediaArea/item_reference_repository.py",
+        "src/EmbeddingsArea/media_sources.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "preview-assets.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
         {
           "anchor": "previews",
           "title": "Create preview assets"
         },
         {
-          "anchor": "manage-previews",
-          "title": "Inspect and manage previews"
+          "anchor": "types",
+          "title": "Choose a preview type"
         },
         {
-          "anchor": "maintain",
-          "title": "Reconnect, rescan, or remove a source"
+          "anchor": "thumbnails",
+          "title": "Set image size and quality"
+        },
+        {
+          "anchor": "excerpts",
+          "title": "Choose a clip or excerpt"
         }
       ],
       "evidence": [
-        "src/MediaArea/README.md",
-        "src/MediaArea/controllers/media_sources_panel_controller.py",
+        "src/MediaArea/controllers/new_thumbnails_dialog_controller.py",
         "src/MediaArea/ui/new_thumbnails_dialog.ui",
+        "src/MediaArea/controllers/preview_parameters_panel_controller.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "managing-previews.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "manage-previews",
+          "title": "Check progress and missing previews"
+        },
+        {
+          "anchor": "inspect-previews",
+          "title": "Inspect clips and text excerpts"
+        },
+        {
+          "anchor": "repeat",
+          "title": "Repeat, retry or remove a set"
+        }
+      ],
+      "evidence": [
         "src/MediaArea/controllers/thumbnails_panel_controller.py",
-        "src/MediaArea/controllers/preview_parameters_panel_controller.py",
         "src/MediaArea/controllers/clip_inspector_controller.py",
         "src/MediaArea/controllers/text_inspector_controller.py",
-        "src/MediaArea/controllers/preview_asset_row_controller.py",
-        "src/MediaArea/controllers/new_thumbnails_dialog_controller.py",
-        "src/MediaArea/item_reference_repository.py",
+        "src/MediaArea/controllers/preview_asset_row_controller.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "media-sources.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "maintain",
+          "title": "Reconnect or rescan a source"
+        },
+        {
+          "anchor": "status",
+          "title": "Check which files are linked"
+        },
+        {
+          "anchor": "remove",
+          "title": "Rename or remove a source"
+        }
+      ],
+      "evidence": [
+        "src/MediaArea/controllers/media_sources_panel_controller.py",
+        "src/MediaArea/ui/media_source_row.ui",
         "src/EmbeddingsArea/media_sources.py"
       ],
-      "workflow_execution": "not performed in this documentation task"
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
     },
     {
       "page": "embeddings.html",
-      "status": "expanded-source-reviewed",
+      "status": "prototype-source-reviewed",
       "tasks": [
+        {
+          "anchor": "choose-route",
+          "title": "Choose where to start"
+        },
         {
           "anchor": "panels",
           "title": "Find the Embeddings panels"
         },
         {
-          "anchor": "choose-route",
-          "title": "Choose how to create your Items"
-        },
+          "anchor": "vector-sets",
+          "title": "Understand vector sets"
+        }
+      ],
+      "evidence": [
+        "src/EmbeddingsArea/README.md",
+        "src/EmbeddingsArea/ui/embeddings_area.ui",
+        "src/EmbeddingsArea/ui/embedding_run_row.ui",
+        "src/EmbeddingsArea/controllers/vector_data_card_controller.py",
+        "src/EmbeddingsArea/input_preparation.py",
+        "src/EmbeddingsArea/exchange/service.py"
+      ],
+      "workflow_execution": "No new end-to-end application workflow performed."
+    },
+    {
+      "page": "model-zoo.html",
+      "status": "prototype-source-reviewed",
+      "tasks": [
         {
           "anchor": "models",
           "title": "Install a model"
         },
         {
+          "anchor": "choose-model",
+          "title": "Choose a model for your collection"
+        },
+        {
+          "anchor": "installed",
+          "title": "Manage installed models"
+        }
+      ],
+      "evidence": [
+        "src/EmbeddingsArea/ui/local_models_panel.ui",
+        "src/EmbeddingsArea/ui/model_zoo_dialog.ui",
+        "src/EmbeddingsArea/ui/model_row.ui",
+        "src/EmbeddingsArea/controllers/model_zoo_dialog_controller.py",
+        "src/EmbeddingsArea/controllers/models_panel_controller.py",
+        "src/EmbeddingsArea/controllers/model_row_controller.py"
+      ],
+      "workflow_execution": "The existing Model Zoo image uses the pinned ResNet50 model card fixture. No new end-to-end application workflow performed."
+    },
+    {
+      "page": "running-models.html",
+      "status": "prototype-source-reviewed",
+      "tasks": [
+        {
           "anchor": "run",
           "title": "Calculate embeddings from media"
         },
+        {
+          "anchor": "results",
+          "title": "Check the result"
+        },
+        {
+          "anchor": "preparation",
+          "title": "Adjust preparation settings"
+        },
+        {
+          "anchor": "text",
+          "title": "Prepare text inputs"
+        },
+        {
+          "anchor": "combine",
+          "title": "Combine media types"
+        }
+      ],
+      "evidence": [
+        "src/EmbeddingsArea/README.md",
+        "src/EmbeddingsArea/ui/model_execution_dialog.ui",
+        "src/EmbeddingsArea/controllers/model_execution_dialog_controller.py",
+        "src/EmbeddingsArea/input_preparation.py",
+        "src/EmbeddingsArea/service.py"
+      ],
+      "workflow_execution": "The run dialog is an isolated example. No model was executed. No new end-to-end application workflow performed."
+    },
+    {
+      "page": "vector-data.html",
+      "status": "prototype-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "inspect",
+          "title": "Read a vector card"
+        },
+        {
+          "anchor": "resume",
+          "title": "Resume, retry or repeat a run"
+        },
+        {
+          "anchor": "compare",
+          "title": "Compare vector sets"
+        },
+        {
+          "anchor": "manage",
+          "title": "Manage saved vectors"
+        }
+      ],
+      "evidence": [
+        "src/EmbeddingsArea/ui/embedding_run_row.ui",
+        "src/EmbeddingsArea/controllers/vector_data_card_controller.py",
+        "src/EmbeddingsArea/controllers/vector_data_panel_controller.py",
+        "src/EmbeddingsArea/reporting.py",
+        "src/EmbeddingsArea/README.md"
+      ],
+      "workflow_execution": "No new end-to-end application workflow performed."
+    },
+    {
+      "page": "importing-vectors.html",
+      "status": "prototype-source-reviewed",
+      "tasks": [
         {
           "anchor": "import",
           "title": "Import existing vectors"
         },
         {
-          "anchor": "compare",
-          "title": "Use several vector sets for the same collection"
+          "anchor": "identifiers",
+          "title": "Match existing Items"
         },
         {
-          "anchor": "reduce",
-          "title": "Reduce vector dimensions"
+          "anchor": "met-preview",
+          "title": "Spot duplicates in the MET example"
         },
         {
-          "anchor": "clusters",
-          "title": "Find clusters"
+          "anchor": "formats",
+          "title": "Check file formats and values"
         },
         {
-          "anchor": "export",
-          "title": "Inspect, export, and repeat results"
+          "anchor": "reconnect",
+          "title": "Reconnect metadata and media"
         }
       ],
       "evidence": [
-        "src/EmbeddingsArea/README.md",
-        "src/EmbeddingsArea/controllers/vector_data_panel_controller.py",
-        "src/EmbeddingsArea/exchange/formats.py",
-        "src/EmbeddingsArea/clustering/README.md",
-        "src/EmbeddingsArea/controllers/models_panel_controller.py",
-        "src/EmbeddingsArea/controllers/reduction_dialog_controller.py",
-        "src/EmbeddingsArea/reduction/parameters.py",
-        "src/EmbeddingsArea/clustering/pipeline.py",
+        "src/EmbeddingsArea/ui/embedding_import_dialog.ui",
         "src/EmbeddingsArea/controllers/embedding_import_dialog_controller.py",
-        "src/EmbeddingsArea/exchange/service.py",
+        "src/EmbeddingsArea/controllers/vector_data_panel_controller.py",
         "src/EmbeddingsArea/exchange/importer.py",
-        "src/EmbeddingsArea/controllers/vector_data_card_controller.py",
-        "src/MetadataArea/importing/readers.py",
+        "src/EmbeddingsArea/exchange/service.py",
+        "src/EmbeddingsArea/exchange/README.md",
+        "src/MetadataArea/importing/readers.py"
+      ],
+      "workflow_execution": "The earlier MET preview check is recorded in batch_1_2026_12_10. No import was confirmed. No new end-to-end application workflow performed."
+    },
+    {
+      "page": "exporting-vectors.html",
+      "status": "prototype-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "export",
+          "title": "Export vectors with identifiers"
+        },
+        {
+          "anchor": "verify",
+          "title": "Check the exported rows"
+        },
+        {
+          "anchor": "vector-format",
+          "title": "Choose another format"
+        },
+        {
+          "anchor": "size",
+          "title": "Control file size and precision"
+        }
+      ],
+      "evidence": [
         "src/EmbeddingsArea/ui/embedding_export_dialog.ui",
         "src/EmbeddingsArea/controllers/embedding_export_dialog_controller.py",
+        "src/EmbeddingsArea/exchange/formats.py",
+        "src/EmbeddingsArea/exchange/service.py",
+        "src/EmbeddingsArea/exchange/README.md",
         "src/EmbeddingsArea/repository.py"
       ],
-      "workflow_execution": "Exported and compared NPZ and NPY from the restored MET run. The export dialog was rendered separately with no writes. See batch_2_2026_12_10 for scope and limits. Earlier isolated checks are in batch_1_2026_12_10."
+      "workflow_execution": "Earlier NPZ and NPY exports and comparisons used the restored MET run. See batch_2_2026_12_10. The illustrated dialog was rendered separately without writing files. No new end-to-end application workflow performed."
+    },
+    {
+      "page": "dimensionality-reduction.html",
+      "status": "prototype-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "reduce",
+          "title": "Create a reduced vector set"
+        },
+        {
+          "anchor": "methods",
+          "title": "Choose a method"
+        },
+        {
+          "anchor": "check",
+          "title": "Compare or repeat a reduction"
+        }
+      ],
+      "evidence": [
+        "src/EmbeddingsArea/ui/reduction_dialog.ui",
+        "src/EmbeddingsArea/controllers/reduction_dialog_controller.py",
+        "src/EmbeddingsArea/reduction/parameters.py",
+        "src/EmbeddingsArea/controllers/vector_data_panel_controller.py"
+      ],
+      "workflow_execution": "No new end-to-end application workflow performed."
+    },
+    {
+      "page": "clustering.html",
+      "status": "prototype-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "clusters",
+          "title": "Create a clustering"
+        },
+        {
+          "anchor": "results",
+          "title": "Explore the groups"
+        },
+        {
+          "anchor": "methods",
+          "title": "Choose a method"
+        },
+        {
+          "anchor": "settings",
+          "title": "Adjust preparation and CPU usage"
+        },
+        {
+          "anchor": "manage",
+          "title": "Compare and manage results"
+        }
+      ],
+      "evidence": [
+        "src/EmbeddingsArea/ui/new_clusters_dialog.ui",
+        "src/EmbeddingsArea/controllers/clustering_dialog_controller.py",
+        "src/EmbeddingsArea/controllers/vector_data_panel_controller.py",
+        "src/EmbeddingsArea/clustering/parameters.py",
+        "src/EmbeddingsArea/clustering/pipeline.py",
+        "src/EmbeddingsArea/clustering/methods/kmeans/method.py",
+        "src/EmbeddingsArea/clustering/README.md"
+      ],
+      "workflow_execution": "No new end-to-end application workflow performed."
     },
     {
       "page": "metadata.html",
-      "status": "expanded-source-reviewed",
+      "status": "restructured-source-reviewed",
       "tasks": [
+        {
+          "anchor": "start",
+          "title": "Choose the right table"
+        },
         {
           "anchor": "panels",
           "title": "Find the Metadata panels"
-        },
-        {
-          "anchor": "embeddings-workflow",
-          "title": "Link metadata to existing embeddings"
-        },
+        }
+      ],
+      "evidence": [
+        "src/MetadataArea/controllers/main_controller.py",
+        "src/MetadataArea/controllers/tables_panel_controller.py",
+        "src/MetadataArea/controllers/metadata_groups_panel_controller.py",
+        "src/MetadataArea/ui/metadata_area.ui"
+      ],
+      "workflow_execution": "Exported Items and three membership layouts. Verified the internal ID, filename, object number and overlapping memberships. See batch_2_2026_12_10 for scope and limits. Earlier isolated checks are in batch_1_2026_12_10."
+    },
+    {
+      "page": "importing-metadata.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
         {
           "anchor": "import",
           "title": "Import a metadata table"
         },
+        {
+          "anchor": "formats",
+          "title": "Check supported formats"
+        },
+        {
+          "anchor": "fields",
+          "title": "Check columns and nested records"
+        }
+      ],
+      "evidence": [
+        "src/MetadataArea/controllers/metadata_import_dialog_controller.py",
+        "src/MetadataArea/ui/metadata_import_dialog.ui",
+        "src/MetadataArea/importing/readers.py",
+        "src/MetadataArea/controllers/tables_panel_controller.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "linking-records.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
         {
           "anchor": "link",
           "title": "Match source records to Items"
@@ -298,47 +707,139 @@
           "title": "Choose a reliable match"
         },
         {
-          "anchor": "inspect",
-          "title": "Find and edit values"
+          "anchor": "manual",
+          "title": "Link records by hand"
         },
         {
-          "anchor": "replace",
-          "title": "Update or unlink a source"
-        },
-        {
-          "anchor": "groups",
-          "title": "Use clusters and saved groups"
-        },
-        {
-          "anchor": "export",
-          "title": "Export tables or groups"
+          "anchor": "embeddings-workflow",
+          "title": "Link metadata to existing embeddings"
         }
       ],
       "evidence": [
-        "src/MetadataArea/README.md",
-        "src/MetadataArea/controllers/main_controller.py",
-        "src/MetadataArea/controllers/tables_panel_controller.py",
+        "src/MetadataArea/controllers/link_tables_dialog_controller.py",
         "src/MetadataArea/ui/link_tables_dialog.ui",
+        "src/MetadataArea/controllers/tables_panel_controller.py",
+        "src/MetadataArea/relationship_repository.py",
+        "src/MetadataArea/table_repository.py",
+        "src/MediaArea/record_link_service.py",
+        "src/MediaArea/item_reference_repository.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "editing-metadata.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "inspect",
+          "title": "Find a value"
+        },
+        {
+          "anchor": "cells",
+          "title": "Edit a cell or column"
+        },
+        {
+          "anchor": "bulk",
+          "title": "Edit several records at once"
+        },
+        {
+          "anchor": "mapping",
+          "title": "Check missing or conflicting values"
+        }
+      ],
+      "evidence": [
+        "src/MetadataArea/controllers/tables_panel_controller.py",
+        "src/MetadataArea/ui/metadata_table.ui",
+        "src/MetadataArea/controllers/main_controller.py",
+        "src/MetadataArea/table_repository.py",
+        "src/MediaArea/record_link_service.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "updating-metadata.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "replace",
+          "title": "Replace an updated source"
+        },
+        {
+          "anchor": "correct",
+          "title": "Correct a bad match"
+        },
+        {
+          "anchor": "unlink",
+          "title": "Unlink or delete a table"
+        }
+      ],
+      "evidence": [
+        "src/MetadataArea/controllers/tables_panel_controller.py",
+        "src/MetadataArea/table_deletion_service.py",
+        "src/MetadataArea/table_repository.py",
+        "src/MetadataArea/relationship_repository.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "metadata-groups.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "groups",
+          "title": "Find a saved group"
+        },
+        {
+          "anchor": "reuse",
+          "title": "Keep and reuse memberships"
+        },
+        {
+          "anchor": "remove",
+          "title": "Remove a cluster or a whole result"
+        }
+      ],
+      "evidence": [
+        "src/MetadataArea/controllers/metadata_groups_panel_controller.py",
+        "src/MetadataArea/ui/metadata_groups_panel.ui",
+        "src/MetadataArea/group_service.py",
+        "src/MetadataArea/ui/metadata_groups_add_to_metadata_dialog.ui"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "exporting-metadata.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "export",
+          "title": "Export a table"
+        },
+        {
+          "anchor": "export-groups",
+          "title": "Export selected groups"
+        },
+        {
+          "anchor": "preview",
+          "title": "Check identifiers and overlapping groups"
+        }
+      ],
+      "evidence": [
         "src/MetadataArea/controllers/metadata_groups_export_dialog_controller.py",
         "src/MetadataArea/controllers/metadata_groups_export_selection_panel_controller.py",
-        "src/DiscoveryArea/README.md",
-        "src/MetadataArea/controllers/metadata_groups_panel_controller.py",
-        "src/MediaArea/record_link_service.py",
-        "src/MetadataArea/controllers/link_tables_dialog_controller.py",
-        "src/MetadataArea/table_repository.py",
-        "src/MetadataArea/relationship_repository.py",
-        "src/MetadataArea/table_deletion_service.py",
-        "src/MetadataArea/service.py",
-        "src/MetadataArea/group_service.py",
-        "src/MediaArea/item_reference_repository.py",
-        "src/MetadataArea/ui/metadata_groups_export_dialog.ui"
+        "src/MetadataArea/ui/metadata_groups_export_dialog.ui",
+        "src/MetadataArea/controllers/tables_panel_controller.py",
+        "src/MetadataArea/service.py"
       ],
-      "workflow_execution": "Exported Items and three membership layouts. Verified the internal ID, filename, object number and overlapping memberships. See batch_2_2026_12_10 for scope and limits. Earlier isolated checks are in batch_1_2026_12_10."
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
     },
     {
       "page": "discovery.html",
-      "status": "expanded-source-reviewed",
+      "status": "restructured-source-reviewed",
       "tasks": [
+        {
+          "anchor": "start",
+          "title": "Start exploring"
+        },
         {
           "anchor": "panels",
           "title": "Find the Discovery panels"
@@ -346,116 +847,13 @@
         {
           "anchor": "scope",
           "title": "Understand which Items you are viewing"
-        },
-        {
-          "anchor": "projections",
-          "title": "Create or import a projection"
-        },
-        {
-          "anchor": "navigate",
-          "title": "Use the canvas tools"
-        },
-        {
-          "anchor": "inspect",
-          "title": "Inspect items and keep pins"
-        },
-        {
-          "anchor": "layers",
-          "title": "Find the Layers bar and frame a view"
-        },
-        {
-          "anchor": "tooltip-settings",
-          "title": "Configure hover tooltips"
-        },
-        {
-          "anchor": "pin-settings",
-          "title": "Configure pin contents and styling"
-        },
-        {
-          "anchor": "preview-layer",
-          "title": "Show thumbnails instead of points"
-        },
-        {
-          "anchor": "filters",
-          "title": "Filter the visible items"
-        },
-        {
-          "anchor": "appearance",
-          "title": "Color and size items"
-        },
-        {
-          "anchor": "slicer",
-          "title": "Step through a field with the Slicer"
-        },
-        {
-          "anchor": "transform",
-          "title": "Arrange points for easier viewing"
-        },
-        {
-          "anchor": "groups",
-          "title": "Save a lasso or nearest-neighbor group"
-        },
-        {
-          "anchor": "workflow",
-          "title": "Explore a question and preserve the result"
-        },
-        {
-          "anchor": "snapshots",
-          "title": "Save snapshots and reusable settings"
         }
       ],
       "evidence": [
-        "src/DiscoveryArea/README.md",
-        "src/DiscoveryArea/controllers/discovery_panel_controller.py",
-        "src/DiscoveryArea/controllers/selection_actions_dialog_controller.py",
-        "src/DiscoveryArea/controllers/slicer_panel_controller.py",
-        "src/DiscoveryArea/ui",
-        "src/DiscoveryArea/controllers/appearance_panel_controller.py",
-        "src/DiscoveryArea/controllers/canvas_layers_panel_controller.py",
-        "src/DiscoveryArea/controllers/projection_assessment_controller.py",
-        "src/DiscoveryArea/projection_assessment.py",
-        "src/DiscoveryArea/canvas/viewport.py",
         "src/DiscoveryArea/controllers/main_controller.py",
-        "src/application_settings/palette_presets_service.py",
-        "src/application_settings/gradient_presets_service.py",
-        "src/DiscoveryArea/controllers/gradient_editor_controller.py",
-        "src/DiscoveryArea/controllers/gradient_save_dialog_controller.py",
-        "src/DiscoveryArea/controllers/palette_picker_controller.py",
-        "src/shared/color_gradients.py",
-        "src/DiscoveryArea/canvas/style_preparation.py",
-        "src/application_settings/presets_service.py",
-        "src/MainWindow/controllers/presets_panel_controller.py",
-        "src/DiscoveryArea/controllers/filters_panel_controller.py",
-        "src/DiscoveryArea/advanced_query.py",
-        "src/DiscoveryArea/slicing.py",
-        "src/DiscoveryArea/nearest_neighbors.py",
-        "src/DiscoveryArea/transforms.py",
-        "src/DiscoveryArea/controllers/layers_setting_panel_controller.py",
-        "src/DiscoveryArea/controllers/transform_panel_controller.py",
-        "src/DiscoveryArea/controllers/transform_element_controllers.py",
-        "src/DiscoveryArea/controllers/snapshots_panel_controller.py",
-        "src/DiscoveryArea/controllers/canvas_tools_panel_controller.py",
-        "src/DiscoveryArea/ui/pins_settings.ui",
-        "src/DiscoveryArea/ui/tooltip_settings.ui",
-        "src/DiscoveryArea/ui/previews_settings.ui",
-        "src/DiscoveryArea/domain.py",
-        "src/DiscoveryArea/filters.py",
-        "src/DiscoveryArea/ui/projections_panel.ui",
-        "src/DiscoveryArea/service.py",
-        "src/DiscoveryArea/transform_service.py",
-        "src/DiscoveryArea/ui/canvas_tools.ui",
-        "src/DiscoveryArea/canvas/widget.py",
-        "src/DiscoveryArea/canvas/export.py",
-        "src/DiscoveryArea/thumbnail_config.py",
-        "src/DiscoveryArea/thumbnails/repository.py",
-        "src/DiscoveryArea/ui/canvas_layers.ui",
         "src/DiscoveryArea/ui/discovery_area.ui",
-        "src/project/resources/starter-collection.json",
-        "src/shared/qt/icons.py",
-        "src/shared/qt/panel_controller.py",
-        "src/shared/qt/theme.py",
-        "src/shared/qt/ui_loader.py",
-        "src/DiscoveryArea/ui/appearance_panel.ui"
+        "src/DiscoveryArea/controllers/discovery_panel_controller.py",
+        "src/DiscoveryArea/service.py"
       ],
       "workflow_execution": "Exported the full untransformed t-SNE CSV through the release service. Applied arrangements and the canvas capture path reviewed in source only. See batch_2_2026_12_10 for scope and limits. Earlier isolated checks are in batch_1_2026_12_10.",
       "expanded_topics": [
@@ -485,63 +883,570 @@
       }
     },
     {
-      "page": "figures.html",
-      "status": "expanded-source-reviewed",
+      "page": "projections.html",
+      "status": "restructured-source-reviewed",
       "tasks": [
+        {
+          "anchor": "projections",
+          "title": "Create a projection"
+        },
+        {
+          "anchor": "method",
+          "title": "Choose a method"
+        },
+        {
+          "anchor": "readiness",
+          "title": "Check whether a projection can run"
+        },
+        {
+          "anchor": "coordinates",
+          "title": "Import or export coordinates"
+        }
+      ],
+      "evidence": [
+        "src/DiscoveryArea/controllers/discovery_panel_controller.py",
+        "src/DiscoveryArea/controllers/projection_assessment_controller.py",
+        "src/DiscoveryArea/projection_assessment.py",
+        "src/DiscoveryArea/ui/new_projection_dialog.ui",
+        "src/DiscoveryArea/ui/import_discovery_dialog.ui",
+        "src/DiscoveryArea/service.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "canvas-tools.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "navigate",
+          "title": "Choose a canvas mode"
+        },
+        {
+          "anchor": "find",
+          "title": "Find an Item or reset the view"
+        },
+        {
+          "anchor": "canvas-export",
+          "title": "Save an image of the current view"
+        }
+      ],
+      "evidence": [
+        "src/DiscoveryArea/controllers/canvas_tools_panel_controller.py",
+        "src/DiscoveryArea/ui/canvas_tools.ui",
+        "src/DiscoveryArea/canvas/widget.py",
+        "src/DiscoveryArea/canvas/export.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "layers-and-framing.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "layers",
+          "title": "Find the Layers bar"
+        },
+        {
+          "anchor": "layer-content",
+          "title": "Choose what a layer shows"
+        },
+        {
+          "anchor": "camera",
+          "title": "Frame the map and set the crop"
+        }
+      ],
+      "evidence": [
+        "src/DiscoveryArea/controllers/canvas_layers_panel_controller.py",
+        "src/DiscoveryArea/controllers/layers_setting_panel_controller.py",
+        "src/DiscoveryArea/ui/canvas_layers.ui",
+        "src/DiscoveryArea/canvas/viewport.py",
+        "src/DiscoveryArea/thumbnail_config.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "item-details.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "inspect",
+          "title": "Open an Item"
+        },
+        {
+          "anchor": "pin",
+          "title": "Create or move a pin"
+        },
+        {
+          "anchor": "pin-settings",
+          "title": "Choose pin contents and styling"
+        },
+        {
+          "anchor": "investigate",
+          "title": "Investigate an unexpected Item"
+        }
+      ],
+      "evidence": [
+        "src/DiscoveryArea/controllers/selection_actions_dialog_controller.py",
+        "src/DiscoveryArea/controllers/layers_setting_panel_controller.py",
+        "src/DiscoveryArea/ui/pins_settings.ui",
+        "src/DiscoveryArea/ui/selection_actions_dialog.ui",
+        "src/DiscoveryArea/canvas/widget.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "tooltips-and-previews.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "tooltip-settings",
+          "title": "Configure hover tooltips"
+        },
+        {
+          "anchor": "preview-layer",
+          "title": "Show thumbnails instead of points"
+        },
+        {
+          "anchor": "density",
+          "title": "Adjust image size and density"
+        },
+        {
+          "anchor": "dots",
+          "title": "Hide any remaining dots"
+        }
+      ],
+      "evidence": [
+        "src/DiscoveryArea/controllers/layers_setting_panel_controller.py",
+        "src/DiscoveryArea/controllers/canvas_layers_panel_controller.py",
+        "src/DiscoveryArea/ui/tooltip_settings.ui",
+        "src/DiscoveryArea/ui/previews_settings.ui",
+        "src/DiscoveryArea/thumbnail_config.py",
+        "src/DiscoveryArea/thumbnails/repository.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "filtering.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "filters",
+          "title": "Filter the visible Items"
+        },
+        {
+          "anchor": "rules",
+          "title": "Choose a rule type"
+        },
+        {
+          "anchor": "advanced-query",
+          "title": "Build an Advanced query"
+        },
+        {
+          "anchor": "apply",
+          "title": "Apply or pause edited conditions"
+        },
+        {
+          "anchor": "check",
+          "title": "Check which records matched"
+        }
+      ],
+      "evidence": [
+        "src/DiscoveryArea/controllers/filters_panel_controller.py",
+        "src/DiscoveryArea/ui/filters_panel.ui",
+        "src/DiscoveryArea/filters.py",
+        "src/DiscoveryArea/advanced_query.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "colors-and-sizes.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "appearance",
+          "title": "Color points by a field"
+        },
+        {
+          "anchor": "modes",
+          "title": "Choose a color mode"
+        },
+        {
+          "anchor": "custom",
+          "title": "Highlight conditions with Custom colors"
+        },
+        {
+          "anchor": "size",
+          "title": "Adjust sizes, borders and previews"
+        },
+        {
+          "anchor": "distribution",
+          "title": "Compare category percentages"
+        }
+      ],
+      "evidence": [
+        "src/DiscoveryArea/controllers/appearance_panel_controller.py",
+        "src/DiscoveryArea/ui/appearance_panel.ui",
+        "src/DiscoveryArea/canvas/style_preparation.py",
+        "src/application_settings/presets_service.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "palettes-and-gradients.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "palettes",
+          "title": "Choose and customize a palette"
+        },
+        {
+          "anchor": "gradients",
+          "title": "Choose a gradient"
+        },
+        {
+          "anchor": "stops",
+          "title": "Edit color stops and read the scale"
+        }
+      ],
+      "evidence": [
+        "src/DiscoveryArea/controllers/appearance_panel_controller.py",
+        "src/DiscoveryArea/controllers/palette_picker_controller.py",
+        "src/DiscoveryArea/controllers/gradient_editor_controller.py",
+        "src/DiscoveryArea/controllers/gradient_save_dialog_controller.py",
+        "src/application_settings/gradient_presets_service.py",
+        "src/application_settings/palette_presets_service.py",
+        "src/shared/color_gradients.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "slicer.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "slicer",
+          "title": "Step through a field"
+        },
+        {
+          "anchor": "range",
+          "title": "Interpret the interval"
+        },
+        {
+          "anchor": "save-slice",
+          "title": "Reuse a sequence"
+        }
+      ],
+      "evidence": [
+        "src/DiscoveryArea/controllers/slicer_panel_controller.py",
+        "src/DiscoveryArea/ui/slicer_panel.ui",
+        "src/DiscoveryArea/slicing.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "point-arrangement.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "transform",
+          "title": "Apply an arrangement"
+        },
+        {
+          "anchor": "spacing",
+          "title": "Control the grid and spacing"
+        },
+        {
+          "anchor": "reset",
+          "title": "Save or undo the arrangement"
+        }
+      ],
+      "evidence": [
+        "src/DiscoveryArea/controllers/transform_panel_controller.py",
+        "src/DiscoveryArea/controllers/transform_element_controllers.py",
+        "src/DiscoveryArea/ui/transform_grid_element.ui",
+        "src/DiscoveryArea/ui/transform_overlap_element.ui",
+        "src/DiscoveryArea/transforms.py",
+        "src/DiscoveryArea/transform_service.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "lasso-selection.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "groups",
+          "title": "Save a lasso group"
+        },
+        {
+          "anchor": "refine",
+          "title": "Refine a saved area"
+        },
+        {
+          "anchor": "overlap",
+          "title": "Read overlapping selections"
+        }
+      ],
+      "evidence": [
+        "src/DiscoveryArea/controllers/canvas_tools_panel_controller.py",
+        "src/DiscoveryArea/ui/canvas_tools.ui",
+        "src/DiscoveryArea/ui/save_group_options.ui",
+        "src/DiscoveryArea/canvas/widget.py",
+        "src/DiscoveryArea/controllers/main_controller.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "nearest-neighbors.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "neighbors",
+          "title": "Find and save neighbors"
+        },
+        {
+          "anchor": "scope-metric",
+          "title": "Choose the metric and search scope"
+        },
+        {
+          "anchor": "met-neighbor",
+          "title": "Find the closest match to Carmencita"
+        }
+      ],
+      "evidence": [
+        "src/DiscoveryArea/controllers/selection_actions_dialog_controller.py",
+        "src/DiscoveryArea/ui/selection_actions_dialog.ui",
+        "src/DiscoveryArea/nearest_neighbors.py"
+      ],
+      "workflow_execution": "Rendered the result gallery in isolation with the pinned MET vectors and media. The release cosine search for Carmencita returned 5,399 matches. No group saved."
+    },
+    {
+      "page": "snapshots.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "snapshots",
+          "title": "Save and restore a snapshot"
+        },
+        {
+          "anchor": "update",
+          "title": "Update or rename a saved view"
+        },
+        {
+          "anchor": "presets",
+          "title": "Reuse individual settings"
+        },
+        {
+          "anchor": "workflow",
+          "title": "Compare color prints with all artworks"
+        }
+      ],
+      "evidence": [
+        "src/DiscoveryArea/controllers/snapshots_panel_controller.py",
+        "src/DiscoveryArea/ui/snapshots_panel.ui",
+        "src/application_settings/presets_service.py",
+        "src/DiscoveryArea/controllers/canvas_layers_panel_controller.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "figures.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "start",
+          "title": "Choose an output"
+        },
         {
           "anchor": "panels",
           "title": "Find the Figures panels"
-        },
+        }
+      ],
+      "evidence": [
+        "src/FiguresArea/controllers/main_controller.py",
+        "src/FiguresArea/ui/figures_area.ui",
+        "src/FiguresArea/controllers/figure_settings_panel_controller.py",
+        "src/FiguresArea/controllers/snapshot_sources_panel_controller.py"
+      ],
+      "workflow_execution": "Reviewed still and GIF export settings in the tagged UI and controllers. No figure or GIF rendered through the packaged app. See batch_2_2026_12_10 for scope and limits."
+    },
+    {
+      "page": "creating-figures.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
         {
           "anchor": "create",
           "title": "Create a figure from snapshots"
         },
         {
-          "anchor": "edit-plots",
-          "title": "Edit a plot or figure element"
+          "anchor": "sources",
+          "title": "Update a snapshot in a plot"
         },
+        {
+          "anchor": "tabs",
+          "title": "Manage figure tabs"
+        }
+      ],
+      "evidence": [
+        "src/FiguresArea/controllers/main_controller.py",
+        "src/FiguresArea/controllers/snapshot_sources_panel_controller.py",
+        "src/FiguresArea/controllers/plot_tab_controller.py",
+        "src/FiguresArea/ui/figures_area.ui",
+        "src/FiguresArea/controllers/saved_tabs_controller.py",
+        "src/FiguresArea/controllers/figure_settings_panel_controller.py",
+        "tests/unit/test_area_controllers.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "editing-plots.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "edit-plots",
+          "title": "Change one plot"
+        },
+        {
+          "anchor": "components",
+          "title": "Choose which settings to reuse"
+        },
+        {
+          "anchor": "elements",
+          "title": "Edit text, pins or plot contents"
+        }
+      ],
+      "evidence": [
+        "src/FiguresArea/controllers/plot_tab_controller.py",
+        "src/FiguresArea/ui/plot_preset_panel.ui",
+        "src/FiguresArea/controllers/figure_settings_panel_controller.py",
+        "tests/unit/test_area_controllers.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "figure-layout.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
         {
           "anchor": "layout",
           "title": "Set page size and layout"
+        },
+        {
+          "anchor": "fit",
+          "title": "Fit plots to the page"
         },
         {
           "anchor": "text",
           "title": "Add titles and captions"
         },
         {
+          "anchor": "caption-methods",
+          "title": "Include methods in a caption"
+        }
+      ],
+      "evidence": [
+        "src/FiguresArea/controllers/figure_settings_panel_controller.py",
+        "src/FiguresArea/controllers/plot_tab_controller.py",
+        "src/FiguresArea/page_layout.py",
+        "src/FiguresArea/ui/caption_text_dialog.ui",
+        "src/FiguresArea/controllers/settings_units.py",
+        "tests/unit/test_area_controllers.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "markers-and-legends.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
           "anchor": "markers-legends",
-          "title": "Style markers and legends"
+          "title": "Style points and pins"
         },
         {
-          "anchor": "comparison",
-          "title": "Make a two-view comparison"
+          "anchor": "legends",
+          "title": "Set up categories and color scales"
         },
+        {
+          "anchor": "sharing",
+          "title": "Decide when to share a legend"
+        }
+      ],
+      "evidence": [
+        "src/FiguresArea/controllers/figure_settings_panel_controller.py",
+        "src/FiguresArea/legend_data.py",
+        "src/FiguresArea/renderer.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "comparing-views.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "comparison",
+          "title": "Compare all artworks with color prints"
+        },
+        {
+          "anchor": "labels",
+          "title": "Label the comparison and export it"
+        }
+      ],
+      "evidence": [
+        "src/FiguresArea/controllers/plot_tab_controller.py",
+        "src/FiguresArea/controllers/figure_settings_panel_controller.py",
+        "src/FiguresArea/legend_data.py",
+        "tests/unit/test_area_controllers.py"
+      ],
+      "workflow_execution": "Rendered the real Figure Settings panel with All Items loaded and columns set to 2. Checked the layout workflow in release source and tests. No figure saved or exported."
+    },
+    {
+      "page": "exporting-figures.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
         {
           "anchor": "export",
           "title": "Export a still figure"
         },
         {
-          "anchor": "animation",
-          "title": "Create and export an animation"
+          "anchor": "format",
+          "title": "Choose a format"
+        },
+        {
+          "anchor": "data",
+          "title": "Save the map or data separately"
         }
       ],
       "evidence": [
-        "src/FiguresArea/README.md",
         "src/FiguresArea/controllers/main_controller.py",
-        "src/FiguresArea/controllers/figure_settings_panel_controller.py",
-        "src/FiguresArea/controllers/snapshot_animation_tab_controller.py",
-        "src/FiguresArea/ui/animation_export_dialog.ui",
-        "src/FiguresArea/controllers/plot_tab_controller.py",
         "src/FiguresArea/renderer.py",
-        "src/FiguresArea/domain.py",
-        "src/FiguresArea/legend_data.py",
-        "src/FiguresArea/page_layout.py",
-        "src/FiguresArea/controllers/snapshot_sources_panel_controller.py",
-        "src/FiguresArea/ui/plot_preset_panel.ui",
-        "src/FiguresArea/ui/animation_panel.ui",
-        "src/FiguresArea/controllers/animation_export_dialog_controller.py"
+        "src/FiguresArea/controllers/figure_settings_panel_controller.py"
       ],
-      "workflow_execution": "Reviewed still and GIF export settings in the tagged UI and controllers. No figure or GIF rendered through the packaged app. See batch_2_2026_12_10 for scope and limits."
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "animations.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "animation",
+          "title": "Create an animation"
+        },
+        {
+          "anchor": "frames",
+          "title": "Preview and edit frames"
+        },
+        {
+          "anchor": "gif",
+          "title": "Export and check the GIF"
+        }
+      ],
+      "evidence": [
+        "src/FiguresArea/controllers/snapshot_animation_tab_controller.py",
+        "src/FiguresArea/controllers/animation_export_dialog_controller.py",
+        "src/FiguresArea/ui/animation_export_dialog.ui",
+        "src/FiguresArea/ui/animation_panel.ui"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
     },
     {
       "page": "glossary.html",
@@ -567,7 +1472,26 @@
     },
     {
       "page": "troubleshooting.html",
-      "status": "expanded-source-reviewed",
+      "status": "restructured-source-reviewed",
+      "tasks": [
+        {
+          "anchor": "symptoms",
+          "title": "Find your symptom"
+        },
+        {
+          "anchor": "report",
+          "title": "Collect a useful problem report"
+        }
+      ],
+      "evidence": [
+        "src/MainWindow/controllers/diagnostics_dialog_controller.py",
+        "src/MainWindow/ui/diagnostics_dialog.ui"
+      ],
+      "workflow_execution": "Verified the coordinate and membership counts using isolated exports. No forced save failure or playback test. See batch_2_2026_12_10 for scope and limits."
+    },
+    {
+      "page": "startup-problems.html",
+      "status": "restructured-source-reviewed",
       "tasks": [
         {
           "anchor": "installation",
@@ -580,10 +1504,23 @@
         {
           "anchor": "example",
           "title": "The MET example does not finish downloading"
-        },
+        }
+      ],
+      "evidence": [
+        "src/MainWindow/controllers/project_chooser_controller.py",
+        "src/MainWindow/controllers/project_save_panel_controller.py",
+        "src/MainWindow/controllers/starter_collection_controller.py",
+        "src/application_storage/service.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "data-problems.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
         {
           "anchor": "items",
-          "title": "Items is empty or Discovery is unavailable"
+          "title": "The Items table is empty or Discovery is unavailable"
         },
         {
           "anchor": "matching",
@@ -591,36 +1528,58 @@
         },
         {
           "anchor": "jobs",
-          "title": "A model, preview, or calculation fails"
+          "title": "A model, preview or calculation fails"
         },
+        {
+          "anchor": "import-errors",
+          "title": "A vector import fails"
+        }
+      ],
+      "evidence": [
+        "src/EmbeddingsArea/controllers/vector_data_card_controller.py",
+        "src/EmbeddingsArea/exchange/service.py",
+        "src/MediaArea/controllers/thumbnails_panel_controller.py",
+        "src/MetadataArea/controllers/link_tables_dialog_controller.py"
+      ],
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
+    },
+    {
+      "page": "view-problems.html",
+      "status": "restructured-source-reviewed",
+      "tasks": [
         {
           "anchor": "canvas",
           "title": "The map is blank or looks unexpected"
+        },
+        {
+          "anchor": "query",
+          "title": "An edited query has no effect"
+        },
+        {
+          "anchor": "images",
+          "title": "Some images or colors are missing"
         },
         {
           "anchor": "figures",
           "title": "Figures is unavailable or the export looks wrong"
         },
         {
-          "anchor": "report",
-          "title": "Collect a useful problem report"
+          "anchor": "gif-playback",
+          "title": "My GIF does not move"
         }
       ],
       "evidence": [
-        "Failure states and user messages in the source files listed for the workspace guides",
-        "src/MainWindow/controllers/diagnostics_dialog_controller.py",
         "src/DiscoveryArea/controllers/filters_panel_controller.py",
-        "src/MainWindow/controllers/project_save_panel_controller.py",
         "src/DiscoveryArea/service.py",
         "src/DiscoveryArea/canvas/export.py",
-        "src/MetadataArea/group_service.py",
-        "src/FiguresArea/ui/animation_export_dialog.ui"
+        "src/FiguresArea/ui/animation_export_dialog.ui",
+        "src/FiguresArea/controllers/plot_tab_controller.py"
       ],
-      "workflow_execution": "Verified the coordinate and membership counts using isolated exports. No forced save failure or playback test. See batch_2_2026_12_10 for scope and limits."
+      "workflow_execution": "No new end-to-end workflow executed. See the workspace overview for earlier isolated checks."
     }
   ],
   "screenshots": {
-    "status": "Application-rendered captures with numbered overlays and enlargement pages | per-view provenance in the capture manifest",
+    "status": "41 application captures at 2x | 74 annotated views including 40 focused control details | geometry and source checks in the capture manifest",
     "generated_in_this_pass": true,
     "embedded_in_guides": true,
     "approved_scope": [
@@ -653,7 +1612,18 @@
       "group-export",
       "storage-settings",
       "vector-export",
-      "canvas-previews"
+      "canvas-previews",
+      "project-menu",
+      "eidora-menu",
+      "media-unlinked",
+      "vector-actions",
+      "vector-info",
+      "metadata-source",
+      "metadata-tab-menu",
+      "metadata-record-menu",
+      "neighbor-search",
+      "new-figure",
+      "comparison-layout"
     ],
     "rendered": [
       "assets/images/canvas-tools.png",
@@ -685,7 +1655,18 @@
       "assets/images/group-export.png",
       "assets/images/storage-settings.png",
       "assets/images/vector-export.png",
-      "assets/images/canvas-previews.png"
+      "assets/images/canvas-previews.png",
+      "assets/images/project-menu.png",
+      "assets/images/eidora-menu.png",
+      "assets/images/media-unlinked.png",
+      "assets/images/vector-actions.png",
+      "assets/images/vector-info.png",
+      "assets/images/metadata-source.png",
+      "assets/images/metadata-tab-menu.png",
+      "assets/images/metadata-record-menu.png",
+      "assets/images/neighbor-search.png",
+      "assets/images/new-figure.png",
+      "assets/images/comparison-layout.png"
     ],
     "remaining_descriptions": [],
     "manifest": "assets/images/capture-manifest.json",
@@ -702,9 +1683,10 @@
       "Storage | Which cleanup action removes projects? The three markers point to the actual actions on the Storage tab. Isolated example paths and the pinned collection size are shown. No cleanup or move ran.",
       "Export Embeddings | Where do I keep filenames and check the file count? The real NPZ preview is scrolled to the source identifiers. Its illustrative coefficients are explained in the caption. The saved vectors were verified in a separate service check.",
       "Discovery | Which slider changes size, which controls density and how do I restore automatic adjustment? The real Previews popover shows the MET image set and chain button.",
-      "Where are the Layers controls? Reuse the native MET screenshot with a focused view above the map. The two markers distinguish the Previews checkbox from its settings arrow. The enlargement shows the uncropped screenshot."
+      "Where are the Layers controls? Reuse the native MET screenshot with a focused view above the map. The two markers distinguish the Previews checkbox from its settings arrow. The enlargement shows the uncropped screenshot.",
+      "Focused controls | Reuse the measured regions of the overview, toolbar and settings images. Show the clicked button or command with a separate outline and number sequential actions. Menu actions share one original with different overlays. Full-size views retain the marks and link back to each relevant task."
     ],
-    "policy": "Capture method and reviewed guide approved for publication on 2026-12-10.",
+    "policy": "The user approved publishing the revised guides and introductory images on 2026-12-11. GitHub Actions records the deployment outcome.",
     "native_validation": {
       "discovery-lasso.png": {
         "reason": "Actual Discovery parent and splitters; unrelated panels collapsed for this detail. No control relayout or renderer patch.",
@@ -833,14 +1815,14 @@
     }
   },
   "validation": {
-    "local_links_and_anchors": "Passed | 11 guides | 84 sections | 34 enlargement pages | 754 local references",
-    "page_structure": "Passed | one current link and h1 per guide, unique anchors and matching contents links",
-    "public_html_and_manifest_privacy": "Passed | no personal paths or unfinished placeholders",
-    "desktop_mobile_keyboard": "12 Chrome browser checks passed for search, keyboard and focus, current navigation, subpaths, no JavaScript and responsive layouts at 1440, 768, 390 and 320 CSS px.",
-    "images": "30 application captures at 2x | 403 source hashes matched v0.3.2.",
-    "visual_review": "Layers bar and thumbnail cross-link inspected at desktop and phone widths. All eight comparison images and three review actions checked in temporary Chrome.",
-    "annotated_enlargement": "34 enlargement pages retain separate overlays and original image links.",
-    "maintenance": "Pagefind indexed 11 guides. The existing preview-layer anchor and both contents lists are preserved."
+    "local_links_and_anchors": "Passed | 56 guides | 191 sections | 74 enlargement pages | 5,118 local references",
+    "page_structure": "Passed | Each guide has one current link, one h1, unique anchors and matching desktop and mobile section links. The recorded tasks match the searchable sections.",
+    "public_html_and_manifest_privacy": "Passed | Scanned guide text, image and fixture manifests, staged HTML, annotations, search fragments and coverage for private paths. Inspected the rendered images. The precompiled Pagefind WebAssembly modules contain upstream compiler paths, with no local account or project references.",
+    "desktop_mobile_keyboard": "25 headless Chrome tests passed. Checked all 56 guides at 1440, 768, 390 and 320 CSS pixels. Coverage includes keyboard activation and enlargement of control details, navigation, search, bookmarks, repository prefixes and the JavaScript-disabled fallback.",
+    "images": "41 application captures at 2x | 517 source hashes for 177 distinct files matched v0.3.2. The six reused views with new control geometry retain identical PNGs.",
+    "visual_review": "Inspected all 40 new focused views at desktop display size, with representative phone layouts. Measured all 43 new placements at 1440, 390 and 320 CSS pixels and checked the full-resolution overlays at a phone width.",
+    "annotated_enlargement": "78 placements use 74 enlargement pages. Return links connect each use to the guide section. Shared views include Item selection, Fit canvas to items, Create Previews and the Snapshots panel. On narrow screens, each focused enlargement scrolls to its marks or the first action when the whole sequence cannot fit.",
+    "maintenance": "Pagefind indexed 56 guides. Verified that every original guide ID remains available. All 73 moved section bookmarks reached the topic under a repository prefix. Guide links target the new sections directly."
   },
   "remaining_validation": [
     "Install, launch and update packaged builds on supported operating systems.",
@@ -988,8 +1970,8 @@
         "panel": "Project chooser",
         "sections": [
           "projects.html#controls",
-          "projects.html#open",
-          "projects.html#create",
+          "opening-projects.html#open",
+          "opening-projects.html#create",
           "quick-start.html#example"
         ],
         "functions": [
@@ -1005,8 +1987,8 @@
         "panel": "Project menu and main-window controls",
         "sections": [
           "projects.html#controls",
-          "projects.html#save",
-          "projects.html#rename-delete"
+          "saving-projects.html#save",
+          "saving-projects.html#rename-delete"
         ],
         "functions": [
           "Switch/rename/delete project",
@@ -1020,7 +2002,7 @@
       {
         "panel": "Settings | General",
         "sections": [
-          "projects.html#settings"
+          "project-settings.html#settings"
         ],
         "functions": [
           "Appearance",
@@ -1032,7 +2014,7 @@
       {
         "panel": "Settings | Storage",
         "sections": [
-          "projects.html#settings"
+          "project-settings.html#settings"
         ],
         "functions": [
           "Inspect usage",
@@ -1045,8 +2027,8 @@
       {
         "panel": "Settings | Presets",
         "sections": [
-          "projects.html#settings",
-          "discovery.html#appearance"
+          "project-settings.html#settings",
+          "colors-and-sizes.html#appearance"
         ],
         "functions": [
           "Select project/category",
@@ -1073,7 +2055,7 @@
       {
         "panel": "Methods & Citations",
         "sections": [
-          "projects.html#methods"
+          "methods-and-citations.html#methods"
         ],
         "functions": [
           "Choose saved result and scope",
@@ -1087,9 +2069,9 @@
         "panel": "Media Sources",
         "sections": [
           "assets.html#panels",
-          "assets.html#add",
-          "assets.html#link",
-          "assets.html#maintain"
+          "adding-media.html#add",
+          "linking-media.html#link",
+          "media-sources.html#maintain"
         ],
         "functions": [
           "Import file/folder/ZIP by media type",
@@ -1104,8 +2086,8 @@
         "panel": "Preview Assets",
         "sections": [
           "assets.html#panels",
-          "assets.html#previews",
-          "assets.html#manage-previews"
+          "preview-assets.html#previews",
+          "managing-previews.html#manage-previews"
         ],
         "functions": [
           "Follow progress",
@@ -1118,7 +2100,7 @@
       {
         "panel": "Preview inspectors",
         "sections": [
-          "assets.html#manage-previews"
+          "managing-previews.html#manage-previews"
         ],
         "functions": [
           "Select generated clip or excerpt",
@@ -1132,8 +2114,9 @@
         "panel": "Models",
         "sections": [
           "embeddings.html#panels",
-          "embeddings.html#models",
-          "embeddings.html#run"
+          "model-zoo.html#models",
+          "model-zoo.html#installed",
+          "running-models.html#run"
         ],
         "functions": [
           "Browse Model Zoo",
@@ -1146,10 +2129,12 @@
       {
         "panel": "Vector Data | Progress and Info",
         "sections": [
-          "embeddings.html#panels",
-          "embeddings.html#import",
-          "embeddings.html#export",
-          "embeddings.html#reduce"
+          "vector-data.html#inspect",
+          "vector-data.html#resume",
+          "vector-data.html#manage",
+          "importing-vectors.html#import",
+          "exporting-vectors.html#export",
+          "dimensionality-reduction.html#reduce"
         ],
         "functions": [
           "Import vectors and inspect proposed Items",
@@ -1163,8 +2148,10 @@
       {
         "panel": "Vector Data | Clusters",
         "sections": [
-          "embeddings.html#panels",
-          "embeddings.html#clusters"
+          "vector-data.html#inspect",
+          "clustering.html#clusters",
+          "clustering.html#settings",
+          "clustering.html#manage"
         ],
         "functions": [
           "Add clustering",
@@ -1178,9 +2165,9 @@
         "panel": "Metadata Table | Items",
         "sections": [
           "metadata.html#panels",
-          "metadata.html#inspect",
-          "metadata.html#replace",
-          "metadata.html#export"
+          "editing-metadata.html#inspect",
+          "updating-metadata.html#replace",
+          "exporting-metadata.html#export"
         ],
         "functions": [
           "Search/sort",
@@ -1195,10 +2182,10 @@
       {
         "panel": "Metadata Table | source tabs",
         "sections": [
-          "metadata.html#import",
-          "metadata.html#link",
-          "metadata.html#inspect",
-          "metadata.html#replace"
+          "importing-metadata.html#import",
+          "linking-records.html#link",
+          "editing-metadata.html#inspect",
+          "updating-metadata.html#replace"
         ],
         "functions": [
           "Import/sample/type fields",
@@ -1212,8 +2199,8 @@
         "panel": "Groups | Clusters, Manual and Nearest Neighbors",
         "sections": [
           "metadata.html#panels",
-          "metadata.html#groups",
-          "metadata.html#export"
+          "metadata-groups.html#groups",
+          "exporting-metadata.html#export"
         ],
         "functions": [
           "Browse source-specific saved membership",
@@ -1228,7 +2215,7 @@
         "panel": "Projections",
         "sections": [
           "discovery.html#scope",
-          "discovery.html#projections"
+          "projections.html#projections"
         ],
         "functions": [
           "Random and saved coordinate views",
@@ -1242,7 +2229,7 @@
       {
         "panel": "Transform",
         "sections": [
-          "discovery.html#transform"
+          "point-arrangement.html#transform"
         ],
         "functions": [
           "Snap To Grid",
@@ -1257,7 +2244,7 @@
       {
         "panel": "Filters | Simple and Advanced",
         "sections": [
-          "discovery.html#filters"
+          "filtering.html#filters"
         ],
         "functions": [
           "Selection/slider/range rules",
@@ -1273,8 +2260,8 @@
       {
         "panel": "Canvas tools",
         "sections": [
-          "discovery.html#navigate",
-          "discovery.html#groups"
+          "canvas-tools.html#navigate",
+          "lasso-selection.html#groups"
         ],
         "functions": [
           "Pan/select/zoom/lasso",
@@ -1290,7 +2277,7 @@
       {
         "panel": "Layers, camera and crop",
         "sections": [
-          "discovery.html#layers"
+          "layers-and-framing.html#layers"
         ],
         "functions": [
           "Enable layers/open settings",
@@ -1303,7 +2290,7 @@
       {
         "panel": "Tooltip settings",
         "sections": [
-          "discovery.html#tooltip-settings"
+          "tooltips-and-previews.html#tooltip-settings"
         ],
         "functions": [
           "Select/order/copy metadata and group fields",
@@ -1317,8 +2304,8 @@
       {
         "panel": "Pins settings",
         "sections": [
-          "discovery.html#pin-settings",
-          "discovery.html#inspect"
+          "item-details.html#pin-settings",
+          "item-details.html#inspect"
         ],
         "functions": [
           "Select/order/copy fields",
@@ -1333,7 +2320,7 @@
       {
         "panel": "Previews settings",
         "sections": [
-          "discovery.html#preview-layer"
+          "tooltips-and-previews.html#preview-layer"
         ],
         "functions": [
           "Select image preview set",
@@ -1346,7 +2333,7 @@
       {
         "panel": "Slicer",
         "sections": [
-          "discovery.html#slicer"
+          "slicer.html#slicer"
         ],
         "functions": [
           "Choose field",
@@ -1362,7 +2349,7 @@
       {
         "panel": "Appearance | Points",
         "sections": [
-          "discovery.html#appearance"
+          "colors-and-sizes.html#appearance"
         ],
         "functions": [
           "Single/mapped size and fill",
@@ -1377,7 +2364,7 @@
       {
         "panel": "Appearance | Borders",
         "sections": [
-          "discovery.html#appearance"
+          "colors-and-sizes.html#appearance"
         ],
         "functions": [
           "Border width/color/opacity",
@@ -1388,8 +2375,8 @@
       {
         "panel": "Appearance | Previews",
         "sections": [
-          "discovery.html#appearance",
-          "discovery.html#preview-layer"
+          "colors-and-sizes.html#appearance",
+          "tooltips-and-previews.html#preview-layer"
         ],
         "functions": [
           "Image opacity",
@@ -1401,7 +2388,7 @@
       {
         "panel": "Snapshots",
         "sections": [
-          "discovery.html#snapshots"
+          "snapshots.html#snapshots"
         ],
         "functions": [
           "Save/restore/update/rename/delete views",
@@ -1414,8 +2401,8 @@
       {
         "panel": "Item details and Nearest Neighbors",
         "sections": [
-          "discovery.html#inspect",
-          "discovery.html#groups"
+          "item-details.html#inspect",
+          "lasso-selection.html#groups"
         ],
         "functions": [
           "Inspect media/metadata",
@@ -1431,8 +2418,8 @@
         "panel": "Figures | Snapshots",
         "sections": [
           "figures.html#panels",
-          "figures.html#create",
-          "figures.html#text"
+          "creating-figures.html#create",
+          "figure-layout.html#text"
         ],
         "functions": [
           "Drag into plot/timeline",
@@ -1445,8 +2432,8 @@
       {
         "panel": "Figures | tabs and canvas",
         "sections": [
-          "figures.html#create",
-          "figures.html#edit-plots"
+          "creating-figures.html#create",
+          "editing-plots.html#edit-plots"
         ],
         "functions": [
           "Create/rename/delete figure",
@@ -1460,7 +2447,7 @@
       {
         "panel": "Per-plot Presets",
         "sections": [
-          "figures.html#edit-plots"
+          "editing-plots.html#edit-plots"
         ],
         "functions": [
           "Identify captured source",
@@ -1473,7 +2460,7 @@
       {
         "panel": "Figure Settings | Layout",
         "sections": [
-          "figures.html#layout"
+          "figure-layout.html#layout"
         ],
         "functions": [
           "Page size/mode/units/DPI",
@@ -1487,7 +2474,7 @@
       {
         "panel": "Figure Settings | Text",
         "sections": [
-          "figures.html#text"
+          "figure-layout.html#text"
         ],
         "functions": [
           "Title/subtitle/caption/panel-label visibility and style",
@@ -1500,7 +2487,7 @@
       {
         "panel": "Figure Settings | Markers",
         "sections": [
-          "figures.html#markers-legends"
+          "markers-and-legends.html#markers-legends"
         ],
         "functions": [
           "Point and pin size/opacity",
@@ -1512,7 +2499,7 @@
       {
         "panel": "Figure Settings | Legend",
         "sections": [
-          "figures.html#markers-legends"
+          "markers-and-legends.html#markers-legends"
         ],
         "functions": [
           "Independent category/color-scale controls",
@@ -1527,7 +2514,7 @@
         "panel": "Figure Settings | presets and output",
         "sections": [
           "figures.html#panels",
-          "figures.html#export"
+          "exporting-figures.html#export"
         ],
         "functions": [
           "Save/apply/manage page-setting presets",
@@ -1539,7 +2526,7 @@
       {
         "panel": "Animation timeline",
         "sections": [
-          "figures.html#animation"
+          "animations.html#animation"
         ],
         "functions": [
           "Snapshot/Slicer frames",
@@ -2495,5 +3482,134 @@
   "discovery_layers_2026_12_10": {
     "status": "Approved for commit, push and publication on 2026-12-10",
     "verification": "Rendered the v0.3.2 MET fixture again with five additional widget bounds. The PNG matched the published hash. The native renderer uploaded 5,400 points and completed two frames. The overlay uses the captured control geometry. No live project or packaged workflow was exercised."
+  },
+  "guide_restructure_2026_12_11": {
+    "scope": "Extend the Embeddings structure to Projects, Media, Metadata, Discovery, Figures and Troubleshooting. Introduction, Installation, Quickstart and Glossary remain self-contained pages. Each topic has a short introduction, a task-first reading order and two responsive section lists.",
+    "revision": "v0.3.2 | 1b7049869d73e9291177d9efa382f016cfddd5a6",
+    "source_check": "Checked the tagged forms and controller labels for project actions, settings, diagnostics, source controls, metadata matching, groups, projection and layer controls, filters, selections, plot editing and GIF output. Read the tagged Filters form without the local development edit. Prior workflow evidence and limits remain with the associated workspace. Checked project name validation and folder naming against the tagged project service and new project dialog.",
+    "planned_topics": {
+      "Projects": [
+        "Create or open a project",
+        "Saving and backups",
+        "Settings and storage",
+        "Methods and citations"
+      ],
+      "Media": [
+        "Adding media",
+        "Linking media",
+        "Preview Assets",
+        "Managing previews",
+        "Managing sources"
+      ],
+      "Metadata": [
+        "Importing metadata",
+        "Linking records",
+        "Editing values",
+        "Updating sources",
+        "Groups and clusters",
+        "Exporting metadata"
+      ],
+      "Discovery": [
+        "Projections",
+        "Canvas tools",
+        "Layers and framing",
+        "Item details and pins",
+        "Tooltips and previews",
+        "Filtering",
+        "Colors and sizes",
+        "Palettes and gradients",
+        "Slicer",
+        "Point arrangement",
+        "Lasso selection",
+        "Nearest neighbors",
+        "Snapshots and presets"
+      ],
+      "Figures": [
+        "Creating figures",
+        "Editing plots",
+        "Page layout and text",
+        "Markers and legends",
+        "Comparing views",
+        "Exporting figures",
+        "Animations"
+      ],
+      "Troubleshooting": [
+        "Startup and projects",
+        "Missing data and failed jobs",
+        "Maps and exports"
+      ]
+    },
+    "tests_inspected": [
+      "tests/unit/test_project_and_metadata_services.py",
+      "tests/unit/test_application_storage.py",
+      "tests/unit/test_project_methods.py",
+      "tests/unit/test_media_linking.py",
+      "tests/unit/test_media_preview_workflow.py",
+      "tests/unit/test_metadata_relationships.py",
+      "tests/unit/test_metadata_source_replacement.py",
+      "tests/unit/test_metadata_groups.py",
+      "tests/unit/test_discovery_filters.py",
+      "tests/unit/test_discovery_layers_pins.py",
+      "tests/unit/test_discovery_nearest_neighbors.py",
+      "tests/unit/test_discovery_lasso_workflow.py",
+      "tests/unit/test_discovery_transforms.py",
+      "tests/unit/test_discovery_service_methods.py",
+      "tests/unit/test_figure_export.py",
+      "tests/unit/test_figure_auto_layout.py",
+      "tests/unit/test_animation_export_dialog.py"
+    ],
+    "limits": "Source and local guide review. Development test cases provide context only. No application suite, packaged workflow, live project, new Qt capture, physical mobile device or assistive technology session. No commit or publication.",
+    "navigation": "Seven expandable groups with 45 topic pages and four direct guides. The active group opens on its overview and topics. On phones, Contents opens with the current link visible. Its scroll position is independent of the article.",
+    "verification": "See validation for the local build, desktop and mobile layouts, old bookmarks, search, images and privacy checks."
+  },
+  "guide_notice_removal_2026_12_11": {
+    "change": "Removed the draft notice from the 52 overview and topic pages at the user’s request. All 56 guides retain the EIDORA 0.3.2 version label.",
+    "scope": "Local documentation only. This change leaves the recorded source and workflow verification limits in place."
+  },
+  "introductory_screenshot_review_2026_12_11": {
+    "review": "docs/screenshot-review.html",
+    "revision": "EIDORA v0.3.2 | 1b7049869d73e9291177d9efa382f016cfddd5a6",
+    "scope": "Reviewed the first actions, visible controls and existing illustrations on all 56 guides. Recommended reuse or repositioning on 22 pages, 11 shared captures across 17 pages, and no changes on 17 pages. Reuse also includes the Item selection button on Nearest neighbors and the linked state on Linking media.",
+    "first_round": [
+      "Project name menu",
+      "Unlinked media source with Items available",
+      "Completed vector card menu",
+      "Selected metadata source with linking enabled",
+      "Nearest Neighbors tab",
+      "New figure choices",
+      "Two-column comparison in Figure Settings"
+    ],
+    "second_round": [
+      "EIDORA menu",
+      "Completed vector card with Info selected",
+      "Record menu for bulk edits",
+      "Metadata source tab menu"
+    ],
+    "sources": "Checked existing captures, annotation targets and the tagged project and EIDORA menus, Media source row states, vector card controls and actions, metadata tab and record menus, Discovery tools and selection dialog, and Figures controls. Reviewed local unit test examples for the Model Zoo button, completed card menu and saved neighbors.",
+    "limits": "The user approved local screenshot production and requested marked controls. EIDORA 0.3.2 has no Add Plot menu at the edge of a plot. The comparison uses Layout and apply. Source and isolated fixture checks do not establish an end-to-end desktop workflow.",
+    "implementation": {
+      "guides_with_new_captures": 17,
+      "guides_reusing_only": 22,
+      "guides_without_new_images": 17,
+      "captures": [
+        "project-menu",
+        "eidora-menu",
+        "media-unlinked",
+        "vector-actions",
+        "vector-info",
+        "metadata-source",
+        "metadata-tab-menu",
+        "metadata-record-menu",
+        "neighbor-search",
+        "new-figure",
+        "comparison-layout"
+      ],
+      "focused_views": 40,
+      "focused_placements": 43,
+      "reuse": "Moved the existing annotated chooser to Create a project. The other 38 updated guides use focused details with separate geometry-based overlays. Single buttons use outlines, and numbers indicate click order where needed.",
+      "verification": "Captured real app widgets from the pinned release with isolated example data. Verified menu commands were available without invoking them. Ran the release cosine search for Carmencita over the pinned MET vectors and verified 5,399 matches and first object 437046. Matched the remeasured native Discovery overview and color view pixel for pixel with their originals.",
+      "figure_check": "Reviewed the release plot controller, Figure Settings, caption dialog and tests/unit/test_area_controllers.py. The plus tab starts a separate figure. The comparison screenshot shows two columns chosen before applying. Titles and captions are enabled in Text and edited on the page.",
+      "limits": "No live project, personal settings or desktop capture. No end-to-end save, export, linked-record edit, figure change, group creation, installer or application test suite."
+    }
   }
 }

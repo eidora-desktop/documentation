@@ -10,6 +10,7 @@ import json
 import re
 import struct
 import xml.etree.ElementTree as ET
+from update_navigation import guide_pages, navigation, related
 
 ROOT = Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
@@ -18,10 +19,15 @@ class Page(HTMLParser):
         self.ids, self.refs, self.images, self.current, self.sections = [], [], [], [], []
         self.h1 = 0
         self.search_bodies, self.search_triggers, self.search_sections = 0, 0, []
+        self.moved, self.enlargements = set(), []
         self.feed(path.read_text())
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if 'id' in a: self.ids.append(a['id'])
+        if tag == 'a' and 'id' in a and a.get('href', '').endswith('#' + a['id']):
+            self.moved.add(a['id'])
+        if tag == 'a' and 'image-link' in a.get('class', '').split() and self.sections:
+            self.enlargements.append((a['href'], self.sections[-1]))
         for key in ('href', 'src'):
             if key in a: self.refs.append(a[key])
         if tag == 'img': self.images.append(a)
@@ -29,22 +35,36 @@ class Page(HTMLParser):
         if tag == 'section': self.sections.append(a.get('id'))
         if 'data-pagefind-body' in a: self.search_bodies += 1
         if 'search-trigger' in a.get('class', '').split(): self.search_triggers += 1
-        if tag == 'section' and a.get('data-pagefind-title'): self.search_sections.append(a.get('id'))
+        if tag == 'section': self.search_sections.append((a.get('id'), a.get('data-pagefind-title')))
         if a.get('aria-current') == 'page': self.current.append(a.get('href'))
 
 paths = [*ROOT.glob('*.html'), *ROOT.glob('assets/images/*-view.html')]
 pages = {p.resolve(): Page(p) for p in paths}
-guides = [ROOT / n for g in json.loads((ROOT/'navigation.json').read_text()) for n,_ in g['pages']]
+groups = json.loads((ROOT/'navigation.json').read_text())
+order = list(guide_pages(groups))
+guides = [ROOT / n for n, _ in order]
 errors, references = [], 0
+coverage = json.loads((ROOT/'docs/coverage.json').read_text())['pages']
+tasks = {entry['page']: [(t['anchor'], t['title']) for t in entry['tasks']] for entry in coverage}
+if set(tasks) != {name for name, _ in order}:
+    errors.append('Guide pages in navigation.json and docs/coverage.json differ')
 for path, page in pages.items():
     if len(page.ids) != len(set(page.ids)): errors.append(f'Duplicate ID: {path.name}')
     if path in guides:
+        source = path.read_text()
+        if navigation(path.name, groups) not in source or related(order, guides.index(path)) not in source:
+            errors.append(f'Stale navigation: {path.name} (run scripts/update_navigation.py)')
         if page.h1 != 1 or page.current != [path.name]: errors.append(f'Navigation/heading: {path.name}')
         if page.search_bodies != 1 or page.search_triggers != 1 or 'search.js' not in page.refs:
             errors.append(f'Missing search integration: {path.name}')
-        if page.search_sections != page.sections: errors.append(f'Missing search section titles: {path.name}')
+        if page.search_sections != tasks.get(path.name):
+            errors.append(f'Search titles or sections differ from docs/coverage.json: {path.name}')
         for anchor in page.sections:
             if page.refs.count('#'+anchor) < 2: errors.append(f'Section contents: {path.name}#{anchor}')
+        for image, anchor in page.enlargements:
+            view = pages.get((path.parent / image).resolve())
+            if not view or f'../../{path.name}#{anchor}' not in view.refs:
+                errors.append(f'Enlargement should return to {path.name}#{anchor}: {image}')
     elif page.search_bodies:
         errors.append(f'Non-guide page included in search: {path.name}')
     if re.search(r'/Users/|\\Users\\|screenshot-placeholder|\bTODO\b|\bTBD\b', path.read_text()):
@@ -57,6 +77,8 @@ for path, page in pages.items():
         if not target.is_file(): errors.append(f'Missing file: {path.name}: {ref}')
         elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
             errors.append(f'Missing anchor: {path.name}: {ref}')
+        elif u.fragment and target in pages and unquote(u.fragment) in pages[target].moved:
+            errors.append(f'Link directly to the moved section: {path.name}: {ref}')
     for img in page.images:
         if 'alt' not in img: errors.append(f'Missing alt: {path.name}')
         src = img.get('src','')

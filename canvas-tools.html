@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Use the vertical toolbar beside the Discovery map to move around, inspect points, draw selections or save an image.">
+<title>Canvas tools | Discovery | EIDORA Documentation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<script src="navigation.js" defer></script>
+<script src="search.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+<a class="identity" href="index.html"><img class="icon" src="assets/brand/eidora_icon_small.svg" alt="" width="32" height="32"><img class="wordmark" src="assets/brand/eidora_wordmark.svg" alt="EIDORA"><span>Documentation</span></a>
+<button class="search-trigger" type="button" aria-haspopup="dialog" hidden>Search docs</button>
+<a class="website-link" href="https://www.eidora.org/">EIDORA website</a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<details class="docs-menu" open>
+<summary>Contents</summary>
+<nav aria-label="Documentation">
+<p class="nav-caption">Getting started</p>
+<a href="index.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quickstart</a>
+<p class="nav-caption">User guide</p>
+<details class="workspace-nav">
+<summary>Projects</summary>
+<div>
+<a href="projects.html" aria-label="Overview of Projects">Overview</a>
+<a href="opening-projects.html">Create or open a project</a>
+<a href="saving-projects.html">Saving and backups</a>
+<a href="project-settings.html">Settings and storage</a>
+<a href="methods-and-citations.html">Methods and citations</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Media</summary>
+<div>
+<a href="assets.html" aria-label="Overview of Media">Overview</a>
+<a href="adding-media.html">Adding media</a>
+<a href="linking-media.html">Linking media</a>
+<a href="preview-assets.html">Preview Assets</a>
+<a href="managing-previews.html">Managing previews</a>
+<a href="media-sources.html">Managing sources</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Embeddings</summary>
+<div>
+<a href="embeddings.html" aria-label="Overview of Embeddings">Overview</a>
+<a href="model-zoo.html">Model Zoo</a>
+<a href="running-models.html">Running models</a>
+<a href="vector-data.html">Vector Data</a>
+<a href="importing-vectors.html">Importing vectors</a>
+<a href="exporting-vectors.html">Exporting vectors</a>
+<a href="dimensionality-reduction.html">Dimensionality reduction</a>
+<a href="clustering.html">Clustering</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Metadata</summary>
+<div>
+<a href="metadata.html" aria-label="Overview of Metadata">Overview</a>
+<a href="importing-metadata.html">Importing metadata</a>
+<a href="linking-records.html">Linking records</a>
+<a href="editing-metadata.html">Editing values</a>
+<a href="updating-metadata.html">Updating sources</a>
+<a href="metadata-groups.html">Groups and clusters</a>
+<a href="exporting-metadata.html">Exporting metadata</a>
+</div>
+</details>
+<details class="workspace-nav" open>
+<summary>Discovery</summary>
+<div>
+<a href="discovery.html" aria-label="Overview of Discovery">Overview</a>
+<a href="projections.html">Projections</a>
+<a href="canvas-tools.html" aria-current="page">Canvas tools</a>
+<a href="layers-and-framing.html">Layers and framing</a>
+<a href="item-details.html">Item details and pins</a>
+<a href="tooltips-and-previews.html">Tooltips and previews</a>
+<a href="filtering.html">Filtering</a>
+<a href="colors-and-sizes.html">Colors and sizes</a>
+<a href="palettes-and-gradients.html">Palettes and gradients</a>
+<a href="slicer.html">Slicer</a>
+<a href="point-arrangement.html">Point arrangement</a>
+<a href="lasso-selection.html">Lasso selection</a>
+<a href="nearest-neighbors.html">Nearest neighbors</a>
+<a href="snapshots.html">Snapshots and presets</a>
+</div>
+</details>
+<details class="workspace-nav">
+<summary>Figures</summary>
+<div>
+<a href="figures.html" aria-label="Overview of Figures">Overview</a>
+<a href="creating-figures.html">Creating figures</a>
+<a href="editing-plots.html">Editing plots</a>
+<a href="figure-layout.html">Page layout and text</a>
+<a href="markers-and-legends.html">Markers and legends</a>
+<a href="comparing-views.html">Comparing views</a>
+<a href="exporting-figures.html">Exporting figures</a>
+<a href="animations.html">Animations</a>
+</div>
+</details>
+<p class="nav-caption">Help</p>
+<a href="glossary.html">Glossary</a>
+<details class="workspace-nav">
+<summary>Troubleshooting</summary>
+<div>
+<a href="troubleshooting.html" aria-label="Overview of Troubleshooting">Overview</a>
+<a href="startup-problems.html">Startup and projects</a>
+<a href="data-problems.html">Missing data and failed jobs</a>
+<a href="view-problems.html">Maps and exports</a>
+</div>
+</details>
+</nav>
+</details>
+</aside>
+<main class="article" id="content" tabindex="-1" data-pagefind-body>
+<p class="breadcrumb" data-pagefind-ignore>User guide | <a href="discovery.html">Discovery</a></p>
+<h1>Canvas tools</h1>
+<p class="lead">Use the vertical toolbar beside the Discovery map to move around, inspect points, draw selections or save an image.</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
+<details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
+<a href="#navigate">Choose a canvas mode</a>
+<a href="#find">Find an Item or reset the view</a>
+<a href="#canvas-export">Save an image of the current view</a>
+</nav></details>
+
+<section id="navigate" data-pagefind-title="Choose a canvas mode">
+<h2>Choose a canvas mode</h2>
+<p>The four mode buttons change what a pointer action does. The active mode remains selected until you choose another. The controls below them perform actions such as fitting or exporting the view.</p>
+<p>Each detail uses the same toolbar image. The green outline identifies the mode being explained. The app’s selected button remains Pan in this example.</p>
+<div class="tool-modes"><div class="tool-mode"><a class="image-link tool-image" href="assets/images/canvas-pan-view.html" aria-label="Enlarge toolbar with Pan mode highlighted"><img class="tool-base" src="assets/images/canvas-tools.png" width="78" height="296" alt="Four vertically arranged canvas mode buttons" loading="lazy"><img class="annotations" src="assets/images/canvas-pan-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><div><h3><span class="marker" aria-hidden="true">1</span> Pan mode</h3><p>Drag to move the canvas. Use it when navigating without selecting an item.</p></div></div><div class="tool-mode"><a class="image-link tool-image" href="assets/images/canvas-selection-view.html" aria-label="Enlarge toolbar with Item selection highlighted"><img class="tool-base" src="assets/images/canvas-tools.png" width="78" height="296" alt="Four vertically arranged canvas mode buttons" loading="lazy"><img class="annotations" src="assets/images/canvas-selection-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><div><h3><span class="marker" aria-hidden="true">2</span> Item selection</h3><p>Click an item to open its details. Drag an existing pin’s box to reposition the annotation.</p></div></div><div class="tool-mode"><a class="image-link tool-image" href="assets/images/canvas-zoom-view.html" aria-label="Enlarge toolbar with Zoom mode highlighted"><img class="tool-base" src="assets/images/canvas-tools.png" width="78" height="296" alt="Four vertically arranged canvas mode buttons" loading="lazy"><img class="annotations" src="assets/images/canvas-zoom-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><div><h3><span class="marker" aria-hidden="true">3</span> Zoom mode</h3><p>Click to zoom in at the pointer, or drag a rectangle to zoom into that region. Right-click or Shift-click to zoom out.</p></div></div><div class="tool-mode"><a class="image-link tool-image" href="assets/images/canvas-lasso-view.html" aria-label="Enlarge toolbar with Lasso selection highlighted"><img class="tool-base" src="assets/images/canvas-tools.png" width="78" height="296" alt="Four vertically arranged canvas mode buttons" loading="lazy"><img class="annotations" src="assets/images/canvas-lasso-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><div><h3><span class="marker" aria-hidden="true">4</span> Lasso selection</h3><p>Click successive corners around an area. Click the first corner again, or press Enter after at least three corners, to finish the polygon. This is a point-by-point outline.</p></div></div></div>
+<p>Scroll over the canvas to zoom toward the pointer in any mode. While the canvas has focus, hold Space to pan temporarily. Release it to return to the previous mode. Press Escape to cancel an unfinished lasso.</p>
+</section>
+
+<section id="find" data-pagefind-title="Find an Item or reset the view">
+<h2>Find an Item or reset the view</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Action below the modes</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><a data-control="fit" class="image-link control-detail" data-pagefind-ignore href="assets/images/control-fit-view.html" style="--w:37;--h:37;--x:291;--y:459;--source:1200" aria-label="Enlarge Fit canvas to items button on the canvas toolbar"><img class="control-source" src="assets/images/discovery-overview.png" width="2400" height="1342" alt="Fit canvas to items button on the canvas toolbar" loading="lazy"><img class="annotations" src="assets/images/control-fit-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a> Fit canvas to items</td><td>Bring the full projection back into view.</td></tr>
+<tr><td><a data-control="find" class="image-link control-detail" data-pagefind-ignore href="assets/images/control-find-view.html" style="--w:37;--h:37;--x:291;--y:496;--source:1200" aria-label="Enlarge Find item button on the canvas toolbar"><img class="control-source" src="assets/images/discovery-overview.png" width="2400" height="1342" alt="Find item button on the canvas toolbar" loading="lazy"><img class="annotations" src="assets/images/control-find-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a> Find item</td><td>Enter an internal Item ID to locate it in the current projection. This is not a title or catalogue-number search.</td></tr>
+<tr><td><a data-control="background" class="image-link control-detail" data-pagefind-ignore href="assets/images/control-background-view.html" style="--w:37;--h:37;--x:291;--y:533;--source:1200" aria-label="Enlarge Canvas background color button on the canvas toolbar"><img class="control-source" src="assets/images/discovery-overview.png" width="2400" height="1342" alt="Canvas background color button on the canvas toolbar" loading="lazy"><img class="annotations" src="assets/images/control-background-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a> Canvas background color</td><td>Choose the canvas background. Check that points and previews remain visible against it.</td></tr>
+<tr><td><a data-control="quick-export" class="image-link control-detail" data-pagefind-ignore href="assets/images/control-quick-export-view.html" style="--w:37;--h:37;--x:291;--y:570;--source:1200" aria-label="Enlarge Quick canvas export button on the canvas toolbar"><img class="control-source" src="assets/images/discovery-overview.png" width="2400" height="1342" alt="Quick canvas export button on the canvas toolbar" loading="lazy"><img class="annotations" src="assets/images/control-quick-export-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a> <a href="#canvas-export"><strong>Quick canvas export</strong></a></td><td>Save an image of the framed view. For numbers, <a href="projections.html#coordinates">export point coordinates</a>.</td></tr></tbody></table></div>
+<p>Keep the pointer over an icon to read its tooltip. If a click behaves unexpectedly, check the selected mode before changing your data.</p>
+<p>For a closer look, <a href="item-details.html#inspect">open an Item and pin it</a>. To keep a selection, <a href="lasso-selection.html#groups">save a lasso group</a>.</p>
+</section>
+
+<section id="canvas-export" data-pagefind-title="Save an image of the current view">
+<h2>Save an image of the current view</h2>
+<ol><li>Above the map, choose a <a href="layers-and-framing.html#camera"><strong>Snapshot crop ratio</strong></a>. Use <strong>Free</strong> for the full canvas shape or choose a fixed ratio. Pan and zoom to frame the points you want.</li>
+<li>Click <strong>Quick canvas export</strong> below the four mode buttons. Choose a format and save the file.</li>
+<li>Open the image and check the edges of the crop, especially any pins or labels near the border.</li></ol>
+<p>PNG, JPEG and WebP save a still image. The PDF contains a raster image of the crop. The GIF has a single frame. To add captions, arrange panels or animate a sequence, <a href="exporting-figures.html#export">choose a Figures export</a>.</p>
+</section>
+
+<nav class="related" aria-label="Guide navigation" data-pagefind-ignore>
+<a href="projections.html" rel="prev"><span>Previous</span>Projections</a>
+<a href="layers-and-framing.html" rel="next"><span>Next</span>Layers and framing</a>
+</nav>
+<footer class="footer">EIDORA | The Embedding Space Explorer</footer>
+</main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p>
+<a href="#navigate">Choose a canvas mode</a>
+<a href="#find">Find an Item or reset the view</a>
+<a href="#canvas-export">Save an image of the current view</a>
+</nav></aside>
+</div>
+</body>
+</html>
