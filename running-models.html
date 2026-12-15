@@ -124,7 +124,7 @@
 <p class="breadcrumb" data-pagefind-ignore>User guide | <a href="embeddings.html">Embeddings</a></p>
 <h1>Running models</h1>
 <p class="lead">Run an installed model to turn media into a vector set. EIDORA creates or matches Items for successfully processed inputs.</p>
-<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.3</p>
 <details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
 <a href="#run">Calculate embeddings from media</a>
 <a href="#results">Check the result</a>
@@ -135,7 +135,7 @@
 
 <section id="run" data-pagefind-title="Calculate embeddings from media">
 <h2>Calculate embeddings from media</h2>
-<p>First <a href="adding-media.html#add">add a media source</a> and <a href="model-zoo.html">install a compatible model</a>. For one media type, you can start with an unlinked source. For several, <a href="#combine">check the links between inputs</a> first.</p>
+<p>First <a href="adding-media.html#add">add a media source</a> and <a href="model-zoo.html">install a compatible model</a>. For one media type, you can start with an unlinked source. For several, <a href="#combine">prepare matching filenames</a> first (EIDORA 0.3.3 or higher).</p>
 <p id="run-model-controls">In <strong>Embeddings</strong>, click <strong>Run...</strong> beside the installed model in <strong>Models</strong>.</p>
 <figure class="control-shot" data-pagefind-ignore><a data-control="run-model" class="image-link control-detail" data-pagefind-ignore href="assets/images/control-run-model-view.html" style="--w:360;--h:137;--x:0;--y:0;--source:1100" aria-label="Enlarge Run... beside the installed DINO_ViTS16_IN1k model"><img class="control-source" src="assets/images/embeddings-overview.png" width="2200" height="860" alt="Run... beside the installed DINO_ViTS16_IN1k model" loading="lazy"><img class="annotations" src="assets/images/control-run-model-annotations.svg" alt="" aria-hidden="true" loading="lazy"></a><figcaption>Each installed model has its own <strong>Run...</strong> button.</figcaption></figure>
 <ol class="image-key" id="model-execution-key">
@@ -169,8 +169,15 @@
 
 <section id="combine" data-pagefind-title="Combine media types">
 <h2>Combine media types</h2>
-<p>For a model that combines images and text, <a href="linking-media.html#link">link both sources to the same Items</a>. Only Items with every selected input are included. Resolve multiple inputs of the same type for one Item before starting.</p>
-<p>CLIP Multimodal gives the selected encoders equal weight and combines their outputs into one normalized vector per Item. A combined vector alone cannot tell you whether a caption accurately describes an image. Selecting only one media type uses just its encoder.</p>
+<p>Multimodal models use more than one media type, such as images and text or audio and text. <strong>Multimodal models require EIDORA 0.3.3 or higher.</strong> Open <strong>EIDORA | About EIDORA…</strong> to check your version and access updates. See <a href="installation.html#updates">Check for updates</a> for platform details.</p>
+<p>Each encoder turns one media type into a vector in a shared space. CLIP Multimodal gives the selected encoders equal weight and combines their outputs into one normalized vector per matched group. This lets an image and its description contribute to the same result. A combined vector alone cannot tell you whether the description accurately matches the image. Selecting only one media type uses just its encoder.</p>
+<ol>
+<li>Prepare a separate source for each media type. Give corresponding files the same name before the extension (the filename stem): for example, <code>images/bird.jpg</code> and <code>descriptions/bird.txt</code>. The source or folder names can differ; the matching file names must use the same capitalization. Keep stems unique within each source. If a stem repeats in subfolders, use matching relative subfolder paths in every source and avoid duplicate stems within a subfolder.</li>
+<li><a href="adding-media.html#add">Add each source in Media</a>. For text, use one file per description. You can start with unlinked files; you do not need to create Items first.</li>
+<li>Open the model’s <strong>Run...</strong> dialog and choose one <strong>Media Source</strong> for each input type you want to combine. Existing links to the same Item take priority; remaining files are matched by filename stem.</li>
+<li>Wait for the pairing check and review the complete-group and skipped-file counts. Only groups with one unambiguous file from every selected source can run. If no complete groups match, <strong>Run Model</strong> stays unavailable. Correct missing or mismatched names, duplicate inputs or conflicting Item links before continuing.</li>
+<li>Set the output name and other run options, then click <strong>Run Model</strong>. Successfully calculated embeddings create or reuse Items and produce one combined vector per group. Adding media or checking pairs alone creates no Items.</li>
+</ol>
 </section>
 
 <nav class="related" aria-label="Guide navigation" data-pagefind-ignore>

@@ -124,7 +124,7 @@
 <p class="breadcrumb" data-pagefind-ignore>User guide | <a href="assets.html">Media</a></p>
 <h1>Adding media</h1>
 <p class="lead">Register a file, folder or ZIP archive in Media so you can use its contents as model inputs or link them to existing Items.</p>
-<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.2</p>
+<p class="page-meta" data-pagefind-ignore>EIDORA 0.3.3</p>
 <details class="page-contents" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Page sections">
 <a href="#add">Add a media source</a>
 <a href="#organize">Prepare a collection for matching</a>
@@ -144,6 +144,7 @@
 <section id="organize" data-pagefind-title="Prepare a collection for matching">
 <h2>Prepare a collection for matching</h2>
 <p>Before importing a large collection, organize a small sample with unique filenames. For example, keep your photographs in an <code>images</code> folder and a separate <code>catalogue.csv</code> containing their filenames or relative paths as identifiers. Register the images in <strong>Media</strong> and import the catalogue in <strong>Metadata</strong>. Once you import vectors or calculate embeddings successfully, link the catalogue records to the corresponding Items.</p>
+<p>For <a href="running-models.html#combine">multimodal models</a> (EIDORA 0.3.3 or higher), give corresponding files in each source the same filename stem: <code>images/bird.jpg</code> matches <code>descriptions/bird.txt</code>. Use the same capitalization and unique stems. Source names do not need to match. EIDORA checks the pairs when you configure the model run.</p>
 <p>Keep source locations stable while jobs are running. If you already have Items, <a href="linking-media.html#link">link the media</a> by relative path or identifier.</p>
 </section>
 

@@ -98,7 +98,7 @@ recorded in GitHub Actions.
 ## Content review and evidence
 
 `docs/coverage.json` records covered tasks, source evidence, application revisions,
-and outstanding validation. The current review targets EIDORA 0.3.2. The coverage record distinguishes
+and outstanding validation. The published guide targets EIDORA 0.3.3. Existing capture commands below remain pinned to their recorded 0.3.2 source revision. The coverage record distinguishes
 source checks for this batch from earlier reviews. Source review is not an end-to-end
 application test. Native installation and the documented collection workflows
 still need execution-based verification.

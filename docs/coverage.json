@@ -1,10 +1,10 @@
 {
-  "application_version": "0.3.2",
-  "source_revision": "1b7049869d73e9291177d9efa382f016cfddd5a6",
-  "release_build_revision": "1b7049869d73e9291177d9efa382f016cfddd5a6",
-  "review_date": "2026-12-11",
-  "release_source": "https://github.com/eidora-desktop/EIDORA/releases/tag/v0.3.2",
-  "content_stage": "EIDORA 0.3.2 | Topic guides and annotated controls approved for publication on 2026-12-11",
+  "application_version": "0.3.3",
+  "source_revision": "889eded3032c987a751e63c58b876e7fa5251534",
+  "release_build_revision": null,
+  "review_date": "2026-12-15",
+  "release_source": "https://github.com/eidora-desktop/EIDORA/releases",
+  "content_stage": "EIDORA 0.3.3 | User approved publication on 2026-12-15",
   "embeddings_prototype_2026_12_11": {
     "scope": "Keep the workspace overview and split Models, execution, vector management, import, export, reduction and clustering into task pages. Preserve bookmarked sections, search, annotated image returns and keyboard access at desktop and mobile sizes.",
     "revision": "v0.3.2 | 1b7049869d73e9291177d9efa382f016cfddd5a6",
@@ -3611,5 +3611,48 @@
       "figure_check": "Reviewed the release plot controller, Figure Settings, caption dialog and tests/unit/test_area_controllers.py. The plus tab starts a separate figure. The comparison screenshot shows two columns chosen before applying. Titles and captions are enabled in Text and edited on the page.",
       "limits": "No live project, personal settings or desktop capture. No end-to-end save, export, linked-record edit, figure change, group creation, installer or application test suite."
     }
+  },
+  "multimodal_guidance_2026_12_15": {
+    "status": "Approved for publication | source-verified",
+    "capabilities": [
+      "Explain multimodal fusion and single-encoder selection",
+      "Prepare filename-stem pairs across media sources and resolve incomplete or ambiguous groups",
+      "Create or reuse Items only after successful embedding calculation",
+      "Require EIDORA 0.3.3 or higher and locate version/update controls"
+    ],
+    "pages": [
+      "running-models.html#combine",
+      "adding-media.html#organize",
+      "installation.html#updates"
+    ],
+    "source_revision": "889eded3032c987a751e63c58b876e7fa5251534",
+    "source_version": "0.3.3 | local Prepare EIDORA 0.3.3 commit; release availability not verified",
+    "sources": [
+      "src/eidora_version.py",
+      "src/MediaArea/pairing_service.py",
+      "src/EmbeddingsArea/controllers/model_execution_dialog_controller.py",
+      "src/EmbeddingsArea/runtime/adapters/onnx.py",
+      "src/MainWindow/controllers/help_panel_controller.py",
+      "src/MainWindow/controllers/update_panel_controller.py",
+      "src/MainWindow/ui/about_dialog.ui",
+      "tests/unit/test_multimodal_embeddings.py"
+    ],
+    "verification_limits": "Source and test inspection only. No model executed, update downloaded, application test suite run or end-to-end workflow tested. Existing screenshots unchanged. The rest of the guide retains its recorded 0.3.2 baseline.",
+    "documentation_checks": [
+      "scripts/check_docs.py passed: links, assets and anchors across 56 guides",
+      "git diff --check passed; changed prose and diff inspected; no private paths added",
+      "Edited sections visually inspected in isolated headless Chrome at 1440 and 390 CSS px; no horizontal overflow; QA captures stored outside the site"
+    ]
+  },
+  "version_publication_2026_12_15": {
+    "scope": "Updated all public guide version labels, introduction and Linux filename examples to 0.3.3; removed approved multimodal draft notice. Historical evidence and capture provenance remain unchanged.",
+    "release_check": "GitHub API lists v0.3.2 as latest; v0.3.3 release and tag not found. Download links use the existing general releases page; 0.3.3 Linux names are explicitly examples.",
+    "limits": "0.3.3 multimodal behavior inspected at the recorded local source revision. Other workflows and screenshots retain earlier verification; no claim of a complete 0.3.3 workflow retest.",
+    "checks": [
+      "npm run build passed with 56 indexed guide pages",
+      "All 25 Playwright documentation tests passed with Chrome, including desktop/narrow navigation, search and image controls",
+      "No older version references remain in public guide HTML; historical capture and audit records preserved",
+      "git diff --check passed"
+    ]
   }
 }
