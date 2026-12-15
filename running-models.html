@@ -130,7 +130,7 @@
 <a href="#results">Check the result</a>
 <a href="#preparation">Adjust preparation settings</a>
 <a href="#text">Prepare text inputs</a>
-<a href="#combine">Combine media types</a>
+<a href="#combine">Run multimodal models</a>
 </nav></details>
 
 <section id="run" data-pagefind-title="Calculate embeddings from media">
@@ -167,9 +167,9 @@
 <p>Text beyond the model’s token limit is truncated. Check which end is cut off. Split long documents yourself if you want a separate vector for each passage.</p>
 </section>
 
-<section id="combine" data-pagefind-title="Combine media types">
-<h2>Combine media types</h2>
-<p>Multimodal models use more than one media type, such as images and text or audio and text. <strong>Multimodal models require EIDORA 0.3.3 or higher.</strong> Open <strong>EIDORA | About EIDORA…</strong> to check your version and access updates. See <a href="installation.html#updates">Check for updates</a> for platform details.</p>
+<section id="combine" data-pagefind-title="Run multimodal models">
+<h2>Run multimodal models</h2>
+<p>Multimodal models combine media types, such as images and text or audio and text. They require <strong>EIDORA 0.3.3 or higher</strong>. Check your version or update via <strong>About EIDORA…</strong> in the main window’s <strong>EIDORA-icon menu</strong>.</p>
 <p>Each encoder turns one media type into a vector in a shared space. CLIP Multimodal gives the selected encoders equal weight and combines their outputs into one normalized vector per matched group. This lets an image and its description contribute to the same result. A combined vector alone cannot tell you whether the description accurately matches the image. Selecting only one media type uses just its encoder.</p>
 <ol>
 <li>Prepare a separate source for each media type. Give corresponding files the same name before the extension (the filename stem): for example, <code>images/bird.jpg</code> and <code>descriptions/bird.txt</code>. The source or folder names can differ; the matching file names must use the same capitalization. Keep stems unique within each source. If a stem repeats in subfolders, use matching relative subfolder paths in every source and avoid duplicate stems within a subfolder.</li>
@@ -191,7 +191,7 @@
 <a href="#results">Check the result</a>
 <a href="#preparation">Adjust preparation settings</a>
 <a href="#text">Prepare text inputs</a>
-<a href="#combine">Combine media types</a>
+<a href="#combine">Run multimodal models</a>
 </nav></aside>
 </div>
 </body>

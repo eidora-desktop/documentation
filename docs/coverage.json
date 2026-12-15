@@ -478,7 +478,7 @@
         },
         {
           "anchor": "combine",
-          "title": "Combine media types"
+          "title": "Run multimodal models"
         }
       ],
       "evidence": [
@@ -3658,5 +3658,9 @@
   "update_instructions_2026_12_15": {
     "scope": "installation.html#updates | Replaced section prose with the exact concise wording approved by the user; identifies About EIDORA in the main window EIDORA-icon menu.",
     "verification": "Menu and update controls previously source-inspected; user corrected the documented access path. Documentation checker and diff check passed. No application update workflow executed."
+  },
+  "multimodal_wording_2026_12_15": {
+    "scope": "User-approved Run multimodal models heading, matching contents and search labels, and concise introduction/update note. Existing combine anchor preserved.",
+    "verification": "Editorial change only; existing source verification and workflow limits remain applicable. Publication authorized by user."
   }
 }
